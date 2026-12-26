@@ -24,6 +24,7 @@ import ErdosGraph3.BipartiteTensor
 import ErdosGraph3.BipartiteRange
 import ErdosGraph3.BipartiteEven
 import ErdosGraph3.BipartiteDiagonal
+import ErdosGraph3.BipartiteRatio
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -77,6 +78,13 @@ and k+3 for every k >= 3. A rational projection onto the
 image of the residual matrix yields opposing rank bounds.
 For any prime power q >= 3 the least forcing order with
 q colours and K(2,q+1) lies in [q^3+1, q^3+q].
+
+BipartiteRatio proves the same upper bound t k^2 + k
+throughout k >= 3, 1 <= t <= 1 + 29k/20, provided
+t(k-1)+1 is not a square. The sharper finite test uses
+x = t-k-1 and (k^2+x^2)^2 <= k^3 t for 1 <= x <= k.
+This uses the variance of integer counts with one index
+in each of the two degree classes.
 
 For problems 552 and 85, StarIntervals rules out a four-cycle-free
 graph on m^2 + m + 6 vertices of minimum degree at least m+1
@@ -440,6 +448,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.four_five
 #print axioms Bounds558.five_six
 #print axioms Bounds558.three_seven_range
+#print axioms Bounds558.Trace.Stage.variance
+#print axioms Bounds558.Trace.regular_wide
+#print axioms Bounds558.upper_window
+#print axioms Bounds558.upper_cubic
+#print axioms Bounds558.upper_ratio
+#print axioms Bounds558.seven_twelve
+#print axioms Bounds558.thirteen_twenty
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
