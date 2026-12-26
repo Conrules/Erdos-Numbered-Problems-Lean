@@ -20,6 +20,7 @@ import ErdosGraph3.BooksLong
 import ErdosGraph3.BooksMany
 import ErdosGraph3.BooksBeyond
 import ErdosGraph3.RainbowBiclique
+import ErdosGraph3.RainbowMultiplicity
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -65,6 +66,12 @@ diagonal shift and an exact four-walk count. For related matching
 and walk counts see github.com/QingCaiA/balanced-rainbow-books and
 github.com/6l5uar/erdos-811. For the biclique classification project
 see github.com/Javilop/erdos-811-bicliques.
+
+RainbowResilience allows a different set of forbidden middle vertices
+at each ordered pair. For m=8 and L <= 2d, one pair tolerates every ban
+of u vertices if d >= 8u+24. RainbowMultiplicity shows that for d >= 47
+there are at least d^2 (1 + floor((d-47)/1024))^4 / 2 rainbow K(2,4)
+copies with ordered poles and unordered middle sets.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -117,6 +124,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.agreement_variance
 #print axioms Bounds811.agreement_max
 #print axioms Bounds811.rainbow_K24
+#print axioms Bounds811.deletion_bound
+#print axioms Bounds811.resilient_K24
+#print axioms Bounds811.many_K24
+#print axioms Bounds811.supersaturation_K24
+#print axioms Bounds811.sixth_power_K24
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
