@@ -10,18 +10,6 @@ set_option maxHeartbeats 100000000
 set_option maxRecDepth 30000
 set_option Elab.async false
 
-/-- Combining short intervals avoids reducing an entire row at once. -/
-theorem append_tests {m n : ℕ} {f : ℕ → Bool}
-    (a : allLess m f = true)
-    (b : allLess n (fun i => f (m+i)) = true) :
-    allLess (m+n) f = true := by
-  induction n with
-  | zero => exact a
-  | succ n ih =>
-    rw [allLess,Bool.and_eq_true] at b
-    rw [Nat.add_succ,allLess,Bool.and_eq_true]
-    exact ⟨b.1,ih b.2⟩
-
 private theorem part24_20 : allLess 20 (one data 23) = true :=
   by decide +kernel
 
