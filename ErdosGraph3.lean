@@ -9,6 +9,7 @@ import ErdosGraph3.RadoUniform
 import ErdosGraph3.RadoDigraph
 import ErdosGraph3.RadoLoss
 import ErdosGraph3.RadoAffine
+import ErdosGraph3.RadoMeanBound
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -61,6 +62,12 @@ w = sqrt 17 - 1, it gives, for every n >= 1,
 Its leading coefficient is 0.7807764064... . RadoLoss keeps
 the total degree deficit of the surviving subgraph. RadoDigraph
 transfers the estimates to the formulation with Mathlib digraphs.
+
+RadoMeanBound proves 10000 k(n,3) + 3213 <= 7687 n^2 + 11826 n
+for n >= 1, hence k(n,3) <= n^2 - n for n >= 9. RadoMoments
+averages over all choices of a deleted vertex with its neighbourhood.
+The exact multiplicity d(y)+1 of every deleted y produces a negative
+second moment. RadoCubic supplies a polynomial certificate.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -196,6 +203,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.Transition.loss
 #print axioms Bounds112.Limited.affine
 #print axioms Bounds112.erdos112_sqrt
+#print axioms Bounds112.Limited.second_moment
+#print axioms Bounds112.Limited.averaged
+#print axioms Bounds112.Limited.mean
+#print axioms Bounds112.Mean.step
+#print axioms Bounds112.erdos112_mean
+#print axioms Bounds112.erdos112_improved
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
