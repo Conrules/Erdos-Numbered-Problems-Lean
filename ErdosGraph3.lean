@@ -18,6 +18,7 @@ import ErdosGraph3.SchutteRange
 import ErdosGraph3.BooksGap
 import ErdosGraph3.BooksLong
 import ErdosGraph3.BooksMany
+import ErdosGraph3.BooksBeyond
 
 /-!
 Partial results for Erdős problems 112, 600 and 902.
@@ -42,6 +43,13 @@ simultaneous inequalities on x <= y <= x + x/(log x)^p with p > 1,
   e(y,r+1) - e(y,r) > C (e(y,r)-1) / (log x)^(2p).
 Compare the intervals of width x/(log x)^(2p) for r >= 3 in
 github.com/juanfran/erdos-600-triangle-thresholds/blob/main/proof.md.
+
+BooksBeyond proves the first-gap estimate with exponent p throughout
+  x <= y <= 2x + A x / (log x)^p
+for any fixed A >= 0, C > 0, p > 1, again with divergent reciprocal
+sum of starts. The proof uses the last order with a small gap up to
+2m, then the first unsuccessful start after it. This crosses 2m
+in at most two duplications.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -87,6 +95,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds600.harmonic_criterion
 #print axioms Bounds600.intervals_log
 #print axioms Bounds600.stretch_log_rich
+#print axioms Bounds600.double_criterion
+#print axioms Bounds600.beyond_double
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
