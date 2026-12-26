@@ -23,6 +23,8 @@ import ErdosGraph3.RainbowBiclique
 import ErdosGraph3.RainbowMultiplicity
 import ErdosGraph3.FourEleven
 import ErdosGraph3.FourGraph
+import ErdosGraph3.FiveCore
+import ErdosGraph3.FiveBatch
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -91,6 +93,12 @@ with at most one earlier neighbour. This includes any K4 with seven
 edges added as tree attachments or forest components. The explicit
 sufficient threshold is n >= 11 |V(G)| + 1.
 
+FiveCore gives a five-vertex criterion for an arbitrary m-colour
+palette. If D.Valid r holds, n^4 <= r (n + number of ordered rainbow
+quadruples). FiveVerify reduces validity to three finite tests.
+FivePack proves that the encoded inner products are exact, and
+FiveAverage proves the averaging argument with independent slots.
+
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
 and a verified bit-mask test for common predecessors.
@@ -154,6 +162,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Four.rainbow_eleven
 #print axioms Bounds811.Grows.embed
 #print axioms Bounds811.erdos811_eleven
+#print axioms Bounds811.Five.Pack.dot_eq
+#print axioms Bounds811.Five.Atlas.combine
+#print axioms Bounds811.Five.Weights.weighted_rainbow
+#print axioms Bounds811.Five.count
+#print axioms Bounds811.Five.density
+#print axioms Bounds811.Five.graph
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two

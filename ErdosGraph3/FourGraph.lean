@@ -15,14 +15,16 @@ open Finset SimpleGraph Filter
 open scoped Classical
 variable {V X : Type*} [Fintype V] [Fintype X] {G : SimpleGraph X} {B : Finset X}
 
-def asFunction (L : TopEdgeLabeling V Four.C) (x y : V) : Four.C :=
+variable {m : ℕ} [NeZero m]
+
+def asFunction (L : TopEdgeLabeling V (Fin m)) (x y : V) : Fin m :=
   if h : x ≠ y then L.get x y h else 0
 
 omit [Fintype V] in
-theorem asFunction_get (L : TopEdgeLabeling V Four.C) {x y : V} (h : x ≠ y) :
+theorem asFunction_get (L : TopEdgeLabeling V (Fin m)) {x y : V} (h : x ≠ y) :
     asFunction L x y = L.get x y h := dif_pos h
 
-theorem of_edge_labeling {L : TopEdgeLabeling V Four.C} {d : ℕ}
+theorem of_edge_labeling {L : TopEdgeLabeling V (Fin m)} {d : ℕ}
     (h : ∀ i v, ((L.labelGraph i).neighborSet v).ncard = d) :
     Balanced (asFunction L) d := by
   constructor
@@ -43,7 +45,7 @@ theorem of_edge_labeling {L : TopEdgeLabeling V Four.C} {d : ℕ}
       exact ⟨mem_univ _,hz,(asFunction_get L hz).trans e⟩
 
 omit [Fintype V] in
-theorem graph_copy {L : TopEdgeLabeling V Four.C} {g : X → V}
+theorem graph_copy {L : TopEdgeLabeling V (Fin m)} {g : X → V}
     (ok : Placed G (asFunction L) univ g) :
     ∃ f : G.Copy ⊤, Function.Injective (EdgeLabeling.pullback L f.toHom) := by
   have inj : Function.Injective g := fun _ _ eq => ok.inj (mem_univ _) (mem_univ _) eq
@@ -61,6 +63,15 @@ theorem graph_copy {L : TopEdgeLabeling V Four.C} {g : X → V}
       apply Subtype.ext
       exact ok.rainbow i (mem_univ _) j (mem_univ _) ij k (mem_univ _) l (mem_univ _) kl
         (by rw [asFunction_get L (inj.ne ij.ne),asFunction_get L (inj.ne kl.ne)]; exact eq)
+
+theorem extension_of_core [Nonempty V] (sz : #B = 4) (build : Grows G B univ)
+    (edges : G.edgeSet.ncard ≤ m) {L : TopEdgeLabeling V (Fin m)} {d : ℕ}
+    (h : ∀ i v, ((L.labelGraph i).neighborSet v).ncard = d) (large : Fintype.card X ≤ d)
+    (core : HasFour (asFunction L)) :
+    ∃ f : G.Copy ⊤, Function.Injective (EdgeLabeling.pullback L f.toHom) := by
+  have hc := of_edge_labeling h
+  obtain ⟨_,p⟩ := build.embed (four_start hc core G sz) hc (by simpa using edges) large
+  exact graph_copy p
 
 theorem labelled_extension [Nonempty V] (sz : #B = 4) (build : Grows G B univ)
     (edges : G.edgeSet.ncard ≤ 11) {L : TopEdgeLabeling V Four.C} {d : ℕ}
