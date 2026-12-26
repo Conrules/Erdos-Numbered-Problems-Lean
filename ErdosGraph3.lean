@@ -12,6 +12,7 @@ import ErdosGraph3.SchutteEffective
 import ErdosGraph3.SchutteFine
 import ErdosGraph3.SchutteChange
 import ErdosGraph3.SchutteDepth2
+import ErdosGraph3.SchutteSix
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -32,6 +33,13 @@ products. The coefficients are below the asymptotic one in Patel's note
 and below the 0.77153268 theorem in github.com/Svyable/erdos-902.
 For other Lean developments on the classical bounds see also
 github.com/jaredwilder/erdos902 and github.com/liuhua3251/erdos-902-schutte-tournaments.
+
+SchutteSix proves f(n) >= 0.7721381 n 2^n for n >= 10^12.
+SchutteChange compares multiple samples along one branch. SchutteDepth6
+uses all pairs of rounds, then SchutteTail extends the depth estimate
+by the finite product method. This improves the coefficient 0.77153268
+in github.com/Svyable/erdos-902/blob/main/Iterate.md. The order of
+growth of f remains open.
 -/
 #print axioms Bounds112.k9_3
 #print axioms Bounds112.k10_3
@@ -54,3 +62,5 @@ github.com/jaredwilder/erdos902 and github.com/liuhua3251/erdos-902-schutte-tour
 #print axioms Bounds902.uniform_7695032
 #print axioms Bounds902.Sample.Selector.simultaneous
 #print axioms Bounds902.Sample.depth2
+#print axioms Bounds902.Sample.depth6
+#print axioms Bounds902.uniform_7721381
