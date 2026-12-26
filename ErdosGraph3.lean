@@ -51,15 +51,17 @@ import ErdosGraph3.FiveTen
 import ErdosGraph3.FiveNine
 import ErdosGraph3.TriangleSix
 import ErdosGraph3.TriangleSeven
+import ErdosGraph3.TriangleCutoff
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902 and 1011.
 
-For problem 1011, TriangleSix gives the lower bound
-f_6(n) >= floor(n^2/4) - 7n + 93 for n >= 53. The eventual formula
-floor(n^2/4) - 6n + 1 fails throughout [43,91]. In particular,
-the least possible starting order is at least 92. We adapt the
-43-vertex graph of OpenAI Codex and Cinna Davis for seven colours.
+For problem 1011, TriangleCutoff proves
+f_6(n) >= floor((n-13)^2/4) + 13 for n >= 52. The eventual formula
+floor(n^2/4) - 6n + 1 fails throughout [43,107], so its starting
+order must be at least 108. The 44-vertex witness has 232 edges.
+TriangleSix gives a complementary bound from a 43-vertex graph
+adapted from OpenAI Codex and Cinna Davis for seven colours.
 All colour exclusions are checked in the kernel from finite data.
 TriangleSeven verifies the seven-colour lower bound of the same
 authors, including f_7(n) >= floor((n-23)^2/4) - 190 for n >= 108.
@@ -559,3 +561,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.seven_linear
 #print axioms Bounds1011.seven_balanced
 #print axioms Bounds1011.seven_correction
+#print axioms Bounds1011.FortyFour.seed
+#print axioms Bounds1011.six_thirteen
+#print axioms Bounds1011.six_thirteen_gap
+#print axioms Bounds1011.order107
+#print axioms Bounds1011.six_failure_to107
+#print axioms Bounds1011.six_cutoff_108
+#print axioms Bounds1011.six_least_cutoff
