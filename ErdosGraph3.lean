@@ -3,6 +3,7 @@ import ErdosGraph3.K10
 import ErdosGraph3.K11
 import ErdosGraph3.K12
 import ErdosGraph3.K13
+import ErdosGraph3.K14
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -27,6 +28,7 @@ permits the stronger count, including at successive stages.
 #print axioms Bounds112.k11_3
 #print axioms Bounds112.k12_3
 #print axioms Bounds112.k13_3
+#print axioms Bounds112.k14_3
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two

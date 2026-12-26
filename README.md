@@ -13,7 +13,7 @@ Let $k(a,3)$ be the least order at which every directed graph contains an indepe
 | $k(11,3)$ | 79 | 78 | [Bounds112.k11_3](ErdosGraph3/K11.lean) |
 | $k(12,3)$ | 86 | 85 | [Bounds112.k12_3](ErdosGraph3/K12.lean) |
 | $k(13,3)$ | 103 | 102 | [Bounds112.k13_3](ErdosGraph3/K13.lean) |
-| $k(14,3)$ | 110 | 109 | [Python check](tools/verify112.py) only for this row so far |
+| $k(14,3)$ | 110 | 109 | [Bounds112.k14_3](ErdosGraph3/K14.lean) |
 
 Each witness is a cyclic directed graph on $\mathbb Z/N\mathbb Z$. It has the arc $u\to v$ exactly when $v-u$ is in the [listed step set](data/steps112.json). None of the eight steps of the order-60 witness is invertible modulo 60. Restricting a search to sets containing 1 would miss this example.
 
@@ -38,6 +38,7 @@ lake build ErdosGraph3.K10
 lake build ErdosGraph3.K11
 lake build ErdosGraph3.K12
 lake build ErdosGraph3.K13
+lake build ErdosGraph3.K14
 lake build
 lake env lean ErdosGraph3.lean
 python tools/verify112.py
@@ -54,4 +55,6 @@ The separate Python check uses only the standard library. It checks the arcs dir
 
 - [Mandrilsquad1441's report](https://github.com/Mandrilsquad1441/erdos-resultados/blob/f4160a170942e920a1e06506a75c815029083999/erdos112/cuerpo_envio.md) gives exactly the order-78 witness here and reports the maximum cyclic orders 67 and 78.
 
-These are AI-assisted research results. The table distinguishes formal proofs from separate computational checks. No claim of priority, exact values for the general directed Ramsey numbers, peer review or resolution of the full problem is made.
+These are AI-assisted research results. No claim of priority, exact values for the general directed Ramsey numbers, peer review or resolution of the full problem is made.
+
+The [Lean index](ErdosGraph3.lean) also lists verified results for Schütte's tournament problem, Erdős 902.
