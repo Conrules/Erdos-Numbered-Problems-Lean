@@ -45,6 +45,8 @@ The separate Python check uses only the standard library. It checks the arcs dir
 ### Context
 
 - [Ihringer, Rajendraprasad and Weinert, *New bounds on the Ramsey number r(Iₘ,Lₙ)*](https://arxiv.org/abs/1707.09556).
-- [Orden, a December 2026 research note and prior bounds](https://cyborgmathematics.com/results/erdos-112-quadratic-upper-bound). The [aiXiv index for problem 112](https://aixiv.online/problems/erdos-112) lists the consequences 50 and 55 for the two lower bounds at $a=9,10$. The witnesses here give 61 and 68 respectively.
+- [Orden's December 2026 note](https://cyborgmathematics.com/results/erdos-112-quadratic-upper-bound) gives context on the upper bounds. The [aiXiv index](https://aixiv.online/problems/erdos-112) lists weaker lower bounds from disjoint unions.
+- The first two bounds are **independent reproductions** of public constructions. [Jesús Sánchez Santamaría's witness](https://github.com/jsanchezs/erdos-112/blob/main/Witness.lean) uses exactly the same two layers for order 60. Label the layers by $2i$ and $2j+5$ to recover this repository's cyclic coordinates. See also the [restricted maxima](https://github.com/jsanchezs/erdos-112) with one or two cyclic orbits.
+- The [order-67 witness in rolottr's collection](https://github.com/rolottr/erdos-112-oriented-ramsey-bounds) is the image of our step set under multiplication by 9 modulo 67. The Lean argument here checks the result independently.
 
 These are AI-assisted research results. The formal proofs establish the displayed inequalities. No claim of priority, exact values, peer review or resolution of the full problem is made.
