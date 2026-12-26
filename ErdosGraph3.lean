@@ -14,6 +14,7 @@ import ErdosGraph3.RadoQuarter
 import ErdosGraph3.RadoExact
 import ErdosGraph3.RadoAsymptotic
 import ErdosGraph3.RadoAll
+import ErdosGraph3.RadoThrough32
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -104,6 +105,12 @@ RadoGrowth proves the finite version n B^j for log n >= 1, with
 B = 1 + n (s + (6 + 2s)/log n) / (1 + log 2 + log n - 3 log log n)
 and s = 3.146193221. The two sides of a neighbourhood now have
 bounded internal degree. RadoCriterion allows other choices of B.
+
+RadoThrough32 extends the finite table to k(32,3) <= 795.
+It gives k(20,3) <= 320 and also forces regularity at certain
+orders. For example, a digraph on 140 vertices avoiding both a
+transitive triangle and a 13-set of independent vertices must
+have underlying degree 24 at every vertex.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -290,6 +297,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.erdos112_criterion
 #print axioms Bounds112.erdos112_all_sizes
 #print axioms Bounds112.erdos112_uniform
+#print axioms Bounds112.finite32
+#print axioms Bounds112.erdos112_at_20
+#print axioms Bounds112.erdos112_at_32
+#print axioms Bounds112.regular13
+#print axioms Bounds112.regular19
+#print axioms Bounds112.regular25
+#print axioms Bounds112.regular26
+#print axioms Bounds112.regular28
+#print axioms Bounds112.regular29
+#print axioms Bounds112.regular31
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
