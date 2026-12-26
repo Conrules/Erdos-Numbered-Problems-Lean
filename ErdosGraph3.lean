@@ -4,6 +4,9 @@ import ErdosGraph3.K11
 import ErdosGraph3.K12
 import ErdosGraph3.K13
 import ErdosGraph3.SchutteSmall
+import ErdosGraph3.SchutteCross
+import ErdosGraph3.SchutteTo16
+import ErdosGraph3.SchutteTo32
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -11,6 +14,13 @@ Partial results for Erdős problems 112 and 902.
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
 and a verified bit-mask test for common predecessors.
+
+SchutteTable checks lower bounds for each n from 4 to 32 by a finite
+covering recurrence. The estimates for 4 through 9 are weaker than
+some published or announced bounds. The tables extend computation beyond
+the range 5 through 12 in Patel's December 2026 note. The strictness flag
+in SchutteLift is kept whenever removing a single internal predecessor
+permits the stronger count, including at successive stages.
 -/
 #print axioms Bounds112.k9_3
 #print axioms Bounds112.k10_3
@@ -22,3 +32,9 @@ and a verified bit-mask test for common predecessors.
 #print axioms Bounds902.f_two
 #print axioms Bounds902.f_three
 #print axioms Bounds902.f_four_le
+#print axioms Bounds902.Tournament.cross
+#print axioms Bounds902.Scheme.lower
+#print axioms Bounds902.f12_lower
+#print axioms Bounds902.f13_lower
+#print axioms Bounds902.f14_lower
+#print axioms Bounds902.f32_lower
