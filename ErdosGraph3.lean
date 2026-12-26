@@ -52,9 +52,18 @@ import ErdosGraph3.FiveNine
 import ErdosGraph3.TriangleSix
 import ErdosGraph3.TriangleSeven
 import ErdosGraph3.TriangleCutoff
+import ErdosGraph3.TriangleTrade
+import ErdosGraph3.TriangleMinimum
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902 and 1011.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011 and 1013.
+
+TriangleTrade uses two 40-vertex graphs to extend the six-colour
+exclusion to [40,107] and improve the lower bound of Codex and
+Davis at seven colours at every order in [87,204]. It also gives
+f_7(81) >= 686 and f_8(163) >= 2137. TriangleMinimum verifies
+the known h_3(6) <= 40 bound from Goedgebeur for problem 1013
+using a 215-edge graph. https://arxiv.org/abs/1707.07581
 
 For problem 1011, TriangleCutoff proves
 f_6(n) >= floor((n-13)^2/4) + 13 for n >= 52. The eventual formula
@@ -568,3 +577,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.six_failure_to107
 #print axioms Bounds1011.six_cutoff_108
 #print axioms Bounds1011.six_least_cutoff
+#print axioms Bounds1011.Dense.seed
+#print axioms Bounds1011.Wide.seed
+#print axioms Bounds1011.six_40_linear
+#print axioms Bounds1011.six_40_dense
+#print axioms Bounds1011.six_40_wide
+#print axioms Bounds1011.six_failure_40_107
+#print axioms Bounds1011.seven_81_linear
+#print axioms Bounds1011.seven_81_dense
+#print axioms Bounds1011.seven_81_wide
+#print axioms Bounds1011.seven_gain
+#print axioms Bounds1011.eight_163_linear
+#print axioms Bounds1011.eight_163_balanced
+#print axioms Bounds1013.six
+#print axioms Bounds1013.iterated_six
