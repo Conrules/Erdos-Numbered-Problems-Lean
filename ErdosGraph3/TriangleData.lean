@@ -1,0 +1,56 @@
+import ErdosGraph3.TriangleInitial
+
+/-!
+# A 43-vertex graph and the exceptional colour
+
+The first 22 vertices induce row 45 of the order-22 catalogue
+https://houseofgraphs.org/data/kchromatic/5chromatic/tf_graphs_22v_5chrom.g6
+The data are explicit, with no assumption of catalogue completeness.
+
+We use the lift of OpenAI Codex and Cinna Davis (https://itsdavis.com/)
+with a different family of sets. The mask 925701 replaces 403461.
+The catalogue is due to Jensen, Royle and Goedgebeur.
+https://arxiv.org/abs/1707.07581
+https://github.com/1337isnot1337/solved-conjectures/blob/72c892f97425dbcf7a530ef2821029882df6e763/results/erdos-1011/SMALL-LIFT.md
+
+Each integer below encodes a neighbourhood, least significant bit
+for vertex 0. The neighbours among vertices 0 to 21 of each of
+vertices 22 to 41 are the following independent sets, as masks.
+    73995 214041 303906 403467 599329
+    656405 791076 794661 925701 1163594
+    1610400 1655952 1671584 2246744 2394186
+    2398784 2496516 2756628 3199168 3690640
+Vertex 42 sees exactly vertices 22 to 41. We use a packed copy
+of the 43 rows for fast access. The proof checks all the properties
+of this graph directly.
+-/
+
+namespace Bounds1011.Base
+open Check
+
+def row (v : ℕ) : ℕ :=
+  (0xfffff00000200001c28484000030d0c080000542029000009860120000124d204000024884a800004490b10000066068200000ca248400001892a080000238295000003880160000061012c00000c12248000014082b000002494860000031405c000004a322800000688330000004842dfc00009290b078006280550ef80010941c1cc45124064254841d000684e41a0426b0204082ac2a021088900033b828683e11001210b0f004320b4000832922908108881a20c8048562181460e000c50164e200209094029a91242c28a0884a32203105902548301e04705280841a40a4a0006ef092c0 >>> (43*v)) &&& 8796093022207
+
+def full : ℕ := 4398046511103
+
+def zeros : List ℕ :=
+ [1163594, 214041, 303906, 403467, 599329, 738321, 828192, 1163712, 1594512, 1606560,
+  1610400, 1639840, 1655952, 1656192, 1671584, 1687936, 2148426, 2246730, 2246744, 2250832,
+  2394186, 2394690, 2398784, 2492490, 3166416, 3183296, 3194954, 3199168, 3690640, 3707520,
+  3723392, 73995, 74019, 75017, 82187, 83209, 106762, 106786, 149515, 149529,
+  204811, 205833, 213003, 213066, 213080, 270603, 270627, 295242, 295746, 303370,
+  305162, 305666, 403461, 529060, 529556, 529572, 533541, 607489, 631072, 656405,
+  660500, 664581, 676880, 730113, 791076, 794661, 794913, 795172, 823840, 925701,
+  1082146, 1082178, 1082304, 1130584, 1130704, 1131544, 1131784, 1147170, 1578144, 2152512,
+  2234388, 2365956, 2496516, 2496576, 2625684, 2626180, 2756628, 2773008, 2888196, 2920960,
+  3018756, 3162200, 3179074, 133141, 272900]
+
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 6000
+
+theorem small_zeros : (zeros.all fun z => z < 4194304) = true := by decide +kernel
+
+theorem checked_zeros : initial row zeros 22 0 0 = true := by decide +kernel
+
+#print axioms checked_zeros
+end Bounds1011.Base

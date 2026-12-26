@@ -49,9 +49,18 @@ import ErdosGraph3.FiveCore
 import ErdosGraph3.FiveBatch
 import ErdosGraph3.FiveTen
 import ErdosGraph3.FiveNine
+import ErdosGraph3.TriangleSix
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811 and 902.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902 and 1011.
+
+For problem 1011, TriangleSix gives the lower bound
+f_6(n) >= floor(n^2/4) - 7n + 93 for n >= 53. The eventual formula
+floor(n^2/4) - 6n + 1 fails throughout [43,91]. In particular,
+the least possible starting order is at least 92. We adapt the
+43-vertex graph of OpenAI Codex and Cinna Davis for seven colours.
+All colour exclusions are checked in the kernel from finite data.
+https://itsdavis.com/solved-conjectures/results/erdos-1011/
 
 For problem 609, OddQuadratic proves f(k) <= 64 k^2 - 1
 for all k >= 1. Even in a cover of the pairs on 2^k+1 vertices
@@ -535,3 +544,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds902.uniform_77155
 #print axioms Bounds902.uniform_772
 #print axioms Bounds902.uniform_77214
+#print axioms Bounds1011.Base.six
+#print axioms Bounds1011.six_linear
+#print axioms Bounds1011.six_balanced
+#print axioms Bounds1011.six_gap
+#print axioms Bounds1011.six_failure
+#print axioms Bounds1011.order91
+#print axioms Bounds1011.six_cutoff
