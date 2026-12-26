@@ -19,9 +19,10 @@ import ErdosGraph3.BooksGap
 import ErdosGraph3.BooksLong
 import ErdosGraph3.BooksMany
 import ErdosGraph3.BooksBeyond
+import ErdosGraph3.RainbowBiclique
 
 /-!
-Partial results for Erdős problems 112, 600 and 902.
+Partial results for Erdős problems 112, 600, 811 and 902.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -50,6 +51,20 @@ for any fixed A >= 0, C > 0, p > 1, again with divergent reciprocal
 sum of starts. The proof uses the last order with a small gap up to
 2m, then the first unsuccessful start after it. This crosses 2m
 in at most two duplications.
+
+For problem 811 let m >= 4 be even. Each vertex has degree d in
+each colour. Write L(x,y) for the number of other vertices z with
+the two edges xz,yz of the same colour. On ordered distinct pairs
+its mean is d-1. If there is no rainbow K(2,m/2), then
+  (m-3) Var(L) >= (m-1) d (d-m+2)
+  (m-3) max (L+1) >= (m-2) (2d-m+1).
+In particular L <= 2d everywhere forces a rainbow K(2,4) for m=8
+and d >= 24. This leaves unrestricted colourings open. The proof
+combines a signed matrix inequality from Tutte barriers with a
+diagonal shift and an exact four-walk count. For related matching
+and walk counts see github.com/QingCaiA/balanced-rainbow-books and
+github.com/6l5uar/erdos-811. For the biclique classification project
+see github.com/Javilop/erdos-811-bicliques.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -97,6 +112,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds600.stretch_log_rich
 #print axioms Bounds600.double_criterion
 #print axioms Bounds600.beyond_double
+#print axioms Bounds811.from_matching
+#print axioms Bounds811.trace_barrier
+#print axioms Bounds811.agreement_variance
+#print axioms Bounds811.agreement_max
+#print axioms Bounds811.rainbow_K24
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
