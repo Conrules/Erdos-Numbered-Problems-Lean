@@ -8,6 +8,8 @@ import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
 import ErdosGraph3.SchutteTo32
+import ErdosGraph3.SchutteEffective
+import ErdosGraph3.SchutteFine
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -22,6 +24,12 @@ some published or announced bounds. The tables extend computation beyond
 the range 5 through 12 in Patel's December 2026 note. The strictness flag
 in SchutteLift is kept whenever removing a single internal predecessor
 permits the stronger count, including at successive stages.
+
+SchutteEffective and SchutteFine prove explicit thresholds with integer
+products. The coefficients are below the asymptotic one in Patel's note
+and below the 0.77153268 theorem in github.com/Svyable/erdos-902.
+For other Lean developments on the classical bounds see also
+github.com/jaredwilder/erdos902 and github.com/liuhua3251/erdos-902-schutte-tournaments.
 -/
 #print axioms Bounds112.k9_3
 #print axioms Bounds112.k10_3
@@ -40,3 +48,5 @@ permits the stronger count, including at successive stages.
 #print axioms Bounds902.f13_lower
 #print axioms Bounds902.f14_lower
 #print axioms Bounds902.f32_lower
+#print axioms Bounds902.uniform_three_quarters
+#print axioms Bounds902.uniform_7695032
