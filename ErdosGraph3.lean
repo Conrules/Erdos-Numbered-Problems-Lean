@@ -15,6 +15,7 @@ import ErdosGraph3.RadoExact
 import ErdosGraph3.RadoAsymptotic
 import ErdosGraph3.RadoAll
 import ErdosGraph3.RadoThrough32
+import ErdosGraph3.StarIntervals
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -40,7 +41,14 @@ import ErdosGraph3.FiveTen
 import ErdosGraph3.FiveNine
 
 /-!
-Partial results for Erdős problems 112, 600, 811 and 902.
+Partial results for Erdős problems 85, 112, 552, 600, 811 and 902.
+
+For problems 552 and 85, StarIntervals rules out a four-cycle-free
+graph on m^2 + m + 6 vertices of minimum degree at least m+1
+when m is even, m >= 4096 and (4j)^2 + 10 <= m <= (4j+2)^2 - 16
+for some natural j. Hence R(C4, K(1,m^2+5)) <= m^2+m+6 there.
+This includes two infinite endpoint sequences outside the
+previous margins at offset five. It concerns part (i) of 552.
 
 For problem 112, RadoTable gives upper bounds on k(n,3) through
 n = 256. In particular k(10,3) <= 90, k(11,3) <= 108,
@@ -307,6 +315,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.regular28
 #print axioms Bounds112.regular29
 #print axioms Bounds112.regular31
+#print axioms Bounds552.regular
+#print axioms Bounds552.Near.local_bound
+#print axioms Bounds552.Near.sign_test
+#print axioms Bounds552.Near.five_first
+#print axioms Bounds552.Near.five_second
+#print axioms Bounds552.Five.window
+#print axioms Bounds552.erdos552_five
+#print axioms Bounds552.erdos85_five
+#print axioms Bounds552.left_endpoint
+#print axioms Bounds552.right_endpoint
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
