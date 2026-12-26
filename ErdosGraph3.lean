@@ -12,6 +12,7 @@ import ErdosGraph3.RadoAffine
 import ErdosGraph3.RadoMeanBound
 import ErdosGraph3.RadoQuarter
 import ErdosGraph3.RadoExact
+import ErdosGraph3.RadoAsymptotic
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -87,6 +88,14 @@ The table is proved from scratch using integer weighted averages,
 parity and coupled cuts. RadoBoard uses the smaller independence
 bound inside each surviving set when summing the private cuts.
 The 31 upper bound announced for n = 6 is stronger.
+
+RadoLog and RadoAsymptotic give k(n,3) <= C n^2 / log n
+eventually for every C > 3.146193221. Here log is natural.
+The order of growth is known. The proof uses weights on independent
+sets and exploits the two independent sides of every neighbourhood.
+For log n >= 1 the explicit estimate is
+(1 + log n - 2 log log n) (k(n,3) - n)
+  <= n^2 (3.146193221 + 7.292386442 / log n).
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -257,6 +266,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.interval12
 #print axioms Bounds112.interval13
 #print axioms Bounds112.interval14
+#print axioms Bounds112.HardCore.bipartite
+#print axioms Bounds112.HardCore.coeff_log
+#print axioms Bounds112.HardCore.local_to_global
+#print axioms Bounds112.erdos112_activity
+#print axioms Bounds112.erdos112_log
+#print axioms Bounds112.erdos112_asymptotic
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
