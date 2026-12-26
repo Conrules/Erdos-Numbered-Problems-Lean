@@ -10,6 +10,7 @@ import ErdosGraph3.SchutteTo16
 import ErdosGraph3.SchutteTo32
 import ErdosGraph3.SchutteEffective
 import ErdosGraph3.SchutteFine
+import ErdosGraph3.SchutteChange
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -50,3 +51,4 @@ github.com/jaredwilder/erdos902 and github.com/liuhua3251/erdos-902-schutte-tour
 #print axioms Bounds902.f32_lower
 #print axioms Bounds902.uniform_three_quarters
 #print axioms Bounds902.uniform_7695032
+#print axioms Bounds902.Sample.Selector.simultaneous
