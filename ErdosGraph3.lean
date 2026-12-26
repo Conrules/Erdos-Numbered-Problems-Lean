@@ -11,6 +11,7 @@ import ErdosGraph3.RadoLoss
 import ErdosGraph3.RadoAffine
 import ErdosGraph3.RadoMeanBound
 import ErdosGraph3.RadoQuarter
+import ErdosGraph3.RadoExact
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -77,6 +78,15 @@ subproblem. RadoCoupling sums these inequalities. RadoStronger uses
 the degree deficit of the zero-neighbour set in strong induction,
 and RadoJoint averages over roots. RadoQuarterStep checks the
 resulting cubic inequality.
+
+RadoExact gives k(n,3) = 1,4,9,15,23 for 1 <= n <= 5.
+Its table proves k(6,3) <= 32, k(7,3) <= 43, k(8,3) <= 56 and
+the following intervals for n = 9 through 14, respectively
+  [61,70], [68,85], [79,102], [86,121], [103,141], [110,162].
+The table is proved from scratch using integer weighted averages,
+parity and coupled cuts. RadoBoard uses the smaller independence
+bound inside each surviving set when summing the private cuts.
+The 31 upper bound announced for n = 6 is stronger.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -228,6 +238,25 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.erdos112_quarter
 #print axioms Bounds112.erdos112_at_100
 #print axioms Bounds112.erdos112_at_256
+#print axioms Bounds112.Limited.root_balance
+#print axioms Bounds112.deficit_even
+#print axioms Bounds112.Finite.price_sound
+#print axioms Bounds112.Finite.test_sound
+#print axioms Bounds112.Finite.checked16
+#print axioms Bounds112.exact1
+#print axioms Bounds112.exact2
+#print axioms Bounds112.exact3
+#print axioms Bounds112.exact4
+#print axioms Bounds112.exact5
+#print axioms Bounds112.erdos112_at_6
+#print axioms Bounds112.erdos112_at_7
+#print axioms Bounds112.erdos112_at_8
+#print axioms Bounds112.interval9
+#print axioms Bounds112.interval10
+#print axioms Bounds112.interval11
+#print axioms Bounds112.interval12
+#print axioms Bounds112.interval13
+#print axioms Bounds112.interval14
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
