@@ -11,8 +11,8 @@ open Real LogCert
 theorem endpoint_cert {a b : ℝ} (m n i j u v : ℕ) (pos : 0 < n) (lt : n < m)
     (h : Above (2^i*n) m u 100000000000 17)
     (k : Above (2^j*(m-n)) m v 100000000000 17)
-    (e : a*((m:ℝ)/n)+b ≤ (i:ℝ)*0.6931471803 - (u:ℝ)/100000000000 +
-      ((m:ℝ)/n-1)*((j:ℝ)*0.6931471803 - (v:ℝ)/100000000000)) :
+    (e : a*((m:ℝ)/n)+b ≤ (i:ℝ)*0.69314718055994 - (u:ℝ)/100000000000 +
+      ((m:ℝ)/n-1)*((j:ℝ)*0.69314718055994 - (v:ℝ)/100000000000)) :
     Endpoint a b ((m:ℝ)/n) := by
   have pn : (0:ℝ) < n := by positivity
   have l : (n:ℝ) < m := by exact_mod_cast lt

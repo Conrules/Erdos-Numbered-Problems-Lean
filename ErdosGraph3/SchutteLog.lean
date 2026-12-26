@@ -60,8 +60,13 @@ theorem log_upper {a b u d k : ℕ} (bound : Above a b u d k) :
   exact part.trans (mul_le_mul_of_nonneg_left (Real.sum_le_exp_of_nonneg
     (show 0 ≤ (u:ℝ)/d by positivity) (k+1)) (by positivity))
 
+theorem two_lower : 0.69314718055994 ≤ log 2 := by
+  rw [le_log_iff_exp_le (by norm_num)]
+  refine (Real.exp_bound' (by norm_num) (by norm_num) (n := 16) (by decide)).trans ?_
+  norm_num [sum_range_succ,Nat.factorial]
+
 theorem log_lower {a b u d k t : ℕ} (bound : Above (2^t*b) a u d k) :
-    (t:ℝ)*0.6931471803 - (u:ℝ)/d ≤ log ((a:ℝ)/b) := by
+    (t:ℝ)*0.69314718055994 - (u:ℝ)/d ≤ log ((a:ℝ)/b) := by
   have h := log_upper bound
   have hb : 0 < b := Nat.pos_of_ne_zero fun z => by
     have hpos := bound.1
@@ -71,6 +76,6 @@ theorem log_lower {a b u d k t : ℕ} (bound : Above (2^t*b) a u d k) :
   rw [log_div (by positivity) (by positivity),log_mul (by positivity) (by positivity),
       log_pow] at h
   rw [log_div (by positivity) (by positivity)]
-  linarith only [h, mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le (Nat.cast_nonneg (α := ℝ) t)]
+  linarith only [h, mul_le_mul_of_nonneg_left two_lower (Nat.cast_nonneg (α := ℝ) t)]
 
 end Bounds902.LogCert

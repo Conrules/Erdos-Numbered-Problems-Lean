@@ -13,6 +13,7 @@ import ErdosGraph3.SchutteFine
 import ErdosGraph3.SchutteChange
 import ErdosGraph3.SchutteDepth2
 import ErdosGraph3.SchutteSix
+import ErdosGraph3.SchutteNine
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -35,6 +36,7 @@ For other Lean developments on the classical bounds see also
 github.com/jaredwilder/erdos902 and github.com/liuhua3251/erdos-902-schutte-tournaments.
 
 SchutteSix proves f(n) >= 0.7721381 n 2^n for n >= 10^12.
+SchutteNine strengthens this to f(n) >= 0.77215008 n 2^n on the same range.
 SchutteChange compares multiple samples along one branch. SchutteDepth6
 uses all pairs of rounds, then SchutteTail extends the depth estimate
 by the finite product method. This improves the coefficient 0.77153268
@@ -64,3 +66,5 @@ growth of f remains open.
 #print axioms Bounds902.Sample.depth2
 #print axioms Bounds902.Sample.depth6
 #print axioms Bounds902.uniform_7721381
+#print axioms Bounds902.Sample.depth9
+#print axioms Bounds902.uniform_77215008
