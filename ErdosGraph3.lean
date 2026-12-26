@@ -56,9 +56,18 @@ import ErdosGraph3.TriangleTrade
 import ErdosGraph3.TriangleMinimum
 import ErdosGraph3.TriangleSevenMinimum
 import ErdosGraph3.TriangleThreshold77
+import ErdosGraph3.ParityFamily
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011 and 1013.
+
+ParityFamily proves h_3(6+t) <= 37*2^t+3 for every t >= 0. In
+particular h_3(8) <= 151, h_3(9) <= 299 and h_3(10) <= 595.
+For eight colours this lowers the upper bound of 155 in Table 1
+of Exoo and Goedgebeur. https://arxiv.org/abs/1805.06713
+The argument uses a mod-two obstruction on restricted signed
+faces of the initial graph. ParityLift proves that the obstruction
+persists and increases in degree at each step.
 
 TriangleSevenMinimum verifies h_3(7) <= 77 and h_3(8) <= 155,
 using the order-77 graph of Exoo and Goedgebeur and a colour
@@ -613,3 +622,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.family77
 #print axioms Bounds1011.many_77_linear
 #print axioms Bounds1011.many_77_balanced
+#print axioms Bounds1013.Parity.Frame.height
+#print axioms Bounds1013.Parity.Input.obstruction
+#print axioms Bounds1013.Parity.Input.witness
+#print axioms Bounds1013.small_realization
+#print axioms Bounds1013.small_family
+#print axioms Bounds1013.eight_151
+#print axioms Bounds1013.nine_299
+#print axioms Bounds1013.ten_595
+#print axioms Bounds1013.saving
