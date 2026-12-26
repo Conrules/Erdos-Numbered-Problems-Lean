@@ -17,6 +17,7 @@ import ErdosGraph3.RadoAll
 import ErdosGraph3.RadoThrough32
 import ErdosGraph3.StarIntervals
 import ErdosGraph3.StarExact
+import ErdosGraph3.StarPlateau
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -56,6 +57,15 @@ result. For q = 4^k, k >= 6, the Ramsey number at (q-1)^2+3
 is q(q-1)+4 and the minimum-degree threshold at q(q-1)+4 is q.
 StarConstruction gives both lower bounds at every offset
 from 0 through q-1, for every power of two q >= 2.
+
+StarPlateau gives consecutive exact values. For b = q(q-1)
+and q = 2^k with k >= 3, the degree threshold is q at orders
+b through b+3. At q = 4^k with k >= 6 this extends to b+4.
+It is nondecreasing at the steps entering and leaving these
+intervals as well. Included are exact Ramsey values b+r+1
+at (q-1)^2+r leaves for r = 0,1,2 and also r = 3 in the
+second family. At offset two we use an integral commutator
+and projection ranks for the odd-period obstruction.
 
 For problem 112, RadoTable gives upper bounds on k(n,3) through
 n = 256. In particular k(10,3) <= 90, k(11,3) <= 108,
@@ -341,6 +351,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.erdos85_three
 #print axioms Bounds552.exact_three
 #print axioms Bounds552.powers_four
+#print axioms Bounds552.Two.commutator
+#print axioms Bounds552.Two.odd_trace
+#print axioms Bounds552.Two.odd_period
+#print axioms Bounds552.Two.even_period
+#print axioms Bounds552.Near.two_square
+#print axioms Bounds552.fifty_one
+#print axioms Bounds552.exact_offsets
+#print axioms Bounds552.exact_offsets_four
+#print axioms Bounds552.threshold_range
+#print axioms Bounds552.threshold_four
+#print axioms Bounds552.erdos85_range
+#print axioms Bounds552.erdos85_range_four
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
