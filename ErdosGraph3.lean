@@ -22,6 +22,7 @@ import ErdosGraph3.BooksBeyond
 import ErdosGraph3.RainbowBiclique
 import ErdosGraph3.RainbowMultiplicity
 import ErdosGraph3.FourEleven
+import ErdosGraph3.FourGraph
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -84,6 +85,12 @@ the three quadratic forms, FourMargins supplies the averaging, and
 FourModel handles coinciding vertices. No floating-point calculation
 is used in the proof.
 
+FourGraph proves the balanced rainbow property in the graph formulation
+for each eleven-edge graph built from four vertices by adding vertices
+with at most one earlier neighbour. This includes any K4 with seven
+edges added as tree attachments or forest components. The explicit
+sufficient threshold is n >= 11 |V(G)| + 1.
+
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
 and a verified bit-mask test for common predecessors.
@@ -145,6 +152,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Four.eleven_count
 #print axioms Bounds811.Four.positive_fraction
 #print axioms Bounds811.Four.rainbow_eleven
+#print axioms Bounds811.Grows.embed
+#print axioms Bounds811.erdos811_eleven
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
