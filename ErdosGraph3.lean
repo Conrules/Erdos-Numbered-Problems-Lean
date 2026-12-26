@@ -31,6 +31,7 @@ import ErdosGraph3.FourGraph
 import ErdosGraph3.FiveCore
 import ErdosGraph3.FiveBatch
 import ErdosGraph3.FiveTen
+import ErdosGraph3.FiveNine
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -139,6 +140,10 @@ separating planes for Gram matrices. FiveTenEntries checks 21147
 colour equality patterns and FiveTenPatterns checks all assignments
 to ten edges up to palette permutations.
 
+FiveNine proves the corresponding result with n^4 / 166 for nine
+colours and the balanced rainbow property for the nine-edge family.
+Both verifications use exact integer arithmetic in the Lean kernel.
+
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
 and a verified bit-mask test for common predecessors.
@@ -229,6 +234,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Ten.fraction
 #print axioms Bounds811.Five.Ten.rainbow
 #print axioms Bounds811.erdos811_ten
+#print axioms Bounds811.Five.Nine.certificate
+#print axioms Bounds811.Five.Nine.fraction
+#print axioms Bounds811.Five.Nine.rainbow
+#print axioms Bounds811.erdos811_nine
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
