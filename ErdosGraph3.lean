@@ -25,6 +25,7 @@ import ErdosGraph3.BipartiteRange
 import ErdosGraph3.BipartiteEven
 import ErdosGraph3.BipartiteDiagonal
 import ErdosGraph3.BipartiteRatio
+import ErdosGraph3.OddQuadratic
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -50,7 +51,16 @@ import ErdosGraph3.FiveTen
 import ErdosGraph3.FiveNine
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 811 and 902.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811 and 902.
+
+For problem 609, OddQuadratic proves f(k) <= 64 k^2 - 1
+for all k >= 1. Even in a cover of the pairs on 2^k+1 vertices
+by k graphs, one graph contains an odd cycle shorter than 64 k^2.
+This refines the 16384 k^2 estimate of Cinna Davis and contributors
+using reciprocal uniform sampling, a quadratic discount in the
+moment calculation and a new estimate of the cancellation loss.
+The tensor and Clifford machinery uses their MIT-licensed work.
+https://itsdavis.com/solved-conjectures/results/erdos-609-short-odd-cycles/
 
 For problem 558, BipartiteOdd proves R_q(K(2,3)) >= 2q^2+1
 for every odd prime power q > 3. A symmetric two-block
@@ -289,6 +299,9 @@ SchutteRange uses an integer triangular window and an explicit log loss.
 It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 0.772 from 2350000, and 0.77214 from 250000000.
 -/
+#print axioms Bounds609.cover_short
+#print axioms Bounds609.monochromatic_short
+#print axioms Bounds609.erdos609_upper
 #print axioms Bounds112.k9_3
 #print axioms Bounds112.k10_3
 #print axioms Bounds112.k11_3
