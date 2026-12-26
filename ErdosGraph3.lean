@@ -16,6 +16,7 @@ import ErdosGraph3.SchutteSix
 import ErdosGraph3.SchutteNine
 import ErdosGraph3.SchutteRange
 import ErdosGraph3.BooksGap
+import ErdosGraph3.BooksLong
 
 /-!
 Partial results for Erdős problems 112, 600 and 902.
@@ -26,6 +27,13 @@ via Behrend's construction and triangle removal. Neither of the two
 limits follows from unboundedness. For earlier arguments see
 github.com/Foundation-0/math0/tree/main/studies/erdos-open-progress/erdos-600
 and github.com/juanfran/erdos-600-triangle-thresholds.
+
+BooksLong strengthens the width of the intervals in the first-gap
+case. For every 1 < a < 2, p > 1 and C > 0 there are arbitrarily large
+x such that for all integers x <= y <= a*x,
+  e(y,3) - e(y,2) > C (e(y,2)-1) / (log x)^p.
+The proof uses exact partial duplication with the n(n+1) normalization
+and transports density between intervals.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -66,6 +74,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
 #print axioms Bounds600.gap_frequently
+#print axioms Bounds600.scale_transfer
+#print axioms Bounds600.stretch_log
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
