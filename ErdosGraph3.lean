@@ -21,6 +21,7 @@ import ErdosGraph3.BooksMany
 import ErdosGraph3.BooksBeyond
 import ErdosGraph3.RainbowBiclique
 import ErdosGraph3.RainbowMultiplicity
+import ErdosGraph3.FourEleven
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -72,6 +73,16 @@ at each ordered pair. For m=8 and L <= 2d, one pair tolerates every ban
 of u vertices if d >= 8u+24. RainbowMultiplicity shows that for d >= 47
 there are at least d^2 (1 + floor((d-47)/1024))^4 / 2 rainbow K(2,4)
 copies with ordered poles and unordered middle sets.
+
+FourEleven treats completely balanced eleven-colourings without
+additional hypotheses. Every positive colour degree d suffices for
+a rainbow K4. At least n^4/429 ordered quadruples work, n = 11d+1.
+This extends the result for m >= 12 in the SlackTheorems file at
+github.com/6l5uar/erdos-811. FourPointwise checks the integer
+certificate for every pattern of six edge colours. FourGram certifies
+the three quadratic forms, FourMargins supplies the averaging, and
+FourModel handles coinciding vertices. No floating-point calculation
+is used in the proof.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -129,6 +140,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.many_K24
 #print axioms Bounds811.supersaturation_K24
 #print axioms Bounds811.sixth_power_K24
+#print axioms Bounds811.Four.pointwise
+#print axioms Bounds811.Four.kernel_nonneg
+#print axioms Bounds811.Four.eleven_count
+#print axioms Bounds811.Four.positive_fraction
+#print axioms Bounds811.Four.rainbow_eleven
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
