@@ -15,9 +15,17 @@ import ErdosGraph3.SchutteDepth2
 import ErdosGraph3.SchutteSix
 import ErdosGraph3.SchutteNine
 import ErdosGraph3.SchutteRange
+import ErdosGraph3.BooksGap
 
 /-!
-Partial results for Erdős problems 112 and 902.
+Partial results for Erdős problems 112, 600 and 902.
+
+For problem 600, BooksGap proves an unbounded subsequence of additive
+gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
+via Behrend's construction and triangle removal. Neither of the two
+limits follows from unboundedness. For earlier arguments see
+github.com/Foundation-0/math0/tree/main/studies/erdos-open-progress/erdos-600
+and github.com/juanfran/erdos-600-triangle-thresholds.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -54,6 +62,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.k12_3
 #print axioms Bounds112.k13_3
 #print axioms Bounds112.k14_3
+#print axioms Bounds600.threshold_eq
+#print axioms Bounds600.twin_clone
+#print axioms Bounds600.F_subquad
+#print axioms Bounds600.gap_frequently
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
