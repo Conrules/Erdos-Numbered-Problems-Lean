@@ -6,6 +6,9 @@ import ErdosGraph3.K13
 import ErdosGraph3.K14
 import ErdosGraph3.RadoTable
 import ErdosGraph3.RadoUniform
+import ErdosGraph3.RadoDigraph
+import ErdosGraph3.RadoLoss
+import ErdosGraph3.RadoAffine
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -50,6 +53,13 @@ At half the independence bound, the savings exceed the amount
 allowed by the induction hypothesis. This is an explicit finite
 estimate. The order of growth n^2 / log n is known from the paper
 of Ihringer, Rajendraprasad and Weinert.
+
+RadoAffine improves the uniform estimate for n >= 10. With
+w = sqrt 17 - 1, it gives, for every n >= 1,
+  8 k(n,3) <= 121 + w (2 n^2 + 3 n - 41).
+Its leading coefficient is 0.7807764064... . RadoLoss keeps
+the total degree deficit of the surviving subgraph. RadoDigraph
+transfers the estimates to the formulation with Mathlib digraphs.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -175,6 +185,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.Potential.large_case
 #print axioms Bounds112.upper_polynomial
 #print axioms Bounds112.upper_improvement
+#print axioms Bounds112.directed_three
+#print axioms Bounds112.erdos112_upper
+#print axioms Bounds112.Limited.transition
+#print axioms Bounds112.Transition.loss
+#print axioms Bounds112.Limited.affine
+#print axioms Bounds112.erdos112_sqrt
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
