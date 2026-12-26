@@ -17,6 +17,7 @@ import ErdosGraph3.SchutteNine
 import ErdosGraph3.SchutteRange
 import ErdosGraph3.BooksGap
 import ErdosGraph3.BooksLong
+import ErdosGraph3.BooksMany
 
 /-!
 Partial results for Erdős problems 112, 600 and 902.
@@ -34,6 +35,13 @@ x such that for all integers x <= y <= a*x,
   e(y,3) - e(y,2) > C (e(y,2)-1) / (log x)^p.
 The proof uses exact partial duplication with the n(n+1) normalization
 and transports density between intervals.
+
+BooksMany proves that the set of these x has divergent reciprocal sum.
+For each fixed r >= 2, BooksIntervals gives the same divergence for
+simultaneous inequalities on x <= y <= x + x/(log x)^p with p > 1,
+  e(y,r+1) - e(y,r) > C (e(y,r)-1) / (log x)^(2p).
+Compare the intervals of width x/(log x)^(2p) for r >= 3 in
+github.com/juanfran/erdos-600-triangle-thresholds/blob/main/proof.md.
 
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
@@ -76,6 +84,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds600.gap_frequently
 #print axioms Bounds600.scale_transfer
 #print axioms Bounds600.stretch_log
+#print axioms Bounds600.harmonic_criterion
+#print axioms Bounds600.intervals_log
+#print axioms Bounds600.stretch_log_rich
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
