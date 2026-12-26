@@ -10,6 +10,7 @@ import ErdosGraph3.RadoDigraph
 import ErdosGraph3.RadoLoss
 import ErdosGraph3.RadoAffine
 import ErdosGraph3.RadoMeanBound
+import ErdosGraph3.RadoQuarter
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -68,6 +69,14 @@ for n >= 1, hence k(n,3) <= n^2 - n for n >= 9. RadoMoments
 averages over all choices of a deleted vertex with its neighbourhood.
 The exact multiplicity d(y)+1 of every deleted y produces a negative
 second moment. RadoCubic supplies a polynomial certificate.
+
+RadoQuarter proves 4 k(n,3) + 7 <= 3 n^2 + 8 n for all n >= 1.
+For example, k(100,3) <= 7698 and k(256,3) <= 49662. RadoPrivate
+puts vertices with zero and one neighbour in the same smaller
+subproblem. RadoCoupling sums these inequalities. RadoStronger uses
+the degree deficit of the zero-neighbour set in strong induction,
+and RadoJoint averages over roots. RadoQuarterStep checks the
+resulting cubic inequality.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -209,6 +218,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.Mean.step
 #print axioms Bounds112.erdos112_mean
 #print axioms Bounds112.erdos112_improved
+#print axioms Bounds112.Limited.private_cut
+#print axioms Bounds112.Limited.coupled
+#print axioms Bounds112.Quarter.envelope
+#print axioms Bounds112.Limited.refined_pair
+#print axioms Bounds112.Quarter.step
+#print axioms Bounds112.Limited.coupled_induction
+#print axioms Bounds112.Limited.quarter_order
+#print axioms Bounds112.erdos112_quarter
+#print axioms Bounds112.erdos112_at_100
+#print axioms Bounds112.erdos112_at_256
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
