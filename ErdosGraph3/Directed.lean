@@ -17,7 +17,7 @@ def Forces (k N : ℕ) : Prop :=
   ∀ G : Fin N → Fin N → Prop,
     (∃ s : Finset (Fin N), k ≤ s.card ∧ Independent G s) ∨ Triangle G
 
-private theorem small (nt : ¬ Triangle G) (k : ℕ) (s : Finset V)
+theorem independent_limit (nt : ¬ Triangle G) (k : ℕ) (s : Finset V)
     (hi : ∀ t ⊆ s, Independent G t → t.card ≤ k) : s.card ≤ k*k + 2*k := by
   classical
   induction k generalizing s with
@@ -84,7 +84,7 @@ theorem exists_forcing (k : ℕ) : ∃ N, Forces k N := by
   · exact Or.inr ht
   left
   by_contra h
-  have hm := small G ht k Finset.univ (by
+  have hm := independent_limit G ht k Finset.univ (by
     intro s _ hs
     by_contra! he
     exact h ⟨s,he.le,hs⟩)

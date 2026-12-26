@@ -4,6 +4,7 @@ import ErdosGraph3.K11
 import ErdosGraph3.K12
 import ErdosGraph3.K13
 import ErdosGraph3.K14
+import ErdosGraph3.RadoTable
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -28,6 +29,17 @@ import ErdosGraph3.FiveBatch
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
+
+For problem 112, RadoTable gives upper bounds on k(n,3) through
+n = 256. In particular k(10,3) <= 90, k(11,3) <= 108,
+k(12,3) <= 129, k(13,3) <= 151, k(14,3) <= 174, k(20,3) <= 351,
+and k(100,3) <= 8535. The upper bounds hold for arbitrary digraphs.
+RadoCut accounts for the shortfall of an independent neighbourhood
+side. RadoPeel keeps degree bounds on all remaining subsets through
+successive deletions. No finite graph classification is assumed.
+Compare the n^2 - n + 3 bound of Ihringer, Rajendraprasad and Weinert
+(arXiv:1707.09556) and the n^2 - n + 1 bound for n >= 6 conditional
+on two computations in Orden's preprint (aiXiv 2612.07693).
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -134,6 +146,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.k12_3
 #print axioms Bounds112.k13_3
 #print axioms Bounds112.k14_3
+#print axioms Bounds112.Limited.cut
+#print axioms Bounds112.Budget.step
+#print axioms Bounds112.State.next
+#print axioms Bounds112.table_upper
+#print axioms Bounds112.upper10
+#print axioms Bounds112.upper100
+#print axioms Bounds112.upper256
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
