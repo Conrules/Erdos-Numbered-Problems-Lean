@@ -27,6 +27,7 @@ import ErdosGraph3.FourEleven
 import ErdosGraph3.FourGraph
 import ErdosGraph3.FiveCore
 import ErdosGraph3.FiveBatch
+import ErdosGraph3.FiveTen
 
 /-!
 Partial results for Erdős problems 112, 600, 811 and 902.
@@ -120,6 +121,14 @@ quadruples). FiveVerify reduces validity to three finite tests.
 FivePack proves that the encoded inner products are exact, and
 FiveAverage proves the averaging argument with independent slots.
 
+FiveTen certifies at least n^4 / 42 ordered rainbow copies of K4 in
+every completely balanced ten-colouring of positive degree. Hence
+every ten-edge graph grown from four vertices as above has the balanced
+rainbow property. The data were found by linear programming with
+separating planes for Gram matrices. FiveTenEntries checks 21147
+colour equality patterns and FiveTenPatterns checks all assignments
+to ten edges up to palette permutations.
+
 For problem 902 the Szekeres--Szekeres lower bound and the small values
 are known results. The code includes a direct construction for nonvacuity
 and a verified bit-mask test for common predecessors.
@@ -200,6 +209,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.count
 #print axioms Bounds811.Five.density
 #print axioms Bounds811.Five.graph
+#print axioms Bounds811.Five.Ten.certificate
+#print axioms Bounds811.Five.Ten.fraction
+#print axioms Bounds811.Five.Ten.rainbow
+#print axioms Bounds811.erdos811_ten
 #print axioms Bounds902.f_spec
 #print axioms Bounds902.szekeres
 #print axioms Bounds902.f_two
