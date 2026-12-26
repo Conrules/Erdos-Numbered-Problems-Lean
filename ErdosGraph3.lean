@@ -23,6 +23,7 @@ import ErdosGraph3.BipartiteOdd
 import ErdosGraph3.BipartiteTensor
 import ErdosGraph3.BipartiteRange
 import ErdosGraph3.BipartiteEven
+import ErdosGraph3.BipartiteDiagonal
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -70,6 +71,12 @@ even k >= 4. In fact every 55-vertex graph with at least
 on a subset and a completion by one vertex. BipartiteRange
 gives [51,55] for five colours and K(2,3), also [33,36],
 [99,105] and [163,171] for four, seven and nine colours.
+
+BipartiteDiagonal extends this upper bound to t=k, k+2
+and k+3 for every k >= 3. A rational projection onto the
+image of the residual matrix yields opposing rank bounds.
+For any prime power q >= 3 the least forcing order with
+q colours and K(2,q+1) lies in [q^3+1, q^3+q].
 
 For problems 552 and 85, StarIntervals rules out a four-cycle-free
 graph on m^2 + m + 6 vertices of minimum degree at least m+1
@@ -424,6 +431,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.erdos558_nine_range
 #print axioms Bounds558.odd_range
 #print axioms Bounds558.mixed_range
+#print axioms Bounds558.Trace.Regular.exclude
+#print axioms Bounds558.Extremal.Frame.rank_test
+#print axioms Bounds558.upper_near
+#print axioms Bounds558.upper_diagonal
+#print axioms Bounds558.diagonal_range
+#print axioms Bounds558.three_four
+#print axioms Bounds558.four_five
+#print axioms Bounds558.five_six
+#print axioms Bounds558.three_seven_range
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
