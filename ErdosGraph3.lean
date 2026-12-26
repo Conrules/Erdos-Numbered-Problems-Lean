@@ -16,6 +16,7 @@ import ErdosGraph3.RadoAsymptotic
 import ErdosGraph3.RadoAll
 import ErdosGraph3.RadoThrough32
 import ErdosGraph3.StarIntervals
+import ErdosGraph3.StarExact
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -49,6 +50,12 @@ when m is even, m >= 4096 and (4j)^2 + 10 <= m <= (4j+2)^2 - 16
 for some natural j. Hence R(C4, K(1,m^2+5)) <= m^2+m+6 there.
 This includes two infinite endpoint sequences outside the
 previous margins at offset five. It concerns part (i) of 552.
+
+StarExact formalizes a subfamily of Alcántara's offset-three
+result. For q = 4^k, k >= 6, the Ramsey number at (q-1)^2+3
+is q(q-1)+4 and the minimum-degree threshold at q(q-1)+4 is q.
+StarConstruction gives both lower bounds at every offset
+from 0 through q-1, for every power of two q >= 2.
 
 For problem 112, RadoTable gives upper bounds on k(n,3) through
 n = 256. In particular k(10,3) <= 90, k(11,3) <= 108,
@@ -325,6 +332,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.erdos85_five
 #print axioms Bounds552.left_endpoint
 #print axioms Bounds552.right_endpoint
+#print axioms Bounds552.Columns.thin
+#print axioms Bounds552.column_threshold
+#print axioms Bounds552.column_ramsey
+#print axioms Bounds552.Near.hubs_meet
+#print axioms Bounds552.Three.window
+#print axioms Bounds552.erdos552_three
+#print axioms Bounds552.erdos85_three
+#print axioms Bounds552.exact_three
+#print axioms Bounds552.powers_four
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
