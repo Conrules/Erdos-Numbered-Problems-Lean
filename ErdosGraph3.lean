@@ -54,9 +54,18 @@ import ErdosGraph3.TriangleSeven
 import ErdosGraph3.TriangleCutoff
 import ErdosGraph3.TriangleTrade
 import ErdosGraph3.TriangleMinimum
+import ErdosGraph3.TriangleSevenMinimum
+import ErdosGraph3.TriangleThreshold77
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011 and 1013.
+
+TriangleSevenMinimum verifies h_3(7) <= 77 and h_3(8) <= 155,
+using the order-77 graph of Exoo and Goedgebeur and a colour
+reduction to 50 cases on 35 vertices. https://arxiv.org/abs/1805.06713
+TriangleThreshold77 uses that graph to obtain f_7(77) >= 646,
+f_8(155) >= 2013 and a bound for each larger number of colours.
+The eight-colour bound improves on TriangleTrade for 163 <= n <= 890.
 
 TriangleTrade uses two 40-vertex graphs to extend the six-colour
 exclusion to [40,107] and improve the lower bound of Codex and
@@ -591,3 +600,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.eight_163_balanced
 #print axioms Bounds1013.six
 #print axioms Bounds1013.iterated_six
+#print axioms Bounds1013.Example.seven
+#print axioms Bounds1013.Example.seed
+#print axioms Bounds1013.seven
+#print axioms Bounds1013.eight
+#print axioms Bounds1013.iterated_seven
+#print axioms Bounds1011.seven_77_linear
+#print axioms Bounds1011.seven_77_balanced
+#print axioms Bounds1011.eight_155_linear
+#print axioms Bounds1011.eight_155_balanced
+#print axioms Bounds1011.eight_163_gain
+#print axioms Bounds1011.family77
+#print axioms Bounds1011.many_77_linear
+#print axioms Bounds1011.many_77_balanced
