@@ -11,9 +11,9 @@ m trials is at least 1/(m+1). We first prove this without division.
 namespace Bounds902.Sample
 open Finset
 
-private def term (m n i : ℕ) := n^i*(m-n)^(m-i)*m.choose i
+def term (m n i : ℕ) := n^i*(m-n)^(m-i)*m.choose i
 
-private theorem step_eq {m n i : ℕ} (lt : i < m) :
+theorem step_eq {m n i : ℕ} (lt : i < m) :
     (i+1)*(m-n)*term m n (i+1) = n*(m-i)*term m n i := by
   unfold term
   have d : m-i = m-(i+1)+1 := by omega
@@ -23,7 +23,7 @@ private theorem step_eq {m n i : ℕ} (lt : i < m) :
     _ = n*n^i*(m-n)^(m-(i+1)+1)*(m.choose (i+1)*(i+1)) := by ring
     _ = _ := by rw [c,d]; ring
 
-private theorem mode {m n : ℕ} (hm : n < m) (i : ℕ) (le : i ≤ m) :
+theorem mode {m n : ℕ} (hm : n < m) (i : ℕ) (le : i ≤ m) :
     term m n i ≤ term m n n := by
   rcases le_total i n with low | high
   · refine Nat.decreasingInduction

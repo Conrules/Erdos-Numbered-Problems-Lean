@@ -14,6 +14,7 @@ import ErdosGraph3.SchutteChange
 import ErdosGraph3.SchutteDepth2
 import ErdosGraph3.SchutteSix
 import ErdosGraph3.SchutteNine
+import ErdosGraph3.SchutteRange
 
 /-!
 Partial results for Erdős problems 112 and 902.
@@ -42,6 +43,10 @@ uses all pairs of rounds, then SchutteTail extends the depth estimate
 by the finite product method. This improves the coefficient 0.77153268
 in github.com/Svyable/erdos-902/blob/main/Iterate.md. The order of
 growth of f remains open.
+
+SchutteRange uses an integer triangular window and an explicit log loss.
+It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
+0.772 from 2350000, and 0.77214 from 250000000.
 -/
 #print axioms Bounds112.k9_3
 #print axioms Bounds112.k10_3
@@ -68,3 +73,9 @@ growth of f remains open.
 #print axioms Bounds902.uniform_7721381
 #print axioms Bounds902.Sample.depth9
 #print axioms Bounds902.uniform_77215008
+#print axioms Bounds902.Sample.modal_window
+#print axioms Bounds902.Sample.profile7
+#print axioms Bounds902.uniform_77045
+#print axioms Bounds902.uniform_77155
+#print axioms Bounds902.uniform_772
+#print axioms Bounds902.uniform_77214
