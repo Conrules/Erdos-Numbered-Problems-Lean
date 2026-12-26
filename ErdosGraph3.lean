@@ -5,6 +5,7 @@ import ErdosGraph3.K12
 import ErdosGraph3.K13
 import ErdosGraph3.K14
 import ErdosGraph3.RadoTable
+import ErdosGraph3.RadoUniform
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -40,6 +41,14 @@ successive deletions. No finite graph classification is assumed.
 Compare the n^2 - n + 3 bound of Ihringer, Rajendraprasad and Weinert
 (arXiv:1707.09556) and the n^2 - n + 1 bound for n >= 6 conditional
 on two computations in Orden's preprint (aiXiv 2612.07693).
+
+RadoUniform proves 20 k(n,3) + 10 <= 17 n^2 + 13 n for every n >= 1.
+In particular k(n,3) <= n^2 - n for n >= 10. RadoPolynomial uses
+a quartic lower estimate for the savings from successive deletions.
+At half the independence bound, the savings exceed the amount
+allowed by the induction hypothesis. This is an explicit finite
+estimate. The order of growth n^2 / log n is known from the paper
+of Ihringer, Rajendraprasad and Weinert.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -153,6 +162,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.upper10
 #print axioms Bounds112.upper100
 #print axioms Bounds112.upper256
+#print axioms Bounds112.Potential.budget_poly
+#print axioms Bounds112.Potential.large_case
+#print axioms Bounds112.upper_polynomial
+#print axioms Bounds112.upper_improvement
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
