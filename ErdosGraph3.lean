@@ -18,6 +18,7 @@ import ErdosGraph3.RadoThrough32
 import ErdosGraph3.StarIntervals
 import ErdosGraph3.StarExact
 import ErdosGraph3.StarPlateau
+import ErdosGraph3.Bipartite45
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -43,7 +44,12 @@ import ErdosGraph3.FiveTen
 import ErdosGraph3.FiveNine
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 600, 811 and 902.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 811 and 902.
+
+For problem 558, Bipartite45 gives a five-colouring on 45
+vertices without a monochromatic K(2,3), hence a lower bound
+of 46. The kernel checks a covering of the residues modulo 45
+and the nonzero differences in each row.
 
 For problems 552 and 85, StarIntervals rules out a four-cycle-free
 graph on m^2 + m + 6 vertices of minimum degree at least m+1
@@ -363,6 +369,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.threshold_four
 #print axioms Bounds552.erdos85_range
 #print axioms Bounds552.erdos85_range_four
+#print axioms Bounds558.Valid.lower
+#print axioms Bounds558.check45
+#print axioms Bounds558.avoid45
+#print axioms Bounds558.erdos558_five
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
