@@ -19,6 +19,7 @@ import ErdosGraph3.StarIntervals
 import ErdosGraph3.StarExact
 import ErdosGraph3.StarPlateau
 import ErdosGraph3.Bipartite45
+import ErdosGraph3.BipartiteOdd
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -46,10 +47,12 @@ import ErdosGraph3.FiveNine
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 811 and 902.
 
-For problem 558, Bipartite45 gives a five-colouring on 45
-vertices without a monochromatic K(2,3), hence a lower bound
-of 46. The kernel checks a covering of the residues modulo 45
-and the nonzero differences in each row.
+For problem 558, BipartiteOdd proves R_q(K(2,3)) >= 2q^2+1
+for every odd prime power q > 3. A symmetric two-block
+quadratic table gives a five-colouring on 50 vertices, hence
+R_5(K(2,3)) >= 51. The corresponding bounds with seven and
+nine colours are 99 and 163. Bipartite45 gives an independent
+cyclic construction on 45 vertices.
 
 For problems 552 and 85, StarIntervals rules out a four-cycle-free
 graph on m^2 + m + 6 vertices of minimum degree at least m+1
@@ -373,6 +376,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.check45
 #print axioms Bounds558.avoid45
 #print axioms Bounds558.erdos558_five
+#print axioms Bounds558.Table.lower
+#print axioms Bounds558.parameter
+#print axioms Bounds558.block_table
+#print axioms Bounds558.odd_bound
+#print axioms Bounds558.erdos558_five_51
+#print axioms Bounds558.avoid50
+#print axioms Bounds558.erdos558_seven
+#print axioms Bounds558.erdos558_nine
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
