@@ -13,6 +13,7 @@ import ErdosGraph3.RadoMeanBound
 import ErdosGraph3.RadoQuarter
 import ErdosGraph3.RadoExact
 import ErdosGraph3.RadoAsymptotic
+import ErdosGraph3.RadoAll
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -96,6 +97,13 @@ sets and exploits the two independent sides of every neighbourhood.
 For log n >= 1 the explicit estimate is
 (1 + log n - 2 log log n) (k(n,3) - n)
   <= n^2 (3.146193221 + 7.292386442 / log n).
+
+RadoAll gives k(n,j+2) <= n (C n / log n)^j for every j >= 0
+simultaneously when n is sufficiently large, for each C > 3.146193221.
+RadoGrowth proves the finite version n B^j for log n >= 1, with
+B = 1 + n (s + (6 + 2s)/log n) / (1 + log 2 + log n - 3 log log n)
+and s = 3.146193221. The two sides of a neighbourhood now have
+bounded internal degree. RadoCriterion allows other choices of B.
 
 For problem 600, BooksGap proves an unbounded subsequence of additive
 gaps at every fixed r >= 2. BooksAsymptotic supplies the two inputs
@@ -272,6 +280,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.erdos112_activity
 #print axioms Bounds112.erdos112_log
 #print axioms Bounds112.erdos112_asymptotic
+#print axioms Bounds112.HardCore.Sparse.moment
+#print axioms Bounds112.HardCore.Sparse.lower
+#print axioms Bounds112.HardCore.comparison
+#print axioms Bounds112.HardCore.sparse_ratio
+#print axioms Bounds112.Avoid.split
+#print axioms Bounds112.Avoid.step
+#print axioms Bounds112.Test.power
+#print axioms Bounds112.erdos112_criterion
+#print axioms Bounds112.erdos112_all_sizes
+#print axioms Bounds112.erdos112_uniform
 #print axioms Bounds600.threshold_eq
 #print axioms Bounds600.twin_clone
 #print axioms Bounds600.F_subquad
