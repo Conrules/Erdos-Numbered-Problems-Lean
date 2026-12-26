@@ -22,9 +22,9 @@ abbrev width (m t : ℕ) := m*top m t
 abbrev size (m t : ℕ) := (m+1)*top m t
 
 structure Dense (G : SimpleGraph V) [DecidableRel G.Adj] (m t : ℕ) : Prop where
-  large : 3 ≤ m
+  large : 2 ≤ m
   pos : 0 < t
-  spread : 2*t+1 < t*m
+  spread : t < t*m
   order : Fintype.card V = size m t
   edges : size m t * top m t ≤ (∑ x, G.degree x) + top m t
   cap : ∀ ⦃x y⦄, x ≠ y → co G x y ≤ t

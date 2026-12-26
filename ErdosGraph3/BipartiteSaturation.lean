@@ -5,8 +5,9 @@ import ErdosGraph3.BipartiteShortfall
 
 All deficient columns seen from full-degree rows must be the
 same column. Indeed the full-degree neighbours of any such
-column belong to a common set of at most d vertices, and two
-different columns would have more than t common neighbours.
+column lie in one small set. Charging each low vertex for
+the missing hits in that set, two different columns would
+have more than t common neighbours.
 
 A full-degree row with no shortfall exists, so dt is even.
 Counting the edges inside a neighbourhood now prohibits a
@@ -60,21 +61,29 @@ theorem Frame.cover (h : Frame G m t b H) (hx : x ∈ H) (u : lack G m t x y ≠
   exact mem_filter.mpr ⟨ih,fun e => u (Nat.eq_zero_of_le_zero
     ((p.trans (loss_le _ _ _ _ _)).trans e.le))⟩
 
+theorem Frame.column_low (h : Frame G m t b H) (hx : x ∈ H) (v : lack G m t x y ≠ 0) :
+    y ∉ H := by
+  intro hy
+  apply v
+  by_cases ne : x = y
+  · subst y; simp [lack,drop,h.high hx]
+  simp [lack,ne,h.full hx hy ne]
+
 theorem Frame.column (h : Frame G m t b H) (hx : x ∈ H) (u : lack G m t x y ≠ 0)
     {i : V} (hi : i ∈ H) (v : lack G m t i z ≠ 0) : y = z := by
   by_contra ne
   let B := G.neighborFinset y ∩ H
   let C := G.neighborFinset z ∩ H
-  have l : #(B ∪ C) ≤ top m t :=
-    (card_le_card (union_subset (h.cover hx u) (h.cover hi v))).trans h.small_trouble
+  have l : #(B ∪ C) ≤ #(trouble G m t H) :=
+    card_le_card (union_subset (h.cover hx u) (h.cover hi v))
   have r : #(B ∩ C) ≤ t :=
     (card_le_card (inter_subset_inter (inter_subset_left : B ⊆ G.neighborFinset y)
       (inter_subset_left : C ⊆ G.neighborFinset z))).trans (h.cap ne)
-  have a : t*m+b ≤ #B := h.lower y
-  have e : t*m+b ≤ #C := h.lower z
-  have := h.spread
+  have c : #(trouble G m t H) + 2*(t*m+1) ≤ top m t + #B + #C :=
+    h.two_columns (h.column_low hx u) (h.column_low hi v) ne
+  have : 2*t ≤ t*m := by nlinarith [h.large]
   have := card_inter_add_card_union B C
-  unfold top at l
+  unfold top at c
   omega
 
 theorem Frame.saturated (h : Frame G m t b H) (hx : x ∈ H) (y : V) :

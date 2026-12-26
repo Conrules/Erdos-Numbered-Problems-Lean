@@ -3,12 +3,11 @@ import ErdosGraph3.BipartiteCompletion
 /-!
 # A multicolour upper bound for Erdős 558
 
-For k >= 4 and 2 <= t < k we prove
+For k >= 3 and 1 <= t < k we prove
 
     R_k(K(2,t+1)) <= t k^2 + k.
 
-The same argument includes t=1 when k >= 5. The extremal
-statement is stronger. For n=k(tk+1), every graph on n
+The extremal statement is stronger. For n=k(tk+1), every graph on n
 vertices with twice its number of edges at least (n-1)(tk+1)
 contains K(2,t+1). The argument combines an integral second
 moment on a subset, the degree-class analysis, and the
@@ -52,7 +51,7 @@ theorem biclique (G : SimpleGraph V) [DecidableRel G.Adj] (ne : x ≠ y)
     · simp [completeBipartiteGraph] at g
   exact ⟨⟨⟨f,fun u => hom u⟩,inj⟩⟩
 
-theorem force_edges (large : 3 ≤ m) (pos : 0 < t) (range : t ≤ m) (spread : 2*t+1 < t*m)
+theorem force_edges (large : 2 ≤ m) (pos : 0 < t) (range : t ≤ m) (spread : t < t*m)
     (n : Fintype.card V = size m t)
     (deg : size m t * top m t ≤ (∑ x, G.degree x) + top m t) :
     completeBipartiteGraph (Fin 2) (Fin (t+1)) ⊑ G := by
@@ -99,7 +98,7 @@ theorem labels_total (C : TopEdgeLabeling (Fin N) (Fin k)) :
   rw [sum_comm]
   exact a
 
-theorem multicolour (large : 3 ≤ m) (pos : 0 < t) (range : t ≤ m) (spread : 2*t+1 < t*m) :
+theorem multicolour (large : 2 ≤ m) (pos : 0 < t) (range : t ≤ m) (spread : t < t*m) :
     Forces (m+1) 2 (t+1) (size m t) := by
   intro C
   by_contra no
@@ -118,15 +117,22 @@ namespace Bounds558
 open Extremal
 variable {k t : ℕ}
 
-theorem upper (hk : 4 ≤ k) (ht : 2 ≤ t) (r : t < k) :
+theorem upper_all (hk : 3 ≤ k) (ht : 1 ≤ t) (r : t < k) :
     Forces k 2 (t+1) (t*k^2+k) := by
   obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
-  have large : 3 ≤ m := by omega
-  have spread : 2*t+1 < t*m := by nlinarith
+  have large : 2 ≤ m := by omega
+  have spread : t < t*m := by nlinarith
   rw [show t*(m+1)^2+(m+1) = size m t by unfold size top; ring]
   exact multicolour large (by omega) (by omega) spread
 
-theorem c4_upper (hk : 5 ≤ k) : Forces k 2 2 (k^2+k) := by
+theorem upper (hk : 4 ≤ k) (ht : 2 ≤ t) (r : t < k) :
+    Forces k 2 (t+1) (t*k^2+k) :=
+  upper_all (by omega) (by omega) r
+
+theorem three_upper : Forces 3 2 3 21 :=
+  upper_all (k := 3) (t := 2) (by decide) (by decide) (by decide)
+
+theorem c4_upper (hk : 3 ≤ k) : Forces k 2 2 (k^2+k) := by
   obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
   rw [show (m+1)^2+(m+1) = size m 1 by unfold size top; ring]
   exact multicolour (m := m) (t := 1) (by omega) (by decide) (by omega) (by omega)
@@ -135,7 +141,9 @@ theorem erdos558_five_upper : Forces 5 2 3 55 :=
   upper (k := 5) (t := 2) (by decide) (by decide) (by decide)
 
 #print axioms Extremal.sharp55
+#print axioms upper_all
 #print axioms upper
+#print axioms three_upper
 #print axioms c4_upper
 #print axioms erdos558_five_upper
 end Bounds558

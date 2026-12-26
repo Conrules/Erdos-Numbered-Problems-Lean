@@ -22,6 +22,7 @@ import ErdosGraph3.Bipartite45
 import ErdosGraph3.BipartiteOdd
 import ErdosGraph3.BipartiteTensor
 import ErdosGraph3.BipartiteRange
+import ErdosGraph3.BipartiteEven
 import ErdosGraph3.SchutteSmall
 import ErdosGraph3.SchutteCross
 import ErdosGraph3.SchutteTo16
@@ -62,8 +63,9 @@ BipartiteTensor also allows t=2 p^b (2q)^d if q>3 is odd.
 This gives bounds 55, 251 and 501 for the triples (q,2,t+1)
 equal to (3,2,7), (5,2,11) and (5,2,21), respectively.
 
-BipartiteUpper proves R_k(K(2,t+1)) <= t k^2 + k for k >= 4
-and 2 <= t < k. In fact every 55-vertex graph with at least
+BipartiteUpper proves R_k(K(2,t+1)) <= t k^2 + k for k >= 3
+and 1 <= t < k. BipartiteEven also covers every odd t for
+even k >= 4. In fact every 55-vertex graph with at least
 297 edges has a K(2,3). The proof uses sharp integral counting
 on a subset and a completion by one vertex. BipartiteRange
 gives [51,55] for five colours and K(2,3), also [33,36],
@@ -412,6 +414,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Extremal.Dense.impossible
 #print axioms Bounds558.Extremal.sharp55
 #print axioms Bounds558.upper
+#print axioms Bounds558.upper_all
+#print axioms Bounds558.upper_even_odd
+#print axioms Bounds558.three_upper
 #print axioms Bounds558.erdos558_five_upper
 #print axioms Bounds558.erdos558_four_range
 #print axioms Bounds558.erdos558_five_range

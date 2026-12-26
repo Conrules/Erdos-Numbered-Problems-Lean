@@ -57,8 +57,11 @@ theorem Frame.unit (h : Frame G m t b H) (hx : x ∈ H) :
   have := h.around hx
   omega
 
-theorem Frame.small_trouble (h : Frame G m t b H) :
-    #(trouble G m t H) ≤ top m t := by
+def unused (G : SimpleGraph V) [DecidableRel G.Adj] (m t : ℕ) (H : Finset V) (y : V) :=
+  (t*m+1-hit G H y) * drop G m t y
+
+theorem Frame.trouble_bound (h : Frame G m t b H) :
+    #(trouble G m t H) + (∑ y, unused G m t H y) + b*t ≤ top m t := by
   have e := sum_congr (s₁ := H) rfl fun x hx => h.high_row hx
   rw [sum_add_distrib,sum_const,smul_eq_mul,h.card] at e
   have sw : ∑ x ∈ H, ∑ y ∈ G.neighborFinset x, drop G m t y =
@@ -69,10 +72,13 @@ theorem Frame.small_trouble (h : Frame G m t b H) :
     exact sum_congr rfl fun y _ => sum_congr rfl fun x _ => by
       simp [G.adj_comm x y]
   rw [sw] at e
-  have a : ∑ y, hit G H y * drop G m t y ≤ (t*m+1)*top m t := by
-    refine le_trans (b := ∑ y, (t*m+1)*drop G m t y)
-      (sum_le_sum fun y _ => Nat.mul_le_mul_right _ (h.upper y)) ?_
-    rw [← mul_sum]
+  have a : (∑ y, hit G H y * drop G m t y) + (∑ y, unused G m t H y) ≤
+      (t*m+1)*top m t := by
+    have r (y : V) (_ : y ∈ univ) :
+        hit G H y * drop G m t y + unused G m t H y = (t*m+1)*drop G m t y := by
+      unfold unused
+      rw [← add_mul,Nat.add_sub_of_le (h.upper y)]
+    rw [← sum_add_distrib,sum_congr rfl r,← mul_sum]
     exact Nat.mul_le_mul_left _ h.total_drop
   have p : #(trouble G m t H) ≤ ∑ x ∈ H, loss G m t x := by
     rw [trouble,card_filter]
@@ -80,7 +86,29 @@ theorem Frame.small_trouble (h : Frame G m t b H) :
     intro x _
     split <;> omega
   unfold width top at *
-  linarith only [a,e,p,Nat.zero_le (b*t)]
+  linarith only [a,e,p]
+
+theorem Frame.small_trouble (h : Frame G m t b H) :
+    #(trouble G m t H) ≤ top m t := by
+  have := h.trouble_bound
+  omega
+
+theorem Frame.low_slack (h : Frame G m t b H) (hy : y ∉ H) :
+    t*m+1 ≤ hit G H y + unused G m t H y := by
+  have a : 1 ≤ drop G m t y := Nat.sub_pos_of_lt (h.low hy)
+  have e := Nat.mul_le_mul_left (t*m+1-hit G H y) a
+  rw [mul_one] at e
+  unfold unused
+  omega
+
+theorem Frame.two_columns (h : Frame G m t b H) (hy : y ∉ H) (hz : z ∉ H) (ne : y ≠ z) :
+    #(trouble G m t H) + 2*(t*m+1) ≤ top m t + hit G H y + hit G H z := by
+  have a := sum_le_sum_of_subset (f := unused G m t H) (subset_univ ({y,z} : Finset V))
+  rw [sum_insert (by simpa only [mem_singleton] using ne),sum_singleton] at a
+  have := h.trouble_bound
+  have := h.low_slack hy
+  have := h.low_slack hz
+  omega
 
 theorem Frame.walk (h : Frame G m t b H) (x y : V) :
     (∑ z ∈ G.neighborFinset x, co G y z) + (∑ z ∈ G.neighborFinset x, lack G m t y z) =
