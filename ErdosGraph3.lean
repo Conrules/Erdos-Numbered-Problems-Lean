@@ -68,9 +68,21 @@ import ErdosGraph3.BipartiteFour
 import ErdosGraph3.BipartitePredecessor
 import ErdosGraph3.RadoPairUniform
 import ErdosGraph3.FiveSplit8
+import ErdosGraph3.FiveBook9
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. FiveBook9 gives A >= n^5 / 274 in every nonempty
+completely balanced colouring of positive degree with m >= 9.
+Here A counts ordered tuples of five distinct vertices carrying
+three rainbow triangles with the same spine, all seven edges
+different in colour, in some ordering of the vertices.
+Its graph corollary allows taking subgraphs and adjoining leaves
+and isolated vertices as in FiveSplit8. For the earlier existence
+theorem with a prescribed first pole for general books, see
+github.com/QingCaiA/balanced-rainbow-books. The result here counts
+tuples without fixing a pole. The palette threshold is sufficient.
 
 Problem 811. FiveSplit8 gives a rainbow K5 minus the disjoint
 union of P3 and K2 with m >= 8 colours, for n >= 7603. In fact the
@@ -870,3 +882,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Split8.count
 #print axioms Bounds811.Five.Split8.rainbow
 #print axioms Bounds811.Five.Split8.graph
+#print axioms Bounds811.Five.Book9.count
+#print axioms Bounds811.Five.Book9.fraction
+#print axioms Bounds811.Five.Book9.rainbow
+#print axioms Bounds811.Five.Book9.graph
