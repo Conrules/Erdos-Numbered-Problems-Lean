@@ -59,9 +59,22 @@ import ErdosGraph3.TriangleThreshold77
 import ErdosGraph3.ParityFamily
 import ErdosGraph3.ParityM72Family
 import ErdosGraph3.ParityU71Family
+import ErdosGraph3.TriangleCoverSeven
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For problem 1011, TriangleCoverSeven proves for seven colours
+  f_7(n) >= 605 + 24*(n-71) for n >= 71,
+  f_7(n) >= floor((n-30)^2/4) + 197 for n >= 77,
+  f_7(n) >= floor((n-23)^2/4) - 177 for n >= 96.
+The last bound comes from a triangle-free 84-vertex graph with
+710 edges and independent sides of sizes 37 and 24. The resulting
+lower bound on the eventual correction for the edge maximum is -178,
+improving -191 in the construction of OpenAI Codex and Cinna Davis.
+https://itsdavis.com/solved-conjectures/results/erdos-1011/
+Over the full range n >= 87 the forcing threshold improves on that
+construction by at least 13. The exact correction remains open.
 
 ParityU71Family proves h_3(6+t) <= 31*2^t+9 for every t >= 0,
 giving orders 71, 133, 257, 505 and 1001 for 7 through 11 colours.
@@ -676,3 +689,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1104.seven_from_71
 #print axioms Bounds1104.eight_from_133
 #print axioms Bounds1104.nine_from_257
+#print axioms Bounds1013.Parity.Cover.count
+#print axioms Bounds1013.Parity.Cover.seed
+#print axioms Bounds1013.Parity.U71.seed
+#print axioms Bounds1013.Parity.U84.seed
+#print axioms Bounds1011.seven_71_linear
+#print axioms Bounds1011.seven_71_balanced
+#print axioms Bounds1011.seven_84_linear
+#print axioms Bounds1011.seven_84_balanced
+#print axioms Bounds1011.seven_84_gap
+#print axioms Bounds1011.seven_correction_178
+#print axioms Bounds1011.eight_143_linear
+#print axioms Bounds1011.eight_143_balanced
