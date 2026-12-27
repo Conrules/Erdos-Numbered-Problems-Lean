@@ -74,9 +74,17 @@ import ErdosGraph3.LatinSeven
 import ErdosGraph3.FiveWheel11
 import ErdosGraph3.FiveFork10
 import ErdosGraph3.LatinRobust
+import ErdosGraph3.FiveAlmost14
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. For m >= 14 colours, FiveAlmost14 gives at least
+n^5 / 21814 ordered tuples admitting a rainbow K5 minus one edge,
+in every nonempty completely balanced colouring of positive degree.
+The graph statement applies to any subgraph with further leaves
+or isolated vertices, as long as the final edge count is at least
+fourteen. This is a sufficient bound.
 
 Problem 811, K(2,4). The template no longer needs to be Latin.
 Take two families of eight d-sets, each family internally disjoint,
@@ -957,3 +965,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Latin.robust
 #print axioms Bounds811.Latin.robust_rainbow
 #print axioms Bounds811.Latin.necessary
+#print axioms Bounds811.Five.Almost14.count
+#print axioms Bounds811.Five.Almost14.fraction
+#print axioms Bounds811.Five.Almost14.rainbow
+#print axioms Bounds811.Five.Almost14.graph
