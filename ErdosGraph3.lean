@@ -80,9 +80,16 @@ import ErdosGraph3.BipartiteSix
 import ErdosGraph3.Bipartite39
 import ErdosGraph3.BipartiteTernary
 import ErdosGraph3.BipartiteWalsh
+import ErdosGraph3.BipartiteMersenne
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 558, t=q−1. If q is a prime power and q−1 is prime,
+Neighbor.interval gives (q−1)q²+1 <= R_q(K(2,q)) <= (q−1)q²+q.
+For q=4, 8 and 32 this gives the intervals [49,52], [449,456]
+and [31745,31776]. Neighbor.projected transports the construction
+to a smaller colour set.
 
 Problem 558. Let r be the order of any symmetric Hadamard sign
 matrix. For k=p^a (p an odd prime and a>=1), t=r p^b and
@@ -1050,3 +1057,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Signs.power_range
 #print axioms Bounds558.Signs.example337
 #print axioms Bounds558.Signs.example81
+#print axioms Bounds558.Neighbor.table
+#print axioms Bounds558.Neighbor.projected
+#print axioms Bounds558.Neighbor.interval
+#print axioms Bounds558.Neighbor.four
+#print axioms Bounds558.Neighbor.eight
+#print axioms Bounds558.Neighbor.thirtytwo
