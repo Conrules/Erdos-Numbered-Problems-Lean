@@ -62,9 +62,17 @@ import ErdosGraph3.ParityU71Family
 import ErdosGraph3.TriangleCoverSeven
 import ErdosGraph3.TriangleCoverMany
 import ErdosGraph3.ParityV132Family
+import ErdosGraph3.TriangleCoverV
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For problem 1011, TriangleCoverV gives f_8(132) >= 1825 and
+f_9(254) >= 5596. At ten colours the 498-vertex graph has 17130
+edges. In particular for n >= 612,
+  f_10(n) >= floor((n-140)^2/4) - 11661.
+The improvement over the 505-vertex construction in its balanced
+range is 1669. At 9+t colours the new bounds start at 244*2^t+10.
 
 ParityV132Family proves h_3(7+t) <= 61*2^t+10, giving orders
 71, 132, 254, 498, 986 and 1962 for seven through twelve colours.
@@ -742,3 +750,21 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1104.eight_from_132
 #print axioms Bounds1104.nine_from_254
 #print axioms Bounds1104.ten_from_498
+#print axioms Bounds1013.Parity.V132.seed
+#print axioms Bounds1013.Parity.trajectoryV_seed
+#print axioms Bounds1011.eight_132_linear
+#print axioms Bounds1011.eight_132_balanced
+#print axioms Bounds1011.cover_v_linear
+#print axioms Bounds1011.cover_v_balanced
+#print axioms Bounds1011.seed254
+#print axioms Bounds1011.nine_254_linear
+#print axioms Bounds1011.nine_254_balanced
+#print axioms Bounds1011.seed498
+#print axioms Bounds1011.ten_498_linear
+#print axioms Bounds1011.ten_498_balanced
+#print axioms Bounds1011.seed986
+#print axioms Bounds1011.eleven_986_linear
+#print axioms Bounds1011.eleven_986_balanced
+#print axioms Bounds1011.seed1962
+#print axioms Bounds1011.twelve_1962_linear
+#print axioms Bounds1011.twelve_1962_balanced
