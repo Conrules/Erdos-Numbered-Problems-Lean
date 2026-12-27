@@ -91,9 +91,26 @@ import ErdosGraph3.BoxThousand
 import ErdosGraph3.BoxNumerical
 import ErdosGraph3.TwelveExact
 import ErdosGraph3.TwelveCount
+import ErdosGraph3.TwelveGain
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, K(3,4), with a core near the order-twelve square.
+Let R count unlabelled copies and let each group have d-l vertices.
+Each core vertex misses at most e prescribed colours in each target
+group, counting the missing loop. For d >= 40000(l+e+1),
+  R >= (110 + 1/74088)d^6 - (120l(l+1) + 551(l+3e) + 1)d^5.
+Thus if l^2 and e are o(d), the leading lower coefficient exceeds
+110. Compare the local bound of Lopez in the second supplement at
+github.com/Javilop/erdos-811-bicliques. The hypotheses here use a
+per-vertex error bound on a core. The problem for arbitrary balanced
+colourings remains open in this work.
+
+The product of three cell sizes controls copies through an exceptional
+vertex. Otherwise all vertices have a type and a large class forces
+extra errors across its cut. With all vertices close to their assigned
+rows, uniform_partition gives R >= 220d(d-3e)^5.
 
 Problem 811, K(3,4). For the order-twelve square of Lopez,
 testing the four-row, three-column orientation alone suffices
@@ -1224,3 +1241,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Twelve.exact_rows
 #print axioms Bounds811.Twelve.corner_count
 #print axioms Bounds811.Twelve.extra_count
+#print axioms Bounds811.Twelve.forget_labels
+#print axioms Bounds811.Twelve.Core.alternatives
+#print axioms Bounds811.Twelve.uniform_partition
+#print axioms Bounds811.Twelve.Core.lower
+#print axioms Bounds811.Twelve.Core.strict
