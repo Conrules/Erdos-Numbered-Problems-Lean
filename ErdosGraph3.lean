@@ -71,9 +71,20 @@ import ErdosGraph3.FiveSplit8
 import ErdosGraph3.FiveBook9
 import ErdosGraph3.LatinDensity
 import ErdosGraph3.LatinSeven
+import ErdosGraph3.FiveWheel11
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. Let A count the ordered 5-tuples of distinct vertices
+carrying a rainbow wheel on five vertices in some order. This
+wheel is K5 minus two disjoint edges. For nonempty completely
+balanced colourings with positive colour degree,
+  n^5 <= 2817 A if m >= 11, and n^5 <= 425 A if m >= 12.
+The first bound uses a separate centred certificate at m = 11.
+The graph result covers subgraphs of the wheel with added leaves
+and isolated vertices, for at least eleven edges in total.
+No optimal threshold is asserted.
 
 Problem 811, eight colours. Every Latin square of order eight
 contains two rows and four columns with eight distinct entries.
@@ -911,3 +922,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Latin.Example.needs_eighth
 #print axioms Bounds811.Latin.near_square
 #print axioms Bounds811.Latin.near_square_rainbow
+#print axioms Bounds811.Five.Wheel12.fraction
+#print axioms Bounds811.Five.Wheel11.count
+#print axioms Bounds811.Five.Wheel11.fraction
+#print axioms Bounds811.Five.Wheel11.rainbow
+#print axioms Bounds811.Five.Wheel11.graph
