@@ -69,9 +69,28 @@ import ErdosGraph3.BipartitePredecessor
 import ErdosGraph3.RadoPairUniform
 import ErdosGraph3.FiveSplit8
 import ErdosGraph3.FiveBook9
+import ErdosGraph3.LatinDensity
+import ErdosGraph3.LatinSeven
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, eight colours. Every Latin square of order eight
+contains two rows and four columns with eight distinct entries.
+The complementary four columns in these rows also work. LatinSeven
+exhibits a square where every such selection uses the eighth row.
+The finite certificates include the generation of the row pools.
+
+For any colouring with row pools of size r and column pools of
+size t, let E count the ordered entries disagreeing with an order
+eight Latin square on the corresponding blocks, also charging each
+self-pair. Then the number A of rainbow K(2,4) copies with ordered
+poles and unordered middle set satisfies
+  2 r^2 t^4 <= A + r t^3 E.
+In particular E < 2 r t forces a copy. This does not settle the
+unrestricted balanced eight-colour case. For the biclique problem
+and Latin constructions in other sizes, see
+github.com/Javilop/erdos-811-bicliques.
 
 Problem 811. FiveBook9 gives A >= n^5 / 274 in every nonempty
 completely balanced colouring of positive degree with m >= 9.
@@ -886,3 +905,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Book9.fraction
 #print axioms Bounds811.Five.Book9.rainbow
 #print axioms Bounds811.Five.Book9.graph
+#print axioms Bounds811.Latin.rainbow
+#print axioms Bounds811.Latin.twin
+#print axioms Bounds811.Latin.Example.latin
+#print axioms Bounds811.Latin.Example.needs_eighth
+#print axioms Bounds811.Latin.near_square
+#print axioms Bounds811.Latin.near_square_rainbow
