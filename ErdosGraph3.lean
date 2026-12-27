@@ -82,9 +82,21 @@ import ErdosGraph3.BipartiteTernary
 import ErdosGraph3.BipartiteWalsh
 import ErdosGraph3.BipartiteMersenne
 import ErdosGraph3.BipartiteFourSmall
+import ErdosGraph3.OddRaceBound
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For problem 609, OddRaceBound proves for every k >= 1
+  f(k) < 22 k²,
+  5 f(k) < 58 k(k+14),
+  125 f(k) <= 1444 k(k+20) + 124.
+This reduces the earlier leading coefficient here from 14.468
+to 11.552. Expanding into fixed matrices allows a direct frame
+bound before any partial trace. A product of remaining weights
+telescopes over the possible winning coordinates, including ties.
+The proof applies also to overlapping graph covers. The order
+of growth of f(k) remains open.
 
 For every prime power k >= 11, problem 558 now has the interval
 4k²+1 <= R_k(K(2,5)) <= 4k²+k. More generally k=p^a and t=4p^b
@@ -1077,3 +1089,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Signs.four_family
 #print axioms Bounds558.Signs.prime_power_five
 #print axioms Bounds558.Signs.eleven
+#print axioms Bounds609.Fixed.gather_bound
+#print axioms Bounds609.Fixed.correction_bound
+#print axioms Bounds609.Fixed.estimate
+#print axioms Bounds609.Fixed.card_le
+#print axioms Bounds609.Fixed.fixed_frame
+#print axioms Bounds609.Race.total
+#print axioms Bounds609.Race.row
+#print axioms Bounds609.Race.choose
+#print axioms Bounds609.Race.parametric
+#print axioms Bounds609.Race.fits_cutoff
+#print axioms Bounds609.cover_words
+#print axioms Bounds609.monochromatic_words
+#print axioms Bounds609.erdos609_words
+#print axioms Bounds609.erdos609_22
+#print axioms Bounds609.erdos609_58
+#print axioms Bounds609.erdos609_11552
