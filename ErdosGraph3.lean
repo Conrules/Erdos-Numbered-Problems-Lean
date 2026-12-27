@@ -83,9 +83,23 @@ import ErdosGraph3.BipartiteWalsh
 import ErdosGraph3.BipartiteMersenne
 import ErdosGraph3.BipartiteFourSmall
 import ErdosGraph3.OddRaceBound
+import ErdosGraph3.BoxSmall
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For the lower bound in problem 609, BoxExpansion allows several
+auxiliary bits in one substitution. BoxLower converts an iterated
+expansion into a colouring with no monochromatic odd cycle shorter
+than the prescribed length. For example,
+  f(k) >= 37 for k >= 214,
+  f(k) >= 65 for k >= 1442,
+  f(k) >= 129 for k >= 21146,
+  f(k) >= 257 for k >= 514716.
+BoxSmall has eleven checked certificates. For the first two
+examples an expansion uses (m,t,r,a) = (7,2,2,4) or (13,2,4,4).
+Compare Zhu, https://arxiv.org/abs/2402.10025 and Tomar,
+https://aixiv.online/pdf/2612.07814 , Proposition 2.3.
 
 For problem 609, OddRaceBound proves for every k >= 1
   f(k) < 22 k²,
@@ -1105,3 +1119,24 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.erdos609_22
 #print axioms Bounds609.erdos609_58
 #print axioms Bounds609.erdos609_11552
+#print axioms Bounds609.Box.phase
+#print axioms Bounds609.Box.separate
+#print axioms Bounds609.Box.multi
+#print axioms Bounds609.Box.assemble
+#print axioms Bounds609.Box.rule
+#print axioms Bounds609.Box.Lift.code
+#print axioms Bounds609.Box.Code.colouring
+#print axioms Bounds609.Box.Lift.lower
+#print axioms Bounds609.Box.certificate
+#print axioms Bounds609.Box.table_lower
+#print axioms Bounds609.Box.lower37
+#print axioms Bounds609.Box.lower41
+#print axioms Bounds609.Box.lower45
+#print axioms Bounds609.Box.lower49
+#print axioms Bounds609.Box.lower53
+#print axioms Bounds609.Box.lower65
+#print axioms Bounds609.Box.lower81
+#print axioms Bounds609.Box.lower101
+#print axioms Bounds609.Box.lower129
+#print axioms Bounds609.Box.lower201
+#print axioms Bounds609.Box.lower257
