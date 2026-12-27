@@ -92,9 +92,16 @@ import ErdosGraph3.BoxNumerical
 import ErdosGraph3.TwelveExact
 import ErdosGraph3.TwelveCount
 import ErdosGraph3.TwelveGain
+import ErdosGraph3.TwelveLinear
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For #811, the same leading coefficient 110 + 1/42³ holds with
+only C*d ordered errors between groups and each group of size
+at most 11d. For any positive integer a, linear_lower allows a
+slack of 1/a with an explicit threshold. There is no condition
+on errors within groups or at individual vertices.
 
 Problem 811, K(3,4), with a core near the order-twelve square.
 Let R count unlabelled copies and let each group have d-l vertices.
@@ -1246,3 +1253,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Twelve.uniform_partition
 #print axioms Bounds811.Twelve.Core.lower
 #print axioms Bounds811.Twelve.Core.strict
+#print axioms Bounds811.Twelve.prune
+#print axioms Bounds811.Twelve.linear_lower
+#print axioms Bounds811.Twelve.above_110
