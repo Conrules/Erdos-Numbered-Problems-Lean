@@ -85,9 +85,19 @@ import ErdosGraph3.BipartiteFourSmall
 import ErdosGraph3.OddRaceBound
 import ErdosGraph3.BoxSmall
 import ErdosGraph3.BoxFamily
+import ErdosGraph3.BoxLog
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Quantitative version for problem 609. Set y=floor(log_2 n).
+For all n >= 2, f(k) >= 2n+1 whenever k >= floor(1620 r_n/y).
+For y > 340 one can take k=floor(1280 r_n/(y-340)).
+The corresponding bound for any cost K in the earlier recurrence
+is k=floor(3240 K/y). BoxDouble and BoxAverage control the sum
+of ordinary costs at equally spaced targets. BoxGridLift pays
+the cost of jumping by t from the affine and quadratic parts
+of this sum.
 
 Asymptotic improvement on the construction side of problem 609.
 Let r_n = Z n 1 be Zhu's splitting cost. For every fixed A > 0,
@@ -1171,3 +1181,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.Box.all_large
 #print axioms Bounds609.Box.floor_bound
 #print axioms Bounds609.Box.earlier_bound
+#print axioms Bounds609.Box.logarithmic
+#print axioms Bounds609.Box.log_bound
+#print axioms Bounds609.Box.log_sharp
+#print axioms Bounds609.Box.log_earlier
