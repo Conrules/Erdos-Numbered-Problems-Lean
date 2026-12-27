@@ -57,9 +57,19 @@ import ErdosGraph3.TriangleMinimum
 import ErdosGraph3.TriangleSevenMinimum
 import ErdosGraph3.TriangleThreshold77
 import ErdosGraph3.ParityFamily
+import ErdosGraph3.ParityM72Family
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011 and 1013.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+ParityM72Family proves h_3(6+t) <= 32*2^t+8 for every t >= 0.
+The first four lifts give triangle-free graphs of chromatic number
+7, 8, 9 and 10 on 72, 136, 264 and 520 vertices respectively.
+This improves the orders 77 and 155 in Table 1 of Exoo and
+Goedgebeur for the first two cases. https://arxiv.org/abs/1805.06713
+The simultaneous lift reuses five groups of marked vertices.
+For 1104 it gives a lower bound of 6+t for the maximum chromatic
+number at every order at least 32*2^t+8.
 
 ParityFamily proves h_3(6+t) <= 37*2^t+3 for every t >= 0. In
 particular h_3(8) <= 151, h_3(9) <= 299 and h_3(10) <= 595.
@@ -631,3 +641,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1013.nine_299
 #print axioms Bounds1013.ten_595
 #print axioms Bounds1013.saving
+#print axioms Bounds1013.Parity.Pattern.height
+#print axioms Bounds1013.Parity.M72.obstruction
+#print axioms Bounds1013.Parity.M72.witness
+#print axioms Bounds1013.marked_realization
+#print axioms Bounds1013.marked_family
+#print axioms Bounds1013.seven_72
+#print axioms Bounds1013.eight_136
+#print axioms Bounds1013.nine_264
+#print axioms Bounds1013.ten_520
+#print axioms Bounds1104.marked_lower
+#print axioms Bounds1104.seven_from_72
+#print axioms Bounds1104.eight_from_136
