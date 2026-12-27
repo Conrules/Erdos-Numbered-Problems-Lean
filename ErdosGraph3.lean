@@ -78,9 +78,14 @@ import ErdosGraph3.FiveAlmost14
 import ErdosGraph3.LatinWindow
 import ErdosGraph3.BipartiteSix
 import ErdosGraph3.Bipartite39
+import ErdosGraph3.BipartiteTernary
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+The three-colour bounds in BipartiteTernary include
+37 <= R_3(K(2,5)) <= 39. The lower endpoint uses a symmetric
+array on twelve rows over the field with three elements.
 
 Problem 558, a square case. Every simple graph on 39 vertices
 with at least 247 edges contains K(2,5), hence R_3(K(2,5)) <= 39.
@@ -1023,3 +1028,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Thirteen.Panel.impossible
 #print axioms Bounds558.Extremal.force39
 #print axioms Bounds558.three_five
+#print axioms Bounds558.triple12
+#print axioms Bounds558.three_five_range
+#print axioms Bounds558.three_three_range
+#print axioms Bounds558.ternary_family
