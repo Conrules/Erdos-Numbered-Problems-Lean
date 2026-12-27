@@ -73,9 +73,22 @@ import ErdosGraph3.LatinDensity
 import ErdosGraph3.LatinSeven
 import ErdosGraph3.FiveWheel11
 import ErdosGraph3.FiveFork10
+import ErdosGraph3.LatinRobust
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, K(2,4). The template no longer needs to be Latin.
+Take two families of eight d-sets, each family internally disjoint,
+in any completely balanced eight-colouring of colour degree d.
+The families may coincide. Compare all ordered positions with any
+8 by 8 table of block colours and count self-pairs as errors.
+If E + d < 2 d^2, then there are at least 4 d^6 - 2 d^4 E rainbow
+copies with ordered poles and unordered middle set.
+In particular an avoiding colouring must differ from every such
+block table in at least 2 d^2 - d positions. LatinSlack proves a
+separate rounding lemma for arrays with approximate line sums.
+The unrestricted K(2,4) question remains open in this work.
 
 Problem 811. For K5 minus two adjacent edges, FiveFork10 gives
 A >= n^5 / 1318 in every nonempty completely balanced colouring
@@ -940,3 +953,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Fork10.fraction
 #print axioms Bounds811.Five.Fork10.rainbow
 #print axioms Bounds811.Five.Fork10.graph
+#print axioms Bounds811.Latin.square_of_low
+#print axioms Bounds811.Latin.robust
+#print axioms Bounds811.Latin.robust_rainbow
+#print axioms Bounds811.Latin.necessary
