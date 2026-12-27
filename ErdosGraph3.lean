@@ -65,9 +65,20 @@ import ErdosGraph3.ParityV132Family
 import ErdosGraph3.TriangleCoverV
 import ErdosGraph3.OddSharp
 import ErdosGraph3.BipartiteFour
+import ErdosGraph3.BipartitePredecessor
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For k >= 25, BipartiteBand improves the nonsquare range in problem
+558 to t <= 4k-9. This uses an integral lower estimate on the
+squared error in the third moment. If h^2 < k and
+  4k-4h-3 <= t <= 4k-9,
+then the bound R_k(K(2,t+1)) <= t k^2 + k is unconditional.
+It gives R_25(K(2,92)) <= 56900. When k-1 is an odd prime power
+the entire range 1 <= t <= 4k-9 holds without the nonsquare test.
+The only possible square at t >= k there is t=k+1 and the parity
+obstruction covers it.
 
 For problem 558, BipartiteFour proves R_k(K(2,t+1)) <= t k^2 + k
 throughout k >= 3, 1 <= t <= 4k-16 when t(k-1)+1 is nonsquare.
@@ -820,3 +831,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.endpoint_four
 #print axioms Bounds558.ten_twentyfive
 #print axioms Bounds558.seventeen_fiftythree
+#print axioms Bounds558.Trace.Stage.lattice
+#print axioms Bounds558.Trace.Stage.impossible_band
+#print axioms Bounds558.upper_wide
+#print axioms Bounds558.upper_top
+#print axioms Bounds558.endpoint_nine
+#print axioms Bounds558.twentyfive_ninetytwo
+#print axioms Bounds558.square_prime_power
+#print axioms Bounds558.upper_prime_predecessor
