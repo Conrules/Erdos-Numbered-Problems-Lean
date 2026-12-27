@@ -96,9 +96,17 @@ import ErdosGraph3.TwelveLinear
 import ErdosGraph3.TwelveEdits
 import ErdosGraph3.OctetMain
 import ErdosGraph3.OctetRobust
+import ErdosGraph3.LineThree
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #934, LineThree proves h₃(d) ≤ ⌈250d³/167⌉ for every positive d.
+For line diameter at most three the inequality for the number of edges
+is strict, even when vertex degrees vary. The walk argument uses a
+weighted error bound and a quadratic moment inequality. See LineThree
+for references and comparison with the coefficient 9600/6401.
+The optimal coefficient remains open.
 
 Problem 811, K(2,4). In any two rows over eight symbols, all
 rainbow rectangles can be destroyed by deleting H columns with
@@ -1328,3 +1336,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Octet.robust_count
 #print axioms Bounds811.Octet.robust_pair
 #print axioms Bounds811.Octet.rainbow_eighteen
+#print axioms Bounds934.Screen.weighted_le
+#print axioms Bounds934.Screen.moment_lower
+#print axioms Bounds934.Screen.impossible
+#print axioms Bounds934.line_diameter_three
+#print axioms Bounds934.far_three
+#print axioms Bounds934.h_three
