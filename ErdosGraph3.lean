@@ -101,9 +101,21 @@ import ErdosGraph3.LineRefined
 import ErdosGraph3.LineBlocks
 import ErdosGraph3.LineCoefficients
 import ErdosGraph3.CubeSymmetry
+import ErdosGraph3.CubeDegree
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86, CubeDegree treats arbitrary fixed algebraic degree d over
+the field of two elements, including d = 3. For every positive
+integer N, fewer than limit d N directions can have density at
+least 1/2 + 7/(2N) in a square-free system. The all-direction
+density is at most 1/2 + 4/N in dimension at least N * limit d N.
+The cutoff is explicit but very large. No bound uniform in d is
+claimed. Coefficient layers above d may even be nonzero if they
+are separately symmetric about each pivot. The proof uses Ramsey
+thinning by ordered coefficient vectors, restriction to all faces
+on the selected coordinates, and induction on d.
 
 For 86, view a direction rule as a function from the other bits
 to the field of two elements. Suppose that, on a selected ordered
@@ -1410,3 +1422,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.separated
 #print axioms Bounds86.Block.local_bias
 #print axioms Bounds86.side_symmetric_bound
+#print axioms Bounds86.finite_ramsey
+#print axioms Bounds86.descent_set
+#print axioms Bounds86.level_exceptional
+#print axioms Bounds86.degree_exceptional
+#print axioms Bounds86.finite_degree_bound
