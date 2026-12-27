@@ -100,9 +100,19 @@ import ErdosGraph3.LineThree
 import ErdosGraph3.LineRefined
 import ErdosGraph3.LineBlocks
 import ErdosGraph3.LineCoefficients
+import ErdosGraph3.CubeSymmetry
 
 /-!
-Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86, view a direction rule as a function from the other bits
+to the field of two elements. Suppose that, on a selected ordered
+set of directions, each rule is separately symmetric in the bits
+before and after its own direction. The rules may differ, and
+bits outside the selected set are free. If all squares on these
+directions are forbidden and Nδ > 6, fewer than N(2N²+1) of them
+have density at least (1+δ)/2. See CubeSymmetry for the finite
+bound and CubeBlocks for the disjoint obstruction argument.
 
 For #934, LineAll and LineCoefficients give a strict improvement at
 every t ≥ 4. With j = ⌊t/2⌋, h_t(d) is at most the ceiling of
@@ -1397,3 +1407,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds934.h_10_11
 #print axioms Bounds934.h_12_13
 #print axioms Bounds934.comparison_all
+#print axioms Bounds86.separated
+#print axioms Bounds86.Block.local_bias
+#print axioms Bounds86.side_symmetric_bound
