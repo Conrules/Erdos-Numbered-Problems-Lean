@@ -94,9 +94,29 @@ import ErdosGraph3.TwelveCount
 import ErdosGraph3.TwelveGain
 import ErdosGraph3.TwelveLinear
 import ErdosGraph3.TwelveEdits
+import ErdosGraph3.OctetMain
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, K(2,4). Take an 8 by 8d array with d positive,
+each symbol used d times per row and a permutation in each
+column. Octet.permutation_rectangle proves that two rows and
+four columns use all eight symbols. Columns may repeat.
+
+More generally, suppose each row uses each symbol at most d
+times and the length is at least 8d-m. Let T be the total
+number of same-colour entries across the 28 pairs of rows and
+let H be the sum of the sizes of arbitrary pairwise ban lists.
+The conclusion survives those bans when 16(T+H)+232m < d.
+
+For eight distinct poles of a balanced complete graph, let T
+sum the pairwise agreement counts outside the respective two
+poles. Some pair admits a rainbow K(2,4) avoiding its ban list
+if 16(T+H)+280 < d. This is a sufficient condition. The general
+case is open in this development. The finite checks use kernel
+reduction. On memory-limited systems build the OctetRows and
+OctetReject modules sequentially.
 
 For #811, density_lower gives R/d⁶ ≥ 110 + 1/42³ − 1/a for
 unlabelled rainbow K(3,4)'s in balanced 12-colourings above
@@ -1273,3 +1293,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Twelve.fifth_to_square
 #print axioms Bounds811.Twelve.rational_lower
 #print axioms Bounds811.Twelve.edits_lower
+#print axioms Bounds811.Octet.impossible
+#print axioms Bounds811.Octet.rectangular
+#print axioms Bounds811.Octet.permutation_rectangle
+#print axioms Bounds811.Octet.poles
+#print axioms Bounds811.Octet.separated_poles
