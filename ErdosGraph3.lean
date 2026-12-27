@@ -58,9 +58,17 @@ import ErdosGraph3.TriangleSevenMinimum
 import ErdosGraph3.TriangleThreshold77
 import ErdosGraph3.ParityFamily
 import ErdosGraph3.ParityM72Family
+import ErdosGraph3.ParityU71Family
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+ParityU71Family proves h_3(6+t) <= 31*2^t+9 for every t >= 0,
+giving orders 71, 133, 257, 505 and 1001 for 7 through 11 colours.
+For problem 1104 the maximum is at least 6+t at every order at
+least 31*2^t+9. The two overlapping groups both contain vertex 13.
+ParityCarrier gives a recursive primitive which lets a face choose
+its own cone point. ParityCoverLift proves the iteration step.
 
 ParityM72Family proves h_3(6+t) <= 32*2^t+8 for every t >= 0.
 The first four lifts give triangle-free graphs of chromatic number
@@ -653,3 +661,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1104.marked_lower
 #print axioms Bounds1104.seven_from_72
 #print axioms Bounds1104.eight_from_136
+#print axioms Bounds1013.Parity.Carrier.primitive
+#print axioms Bounds1013.Parity.Cover.height
+#print axioms Bounds1013.Parity.U71.obstruction
+#print axioms Bounds1013.Parity.U71.witness
+#print axioms Bounds1013.covered_realization
+#print axioms Bounds1013.covered_family
+#print axioms Bounds1013.seven_71
+#print axioms Bounds1013.eight_133
+#print axioms Bounds1013.nine_257
+#print axioms Bounds1013.ten_505
+#print axioms Bounds1013.eleven_1001
+#print axioms Bounds1104.covered_lower
+#print axioms Bounds1104.seven_from_71
+#print axioms Bounds1104.eight_from_133
+#print axioms Bounds1104.nine_from_257
