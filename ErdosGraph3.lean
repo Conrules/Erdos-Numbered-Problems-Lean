@@ -67,9 +67,21 @@ import ErdosGraph3.OddSharp
 import ErdosGraph3.BipartiteFour
 import ErdosGraph3.BipartitePredecessor
 import ErdosGraph3.RadoPairUniform
+import ErdosGraph3.FiveSplit8
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. FiveSplit8 gives a rainbow K5 minus the disjoint
+union of P3 and K2 with m >= 8 colours, for n >= 7603. In fact the
+number A of ordered 5-tuples of distinct vertices admitting such
+a copy satisfies n^5 <= 1267 (6 n^4 + A). In the graph formulation
+we can start from any subgraph of this host and add isolated
+vertices or leaves, with m equal to the final edge count.
+The seven-colour case and the full classification are left open.
+FiveHostTest and FiveTransfer allow one finite certificate to
+cover unbounded palette sizes. The scalar products, marginal
+inequalities and all colour pattern inequalities are checked in Lean.
 
 Problem 112. RadoPairUniform reduces the sufficient base from
 3.146193221 to 3.059436819. For each C > 3.059436819 and all large
@@ -855,3 +867,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds112.erdos112_pair_all
 #print axioms Bounds112.erdos112_pair_uniform
 #print axioms Bounds112.erdos112_pair_triangle
+#print axioms Bounds811.Five.Split8.count
+#print axioms Bounds811.Five.Split8.rainbow
+#print axioms Bounds811.Five.Split8.graph
