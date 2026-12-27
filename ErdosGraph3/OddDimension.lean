@@ -389,67 +389,17 @@ theorem blockDiagonal_mulVec_apply (M : V → Matrix (ι → I) (ι → I) ℝ)
   rw [Finset.sum_eq_single x (fun y _ hy => by simp [Ne.symm hy]) (by simp)]
   simp
 
-/-- **Section 1 of the proof.** A factorization on the edges with small total cost at each
-vertex forces `|V| ≤ 2^|ι|`. -/
-theorem card_le_of_factorization (adj : ι → V → V → Prop)
-    (hcover : ∀ x y, x ≠ y → ∃ i, adj i x y) (Ωs : Finset I) (hΩ : 0 < Ωs.card)
-    (P α β : ι → V → Matrix I I ℝ) (r : ι → V → ℝ)
+/-- The rank step only requires injectivity of the sum map on the product of the
+tensor ranges. This form works for either frame estimate. -/
+theorem card_le_of_kernel (Ωs : Finset I) (hΩ : 0 < Ωs.card)
+    (P : ι → V → Matrix I I ℝ)
     (hPs : ∀ i x, (P i x)ᵀ = P i x) (hPi : ∀ i x, P i x * P i x = P i x)
     (hPsupp : ∀ i x a b, a ∉ Ωs → P i x a b = 0)
     (htr : ∀ i x, ∑ a ∈ Ωs, P i x a a = (Ωs.card : ℝ) / 2)
-    (hedge : ∀ i x y, adj i x y → P i x * (α i x)ᵀ * β i y * P i y = P i x * P i y)
-    (hα : ∀ i x, Bnd (α i x) (r i x)) (hβ : ∀ i x, Bnd (β i x) (r i x))
-    (hr0 : ∀ i x, 0 ≤ r i x) (hr : ∀ x, ∑ i, r i x ≤ 1 / 6) :
+    (hker : ∀ w : V → (ι → I) → ℝ, (∀ x, Pk P x *ᵥ w x = w x) →
+      ∑ x, w x = 0 → ∀ x, w x = 0) :
     Fintype.card V ≤ 2 ^ Fintype.card ι := by
   classical
-  set α' : ι → V → Matrix I I ℝ := fun i x => -α i x with hα'def
-  have hα' : ∀ i x, Bnd (α' i x) (r i x) := fun i x => (hα i x).neg
-  have hoff : ∀ x y, x ≠ y → Lf P α' β x y = 0 := by
-    intro x y hxy
-    obtain ⟨i, hi⟩ := hcover x y hxy
-    refine kron_eq_zero i ?_
-    simp only [hα'def, transpose_neg, Matrix.mul_neg, Matrix.neg_mul, hedge i x y hi,
-      neg_add_cancel]
-  have hδ : ∀ x, ∏ i, (1 + r i x) - 1 ≤ 3 / 16 := by
-    intro x
-    have hh := prod_refined _ (fun i => hr0 i x) (hr x) (by norm_num)
-    refine (sub_le_sub_right hh 1).trans ?_
-    norm_num
-  have hε : ∀ x, ∏ i, (1 + 2 * r i x) - 1 ≤ 2 / 5 := by
-    intro x
-    have hs : ∑ i, 2 * r i x ≤ 1 / 3 := by rw [← Finset.mul_sum]; linarith [hr x]
-    have hh := prod_refined _ (fun i => by linarith [hr0 i x]) hs (by norm_num)
-    refine (sub_le_sub_right hh 1).trans ?_
-    norm_num
-  -- an initial frame bound
-  set K : ℝ := Fintype.card V + 1 with hK
-  have hK0 : 0 < K := by positivity
-  have hval0 : Valid P K := by
-    intro v
-    have : ∀ x, v ⬝ᵥ (Pk P x *ᵥ v) ≤ v ⬝ᵥ v := by
-      intro x
-      rw [← proj_dot (Pk_symm P hPs hPi x) (Pk_idem P hPs hPi x)]
-      simpa using bnd_proj (Pk_symm P hPs hPi x) (Pk_idem P hPs hPi x) v
-    refine (Finset.sum_le_sum fun x _ => this x).trans ?_
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hK]
-    nlinarith [dot_self_nonneg v]
-  have hiter : ∀ m : ℕ, Valid P (95 / 48 + K / (5/2) ^ m) := by
-    intro m
-    induction m with
-    | zero => exact hval0.mono (by norm_num)
-    | succ m ih =>
-      have hpos : 0 < 95 / 48 + K / (5/2) ^ m := by positivity
-      have := bootstrap P hPs hPi α' β r hα' hβ hr0 Ωs hΩ htr hoff hpos ih (by norm_num)
-        (by norm_num) hδ hε
-      refine this.mono (le_of_eq ?_)
-      rw [pow_succ]; field_simp; ring
-  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (48 * K) (by norm_num : (1 : ℝ) < 5/2)
-  have hm' : K / (5/2) ^ m < 1 / 48 := by
-    rw [div_lt_iff₀ (by positivity)]; linarith
-  set c := 95 / 48 + K / (5/2) ^ m with hc
-  have hcpos : 0 < c := by positivity
-  have hlt : c * (2 / 5) < 1 - 3 / 16 := by rw [hc]; linarith
-  have hker := kernel_zero P hPs hPi α' β r hα' hβ hr0 Ωs hΩ htr hoff hcpos (hiter m) hδ hε hlt
   -- dimension count
   by_contra hN
   rw [not_le] at hN
@@ -561,6 +511,69 @@ theorem card_le_of_factorization (adj : ι → V → V → Prop)
     exact congrFun (hw0 x) f
   ext1
   exact this
+
+/-- **Section 1 of the proof.** A factorization on the edges with small total cost at each
+vertex forces `|V| ≤ 2^|ι|`. -/
+theorem card_le_of_factorization (adj : ι → V → V → Prop)
+    (hcover : ∀ x y, x ≠ y → ∃ i, adj i x y) (Ωs : Finset I) (hΩ : 0 < Ωs.card)
+    (P α β : ι → V → Matrix I I ℝ) (r : ι → V → ℝ)
+    (hPs : ∀ i x, (P i x)ᵀ = P i x) (hPi : ∀ i x, P i x * P i x = P i x)
+    (hPsupp : ∀ i x a b, a ∉ Ωs → P i x a b = 0)
+    (htr : ∀ i x, ∑ a ∈ Ωs, P i x a a = (Ωs.card : ℝ) / 2)
+    (hedge : ∀ i x y, adj i x y → P i x * (α i x)ᵀ * β i y * P i y = P i x * P i y)
+    (hα : ∀ i x, Bnd (α i x) (r i x)) (hβ : ∀ i x, Bnd (β i x) (r i x))
+    (hr0 : ∀ i x, 0 ≤ r i x) (hr : ∀ x, ∑ i, r i x ≤ 1 / 6) :
+    Fintype.card V ≤ 2 ^ Fintype.card ι := by
+  classical
+  set α' : ι → V → Matrix I I ℝ := fun i x => -α i x with hα'def
+  have hα' : ∀ i x, Bnd (α' i x) (r i x) := fun i x => (hα i x).neg
+  have hoff : ∀ x y, x ≠ y → Lf P α' β x y = 0 := by
+    intro x y hxy
+    obtain ⟨i, hi⟩ := hcover x y hxy
+    refine kron_eq_zero i ?_
+    simp only [hα'def, transpose_neg, Matrix.mul_neg, Matrix.neg_mul, hedge i x y hi,
+      neg_add_cancel]
+  have hδ : ∀ x, ∏ i, (1 + r i x) - 1 ≤ 3 / 16 := by
+    intro x
+    have hh := prod_refined _ (fun i => hr0 i x) (hr x) (by norm_num)
+    refine (sub_le_sub_right hh 1).trans ?_
+    norm_num
+  have hε : ∀ x, ∏ i, (1 + 2 * r i x) - 1 ≤ 2 / 5 := by
+    intro x
+    have hs : ∑ i, 2 * r i x ≤ 1 / 3 := by rw [← Finset.mul_sum]; linarith [hr x]
+    have hh := prod_refined _ (fun i => by linarith [hr0 i x]) hs (by norm_num)
+    refine (sub_le_sub_right hh 1).trans ?_
+    norm_num
+  -- an initial frame bound
+  set K : ℝ := Fintype.card V + 1 with hK
+  have hK0 : 0 < K := by positivity
+  have hval0 : Valid P K := by
+    intro v
+    have : ∀ x, v ⬝ᵥ (Pk P x *ᵥ v) ≤ v ⬝ᵥ v := by
+      intro x
+      rw [← proj_dot (Pk_symm P hPs hPi x) (Pk_idem P hPs hPi x)]
+      simpa using bnd_proj (Pk_symm P hPs hPi x) (Pk_idem P hPs hPi x) v
+    refine (Finset.sum_le_sum fun x _ => this x).trans ?_
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hK]
+    nlinarith [dot_self_nonneg v]
+  have hiter : ∀ m : ℕ, Valid P (95 / 48 + K / (5/2) ^ m) := by
+    intro m
+    induction m with
+    | zero => exact hval0.mono (by norm_num)
+    | succ m ih =>
+      have hpos : 0 < 95 / 48 + K / (5/2) ^ m := by positivity
+      have := bootstrap P hPs hPi α' β r hα' hβ hr0 Ωs hΩ htr hoff hpos ih (by norm_num)
+        (by norm_num) hδ hε
+      refine this.mono (le_of_eq ?_)
+      rw [pow_succ]; field_simp; ring
+  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (48 * K) (by norm_num : (1 : ℝ) < 5/2)
+  have hm' : K / (5/2) ^ m < 1 / 48 := by
+    rw [div_lt_iff₀ (by positivity)]; linarith
+  set c := 95 / 48 + K / (5/2) ^ m with hc
+  have hcpos : 0 < c := by positivity
+  have hlt : c * (2 / 5) < 1 - 3 / 16 := by rw [hc]; linarith
+  have hker := kernel_zero P hPs hPi α' β r hα' hβ hr0 Ωs hΩ htr hoff hcpos (hiter m) hδ hε hlt
+  exact card_le_of_kernel Ωs hΩ P hPs hPi hPsupp htr hker
 
 end Final
 

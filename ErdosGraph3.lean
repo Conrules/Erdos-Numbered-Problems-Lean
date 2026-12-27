@@ -63,9 +63,26 @@ import ErdosGraph3.TriangleCoverSeven
 import ErdosGraph3.TriangleCoverMany
 import ErdosGraph3.ParityV132Family
 import ErdosGraph3.TriangleCoverV
+import ErdosGraph3.OddSharp
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+OddSharp improves the bound for problem 609. For all k >= 1,
+  2 f(k) < 55 k^2,
+  2 f(k) < 29 k (k+15),
+  500 f(k) <= 7234 k (k+20) + 499.
+The full integer bound cycleLimit takes the minimum over eleven
+choices of scale and the order of the graph. It applies to covers
+by k graphs as well as colourings. The leading coefficient in this
+bound is 14.468. Neither the growth order nor optimality is claimed.
+
+OddCentred removes diagonal terms before polarization. A bound
+on compressed products permits total cost 1/3 in OddCompression.
+OddLocal and OddLocalMass supply that bound from the two parity
+weights. OddDiscount and OddCharge give a cheaper row estimate.
+The proof builds on the tensor method of Cinna Davis and contributors.
+https://itsdavis.com/solved-conjectures/results/erdos-609-short-odd-cycles/
 
 For problem 1011, TriangleCoverV gives f_8(132) >= 1825 and
 f_9(254) >= 5596. At ten colours the 498-vertex graph has 17130
@@ -768,3 +785,21 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.seed1962
 #print axioms Bounds1011.twelve_1962_linear
 #print axioms Bounds1011.twelve_1962_balanced
+#print axioms Bounds609.polar_bound
+#print axioms Bounds609.mixed_diagonal
+#print axioms Bounds609.centred_estimate
+#print axioms Bounds609.card_le_centred
+#print axioms Bounds609.PP_mixed
+#print axioms Bounds609.overlap_mass
+#print axioms Bounds609.mixed_frame
+#print axioms Bounds609.Sharp.row_moment
+#print axioms Bounds609.Sharp.mass_ratio
+#print axioms Bounds609.Sharp.parametric
+#print axioms Bounds609.Sharp.fits_cutoff
+#print axioms Bounds609.cover_sharp
+#print axioms Bounds609.monochromatic_sharp
+#print axioms Bounds609.guarantees_sharp
+#print axioms Bounds609.erdos609_sharp
+#print axioms Bounds609.erdos609_uniform
+#print axioms Bounds609.erdos609_long
+#print axioms Bounds609.erdos609_leading
