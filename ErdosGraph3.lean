@@ -84,9 +84,24 @@ import ErdosGraph3.BipartiteMersenne
 import ErdosGraph3.BipartiteFourSmall
 import ErdosGraph3.OddRaceBound
 import ErdosGraph3.BoxSmall
+import ErdosGraph3.BoxFamily
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Asymptotic improvement on the construction side of problem 609.
+Let r_n = Z n 1 be Zhu's splitting cost. For every fixed A > 0,
+  f(floor(r_n/A)) >= 2n+1
+for all sufficiently large n. In particular the ratio of the least
+box dimension to r_n tends to zero. The same saving holds relative
+to every choice in the earlier single-auxiliary recurrence. These
+are comparisons of constructions, not an asymptotic formula for f.
+
+BoxTerminal uses r=n-2m extra bits near the last doubling, once
+(t+3)r <= n. Then only the head continues. BoxRapid compares
+blocks of B and B+1 successive lengths to absorb the accumulated
+error. The argument is elementary and does not assume asymptotics
+for the binary partition function.
 
 For the lower bound in problem 609, BoxExpansion allows several
 auxiliary bits in one substitution. BoxLower converts an iterated
@@ -1140,3 +1155,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.Box.lower129
 #print axioms Bounds609.Box.lower201
 #print axioms Bounds609.Box.lower257
+#print axioms Bounds609.Box.ordinary
+#print axioms Bounds609.Box.Z_power
+#print axioms Bounds609.Box.Z_scale
+#print axioms Bounds609.Box.Blocks.gains
+#print axioms Bounds609.Box.rapid
+#print axioms Bounds609.Box.relative
+#print axioms Bounds609.Box.advance
+#print axioms Bounds609.Box.terminal
+#print axioms Bounds609.Box.charge
+#print axioms Bounds609.Box.saving
+#print axioms Bounds609.Box.Earlier.half
+#print axioms Bounds609.Box.versus_earlier
+#print axioms Bounds609.Box.ratio_zero
+#print axioms Bounds609.Box.all_large
+#print axioms Bounds609.Box.floor_bound
+#print axioms Bounds609.Box.earlier_bound
