@@ -64,9 +64,17 @@ import ErdosGraph3.TriangleCoverMany
 import ErdosGraph3.ParityV132Family
 import ErdosGraph3.TriangleCoverV
 import ErdosGraph3.OddSharp
+import ErdosGraph3.BipartiteFour
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For problem 558, BipartiteFour proves R_k(K(2,t+1)) <= t k^2 + k
+throughout k >= 3, 1 <= t <= 4k-16 when t(k-1)+1 is nonsquare.
+The endpoint t=4k-16 needs no additional condition for k >= 6.
+For example R_10(K(2,25)) <= 2410 and R_17(K(2,53)) <= 15045.
+The proof estimates a third moment on the low-degree block.
+Two sums of matrix squares eliminate the unknown residual rank.
 
 OddSharp improves the bound for problem 609. For all k >= 1,
   2 f(k) < 55 k^2,
@@ -803,3 +811,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.erdos609_uniform
 #print axioms Bounds609.erdos609_long
 #print axioms Bounds609.erdos609_leading
+#print axioms Bounds558.Trace.Stage.middle_norm
+#print axioms Bounds558.Trace.Stage.middle_cube
+#print axioms Bounds558.Trace.Stage.cube_test
+#print axioms Bounds558.Trace.Stage.cube_gap
+#print axioms Bounds558.Extremal.Frame.cube
+#print axioms Bounds558.upper_four
+#print axioms Bounds558.endpoint_four
+#print axioms Bounds558.ten_twentyfive
+#print axioms Bounds558.seventeen_fiftythree
