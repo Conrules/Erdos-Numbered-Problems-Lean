@@ -60,9 +60,16 @@ import ErdosGraph3.ParityFamily
 import ErdosGraph3.ParityM72Family
 import ErdosGraph3.ParityU71Family
 import ErdosGraph3.TriangleCoverSeven
+import ErdosGraph3.TriangleCoverMany
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+TriangleCoverMany gives edge thresholds at every number of colours
+8+t from order 124*2^t+9 on. At that order, twice the number of
+edges of the witness is 3771*3^t-224*2^t+63. The two independent
+sets have sizes 62*2^t-7 and 31*2^t. In particular the bounds are
+f_8(133) >= 1806, f_9(257) >= 5465 and f_10(505) >= 16554.
 
 For problem 1011, TriangleCoverSeven proves for seven colours
   f_7(n) >= 605 + 24*(n-71) for n >= 71,
@@ -701,3 +708,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.seven_correction_178
 #print axioms Bounds1011.eight_143_linear
 #print axioms Bounds1011.eight_143_balanced
+#print axioms Bounds1013.Parity.trajectory_seed
+#print axioms Bounds1011.cover_many_linear
+#print axioms Bounds1011.cover_many_balanced
+#print axioms Bounds1011.seed133
+#print axioms Bounds1011.seed257
+#print axioms Bounds1011.seed505
+#print axioms Bounds1011.eight_133_linear
+#print axioms Bounds1011.eight_133_balanced
+#print axioms Bounds1011.nine_257_linear
+#print axioms Bounds1011.nine_257_balanced
+#print axioms Bounds1011.ten_505_linear
+#print axioms Bounds1011.ten_505_balanced
