@@ -77,9 +77,19 @@ import ErdosGraph3.LatinRobust
 import ErdosGraph3.FiveAlmost14
 import ErdosGraph3.LatinWindow
 import ErdosGraph3.BipartiteSix
+import ErdosGraph3.Bipartite39
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 558, a square case. Every simple graph on 39 vertices
+with at least 247 edges contains K(2,5), hence R_3(K(2,5)) <= 39.
+This does not follow from the nonsquare result since 4·2+1=9.
+For the low block on 13 vertices a polynomial sum of squares
+bounds every diagonal entry of the residual projection by 7/30
+strictly. Rank three contradicts a four-point minor. In smaller
+rank there would be a rational invariant line on which B² acts
+as multiplication by three.
 
 Problem 558. For k >= 25 we obtain R_k(K(2,t+1)) <= t k^2+k
 for 1 <= t <= 4k-6 when t(k-1)+1 is nonsquare. Even k allow
@@ -1006,3 +1016,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.upper_five_even
 #print axioms Bounds558.twentyfive_ninetyfive
 #print axioms Bounds558.twentysix_hundred
+#print axioms Bounds558.Extremal.Frame.nonzero
+#print axioms Bounds558.Thirteen.Panel.column_identity
+#print axioms Bounds558.Thirteen.Panel.small
+#print axioms Bounds558.Thirteen.Panel.rank_two
+#print axioms Bounds558.Thirteen.Panel.impossible
+#print axioms Bounds558.Extremal.force39
+#print axioms Bounds558.three_five
