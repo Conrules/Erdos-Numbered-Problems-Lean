@@ -61,9 +61,18 @@ import ErdosGraph3.ParityM72Family
 import ErdosGraph3.ParityU71Family
 import ErdosGraph3.TriangleCoverSeven
 import ErdosGraph3.TriangleCoverMany
+import ErdosGraph3.ParityV132Family
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+ParityV132Family proves h_3(7+t) <= 61*2^t+10, giving orders
+71, 132, 254, 498, 986 and 1962 for seven through twelve colours.
+The certificate checks 16269 rows on the 71-vertex graph with
+18 marked vertices in seven groups. It proves the full family
+by induction. For 1104 the corresponding lower bound is 7+t
+at every order at least 61*2^t+10. The minimum orders and
+the asymptotic growth in 1013 remain open.
 
 TriangleCoverMany gives edge thresholds at every number of colours
 8+t from order 124*2^t+9 on. At that order, twice the number of
@@ -720,3 +729,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1011.nine_257_balanced
 #print axioms Bounds1011.ten_505_linear
 #print axioms Bounds1011.ten_505_balanced
+#print axioms Bounds1013.Parity.V132.obstruction
+#print axioms Bounds1013.Parity.V132.witness
+#print axioms Bounds1013.liftV132_realization
+#print axioms Bounds1013.liftV132_family
+#print axioms Bounds1013.eight_132
+#print axioms Bounds1013.nine_254
+#print axioms Bounds1013.ten_498
+#print axioms Bounds1013.eleven_986
+#print axioms Bounds1013.twelve_1962
+#print axioms Bounds1104.liftV132_lower
+#print axioms Bounds1104.eight_from_132
+#print axioms Bounds1104.nine_from_254
+#print axioms Bounds1104.ten_from_498
