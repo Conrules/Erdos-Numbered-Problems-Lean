@@ -93,9 +93,20 @@ import ErdosGraph3.TwelveExact
 import ErdosGraph3.TwelveCount
 import ErdosGraph3.TwelveGain
 import ErdosGraph3.TwelveLinear
+import ErdosGraph3.TwelveEdits
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For #811, density_lower gives R/d⁶ ≥ 110 + 1/42³ − 1/a for
+unlabelled rainbow K(3,4)'s in balanced 12-colourings above
+an explicit threshold (a is any positive integer). Twelve disjoint
+sets of total shortage at most d/2 suffice with lower densities
+in the colours of the specified square. At rational density ρ,
+testing disjoint subsets of size at least ρ² d/1760 suffices.
+The estimate applies in particular with at most d²/605000
+undirected changes to the square, anywhere in the given sets.
+The unrestricted #811 problem is open in this development.
 
 For #811, the same leading coefficient 110 + 1/42³ holds with
 only C*d ordered errors between groups and each group of size
@@ -1256,3 +1267,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Twelve.prune
 #print axioms Bounds811.Twelve.linear_lower
 #print axioms Bounds811.Twelve.above_110
+#print axioms Bounds811.Twelve.density_stability
+#print axioms Bounds811.Twelve.density_lower
+#print axioms Bounds811.Twelve.density_strict
+#print axioms Bounds811.Twelve.fifth_to_square
+#print axioms Bounds811.Twelve.rational_lower
+#print axioms Bounds811.Twelve.edits_lower
