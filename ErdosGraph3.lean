@@ -76,9 +76,18 @@ import ErdosGraph3.FiveFork10
 import ErdosGraph3.LatinRobust
 import ErdosGraph3.FiveAlmost14
 import ErdosGraph3.LatinWindow
+import ErdosGraph3.BipartiteSix
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 558. For k >= 25 we obtain R_k(K(2,t+1)) <= t k^2+k
+for 1 <= t <= 4k-6 when t(k-1)+1 is nonsquare. Even k allow
+one further step to t = 4k-5. The two new endpoints 4k-7 and
+4k-6 and the even extension need no square test. At 4k-8 the
+parameter equals (2k-3)^2 and this argument does not apply.
+The proof bounds the residual third moment by a cubic polynomial,
+using a sharper slope at the first two possible integral ranks.
 
 Problem 811. For each distinct ordered pair (x,y) let L count the
 other vertices z with c(x,z) = c(y,z), and M those for which both
@@ -989,3 +998,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Latin.high_agreement
 #print axioms Bounds811.Latin.lower_window
 #print axioms Bounds811.Latin.upper_window
+#print axioms Bounds558.Trace.Stage.residual_slope
+#print axioms Bounds558.Trace.Stage.residual_bound
+#print axioms Bounds558.Trace.Stage.test_rank
+#print axioms Bounds558.upper_fringe
+#print axioms Bounds558.upper_six
+#print axioms Bounds558.upper_five_even
+#print axioms Bounds558.twentyfive_ninetyfive
+#print axioms Bounds558.twentysix_hundred
