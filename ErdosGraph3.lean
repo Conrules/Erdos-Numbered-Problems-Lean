@@ -95,9 +95,27 @@ import ErdosGraph3.TwelveGain
 import ErdosGraph3.TwelveLinear
 import ErdosGraph3.TwelveEdits
 import ErdosGraph3.OctetMain
+import ErdosGraph3.OctetRobust
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, K(2,4). In any two rows over eight symbols, all
+rainbow rectangles can be destroyed by deleting H columns with
+H⁴ ≤ 15³ times their number (Octet.blockers). Consequently the
+balanced permutation arrays below have at least d⁴/(16⁴·420³)
+rainbow rectangles. Octet.pole_count gives the corresponding
+bound at eight poles in a completely balanced colouring.
+
+For n = 8d+1 with d ≥ 18, assume the pairwise agreement count
+is at most 2d everywhere off the diagonal. Then
+  8nd(d-18)⁴ < 8⁴·15³·totalCopies.
+This count uses ordered poles and unordered sets of four middle
+vertices. At least one pair works for every ban list of size
+at most floor((d-18)/8). The more general cap_count handles
+other agreement caps via an explicit polynomial inequality.
+These strengthen the conditional bounds in RainbowMultiplicity
+and RainbowResilience.
 
 Problem 811, K(2,4). Take an 8 by 8d array with d positive,
 each symbol used d times per row and a permutation in each
@@ -1298,3 +1316,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Octet.permutation_rectangle
 #print axioms Bounds811.Octet.poles
 #print axioms Bounds811.Octet.separated_poles
+#print axioms Bounds811.Octet.blockers
+#print axioms Bounds811.Octet.strong_fourth
+#print axioms Bounds811.Octet.rectangle_count
+#print axioms Bounds811.Octet.permutation_count
+#print axioms Bounds811.Octet.pole_count
+#print axioms Bounds811.Octet.moment_cost
+#print axioms Bounds811.Octet.cap_cost
+#print axioms Bounds811.Octet.cap_count
+#print axioms Bounds811.Octet.twice_count
+#print axioms Bounds811.Octet.robust_count
+#print axioms Bounds811.Octet.robust_pair
+#print axioms Bounds811.Octet.rainbow_eighteen
