@@ -86,9 +86,21 @@ import ErdosGraph3.OddRaceBound
 import ErdosGraph3.BoxSmall
 import ErdosGraph3.BoxFamily
 import ErdosGraph3.BoxLog
+import ErdosGraph3.BoxLarge
+import ErdosGraph3.BoxThousand
+import ErdosGraph3.BoxNumerical
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Numerical comparisons for problem 609. The segmented checker
+proves, for example,
+  f(1110660119955898) >= 6001,
+  f(13473436398242676502) >= 16385.
+At n=8192 the latter cost is below 48.4% of Zhu's splitting
+cost and below 96.8% of every cost from Earlier. BoxBaseline
+certifies the comparison independently using lower estimates.
+The certificates are reduced by the Lean kernel.
 
 Quantitative version for problem 609. Set y=floor(log_2 n).
 For all n >= 2, f(k) >= 2n+1 whenever k >= floor(1620 r_n/y).
@@ -1185,3 +1197,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.Box.log_bound
 #print axioms Bounds609.Box.log_sharp
 #print axioms Bounds609.Box.log_earlier
+#print axioms Bounds609.Box.lower321
+#print axioms Bounds609.Box.lower401
+#print axioms Bounds609.Box.lower513
+#print axioms Bounds609.Box.lower1001
+#print axioms Bounds609.Box.lower2001
+#print axioms Bounds609.Box.lower6001
+#print axioms Bounds609.Box.lower16385
+#print axioms Bounds609.Box.baseline8192
+#print axioms Bounds609.Box.finite3000
+#print axioms Bounds609.Box.finite8192
