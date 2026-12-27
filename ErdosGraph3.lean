@@ -72,9 +72,18 @@ import ErdosGraph3.FiveBook9
 import ErdosGraph3.LatinDensity
 import ErdosGraph3.LatinSeven
 import ErdosGraph3.FiveWheel11
+import ErdosGraph3.FiveFork10
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. For K5 minus two adjacent edges, FiveFork10 gives
+A >= n^5 / 1318 in every nonempty completely balanced colouring
+of positive colour degree with at least ten colours. Here A counts
+ordered tuples admitting a rainbow copy in some vertex order.
+Starting with any subgraph, the graph corollary permits adjoining
+leaves and isolated vertices for at least ten edges in total.
+The certificate does not decide the threshold for this host.
 
 Problem 811. Let A count the ordered 5-tuples of distinct vertices
 carrying a rainbow wheel on five vertices in some order. This
@@ -927,3 +936,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Wheel11.fraction
 #print axioms Bounds811.Five.Wheel11.rainbow
 #print axioms Bounds811.Five.Wheel11.graph
+#print axioms Bounds811.Five.Fork10.count
+#print axioms Bounds811.Five.Fork10.fraction
+#print axioms Bounds811.Five.Fork10.rainbow
+#print axioms Bounds811.Five.Fork10.graph
