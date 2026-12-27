@@ -1,4 +1,4 @@
-import ErdosGraph3.LineLower
+import ErdosGraph3.LineDeficit
 
 /-!
 # Averaging the error inside and outside the support
@@ -15,7 +15,7 @@ open Finset
 open scoped Classical
 
 namespace Screen
-variable {V : Type*} [Fintype V] {C : Chain V} (B : Screen C)
+variable {V : Type*} [Fintype V] {C : Chain V} {r : ℝ} {W : Density C} (B : Screen C r W)
 
 def inside (x y : V) := B.S x y*B.err x y
 def outsideErr (x y : V) := (1-B.S x y)*B.err x y
@@ -55,14 +55,14 @@ theorem weighted_eq (x y : V) :
   unfold weighted outsideErr
   rcases B.binary x y with h|h <;> simp [h]
 
-theorem noise_bound :
-    C.a.J (fun x y => B.S x y * B.noise x y ^ 2) ≤ (9/2)*(1/1000-B.q) := by
+theorem noise_gap :
+    C.a.J (fun x y => B.S x y * B.noise x y ^ 2) ≤ (9/2)*(gap r-B.q) := by
   have e (x y : V) :
       B.S x y * B.noise x y ^ 2 ≤
         B.S x y * (C.step x).E (fun z => B.outsideErr z y ^ 2) :=
     mul_le_mul_of_nonneg_left ((C.step x).sq (fun z => B.outsideErr z y)) (B.lo x y)
   apply (C.a.jmono e).trans
-  apply le_trans _ B.weighted_le
+  apply le_trans _ B.weighted_gap
   rw [C.a.jswap,C.a.jswap B.weighted]
   apply C.a.mono
   intro y
@@ -70,25 +70,31 @@ theorem noise_bound :
   exact (adj.trans (C.a.congr fun z => B.weighted_eq z y)).le
 
 theorem loss_sq (x : V) :
-    B.size x * B.loss x ^ 2 ≤ (p^2/4)*B.loss x := by
+    B.size x * B.loss x ^ 2 ≤ (r^2/4)*B.loss x := by
   have lo := B.loss_lo x
-  have h := mul_nonneg lo (sq_nonneg (B.loss x - p/2))
-  rw [show B.size x = p-B.loss x by linarith only [B.loss_eq x]]
-  unfold p at h ⊢
+  have h := mul_nonneg lo (sq_nonneg (B.loss x - r/2))
+  rw [show B.size x = r-B.loss x by linarith only [B.loss_eq x]]
   linarith only [h]
 
 theorem loss_sq_left :
-    C.a.J (fun x y => B.S x y * B.loss x ^ 2) ≤ (p^2/4)*B.δ := by
+    C.a.J (fun x y => B.S x y * B.loss x ^ 2) ≤ (r^2/4)*B.δ := by
   have h := C.a.mono B.loss_sq
   rw [Law.left,B.mean_loss] at h
   simpa only [Law.J,Law.right,size] using h
 
 theorem loss_sq_right :
-    C.a.J (fun x y => B.S x y * B.loss y ^ 2) ≤ (p^2/4)*B.δ := by
+    C.a.J (fun x y => B.S x y * B.loss y ^ 2) ≤ (r^2/4)*B.δ := by
   rw [C.a.jswap]
   simpa only [B.sym] using B.loss_sq_left
 
+theorem noise_bound (B : Screen C) :
+    C.a.J (fun x y => B.S x y * B.noise x y ^ 2) ≤ (9/2)*(1/1000-B.q) := by
+  convert B.noise_gap using 1
+  norm_num [gap,p]
+
 end Screen
+
+#print axioms Screen.noise_gap
 
 #print axioms Screen.rest_bounds
 #print axioms Screen.noise_bound

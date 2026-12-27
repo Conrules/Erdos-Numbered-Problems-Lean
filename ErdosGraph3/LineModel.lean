@@ -1,5 +1,5 @@
 import ErdosGraph3.LineWalk
-import ErdosGraph3.LineUpper
+import ErdosGraph3.LineScreen
 
 /-!
 # Turning a dense short-line graph into a support indicator
@@ -70,13 +70,13 @@ theorem through_middle {x y z : V} (e : G.Adj (r.home x) z) (f : G.Adj (r.home y
   apply le_of_eq
   field_simp
 
-theorem mark_bound {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol G)
-    (x y : V) : r.mark x y ≤ p*r.walk.K x y := by
+theorem mark_bound_at {d t : ℝ} (ht : 0 ≤ t) (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ t*vol G)
+    (x y : V) : r.mark x y ≤ t*r.walk.K x y := by
   unfold mark
   split
   · rename_i h
     obtain ⟨z,e,f⟩ := h
-    apply le_trans _ (mul_le_mul_of_nonneg_left (r.through_middle e f) p_pos.le)
+    apply le_trans _ (mul_le_mul_of_nonneg_left (r.through_middle e f) ht)
     have hn := r.live x
     have ho := r.live y
     have hz := deg_pos G e.symm
@@ -86,11 +86,11 @@ theorem mark_bound {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol 
     rw [pow_succ,pow_two]
     exact mul_le_mul (mul_le_mul (cap _) (cap _) ho.le hd.le)
       (cap _) hz.le (mul_nonneg hd.le hd.le)
-  exact mul_nonneg p_pos.le (r.walk.K_nn _ _)
+  exact mul_nonneg ht (r.walk.K_nn _ _)
 
-theorem screen {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol G)
-    (h : Near G) : Nonempty (Screen r.walk) := by
-  refine ⟨⟨r.mark,?_,r.sym_mark,r.mark_bound cap many,r.unmarked,?_⟩⟩
+theorem screen_at {d t : ℝ} (ht : 0 ≤ t) (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ t*vol G)
+    (h : Near G) : Nonempty (Screen r.walk t) := by
+  refine ⟨⟨r.mark,?_,r.sym_mark,r.mark_bound_at ht cap many,r.unmarked,?_⟩⟩
   · intro x y
     unfold mark; split <;> simp
   intro x u y v e f
@@ -106,7 +106,17 @@ theorem screen {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol G)
   · rw [r.marked k]; linarith only [a,b,d]
   rw [r.marked k]; linarith only [a,b,c]
 
+theorem mark_bound {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol G)
+    (x y : V) : r.mark x y ≤ p*r.walk.K x y :=
+  r.mark_bound_at p_pos.le cap many x y
+
+theorem screen {d : ℝ} (cap : ∀ x, deg G x ≤ d) (many : d^3 ≤ p*vol G)
+    (h : Near G) : Nonempty (Screen r.walk) :=
+  r.screen_at p_pos.le cap many h
+
 end Root
+
+#print axioms Root.screen_at
 
 #print axioms Root.through_middle
 #print axioms Root.mark_bound

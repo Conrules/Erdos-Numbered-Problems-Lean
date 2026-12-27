@@ -24,7 +24,8 @@ theorem independent_lead (x y : V) :
   unfold D at h
   unfold F at e
   unfold D F
-  unfold p at h ⊢
+  unfold p at h e ⊢
+  simp only [show C.square.K = C.K from rfl] at h ⊢
   linarith only [h,e]
 
 theorem independent_lower :

@@ -26,7 +26,8 @@ theorem on_each (x y : V) :
       (1/5000)*B.S x y + (9*p*(188/125))*(B.S x y*B.L x y) +
       (188/125)^2 * B.D x y := by
   rcases B.binary x y with h|h
-  · simp only [D,h,B.support x y h,mul_zero,zero_mul,sub_zero,add_zero,le_refl]
+  · have hK : C.K x y = 0 := B.support x y h
+    simp only [D,h,hK,B.support x y h,mul_zero,zero_mul,sub_zero,add_zero,le_refl]
   have main := error_point (B.Z_bounds x y) (B.on_support h)
     (B.correction_sq x y) (B.rest_bounds h)
   have ht : |B.Z x y-1/2| ≤ 188/125 := by
@@ -35,7 +36,7 @@ theorem on_each (x y : V) :
   have tail := pow_le_pow_left₀ (abs_nonneg _) ht 2
   rw [sq_abs] at tail
   have de := mul_le_mul_of_nonneg_right tail (B.D_lo x y)
-  have eq : p*C.K x y = 1+B.D x y := by rw [D,h]; ring
+  have eq : p*C.K x y = 1+B.D x y := by rw [D,h,show C.square.K = C.K from rfl]; ring
   rw [h,← mul_assoc p (C.K x y),eq]
   rw [add_mul (1:ℝ) (B.D x y)]
   simp only [one_mul,mul_one]

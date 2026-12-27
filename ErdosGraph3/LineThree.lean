@@ -1,4 +1,5 @@
 import ErdosGraph3.LineModel
+import ErdosGraph3.LineUpper
 
 /-!
 # An upper bound at line diameter three, Erdős #934

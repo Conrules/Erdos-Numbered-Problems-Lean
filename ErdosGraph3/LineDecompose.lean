@@ -1,4 +1,5 @@
 import ErdosGraph3.LineNoise
+import ErdosGraph3.LineLower
 
 /-!
 # Decomposing the correlation on the two-step support
@@ -69,7 +70,7 @@ theorem Z_formula (x y : V) : B.Z x y =
     3*p*(B.noise x y+B.rest x y+B.F x y/4) - 3*B.tail x y - B.μ y := by
   have e (z : V) : B.F x z * B.F y z =
       3*p*(C.K x z*B.F z y) - 3*(B.D x z*B.F z y) - B.F y z := by
-    rw [B.F_sym z y,D,F]
+    rw [B.F_sym z y,D,F,show C.square.K = C.K from rfl]
     ring
   have h := C.a.congr e
   rw [Law.sub,Law.sub,Law.left,Law.left,B.twice_F,B.mean_F] at h

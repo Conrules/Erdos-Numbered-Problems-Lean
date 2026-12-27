@@ -24,7 +24,7 @@ theorem Chain.step_le {V : Type*} [Fintype V] (C : Chain V) (x : V)
   exact mul_le_mul_of_nonneg_left (le y h) h.le
 
 namespace Screen
-variable {V : Type*} [Fintype V] {C : Chain V} (B : Screen C)
+variable {V : Type*} [Fintype V] {C : Chain V} {r : ℝ} {W : Density C} (B : Screen C r W)
 
 def stripe (x y v : V) :=
   (1-B.S x y) * (2*B.L x y-1) * (1-B.S x v)

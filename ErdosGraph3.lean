@@ -97,9 +97,16 @@ import ErdosGraph3.TwelveEdits
 import ErdosGraph3.OctetMain
 import ErdosGraph3.OctetRobust
 import ErdosGraph3.LineThree
+import ErdosGraph3.LineRefined
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #934, LineRefined strengthens the diameter-three result below to
+h₃(d) ≤ ⌈149d³/100⌉. If no two edges are far, then 100m < 149d³.
+This uses pairs of sign patterns from two independent neighbours of
+one vertex, restricted to the complement of its two-step support.
+LineSpread and LineDriftBound give the main estimates.
 
 For #934, LineThree proves h₃(d) ≤ ⌈250d³/167⌉ for every positive d.
 For line diameter at most three the inequality for the number of edges
@@ -1342,3 +1349,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds934.line_diameter_three
 #print axioms Bounds934.far_three
 #print axioms Bounds934.h_three
+#print axioms Bounds934.Screen.via_support
+#print axioms Bounds934.Screen.edge_floor
+#print axioms Bounds934.Screen.spread_floor
+#print axioms Bounds934.Screen.drift_second
+#print axioms Bounds934.Screen.impossible49
+#print axioms Bounds934.diameter_three_149
+#print axioms Bounds934.far_three_149
+#print axioms Bounds934.h_three_149
