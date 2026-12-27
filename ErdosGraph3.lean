@@ -79,9 +79,19 @@ import ErdosGraph3.LatinWindow
 import ErdosGraph3.BipartiteSix
 import ErdosGraph3.Bipartite39
 import ErdosGraph3.BipartiteTernary
+import ErdosGraph3.BipartiteWalsh
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 558. Let r be the order of any symmetric Hadamard sign
+matrix. For k=p^a (p an odd prime and a>=1), t=r p^b and
+p^(a+b) >= 9·4^(r-1), Signs.Order.lower and Signs.sufficient
+give R_k(K(2,t+1)) >= t k^2 + 1. The finite test in Order.lower
+can be sharper. This includes every r=2^d by Sylvester doubling.
+The proof prescribes quadratic characters of pair sums via a
+second moment, constructs a symmetric table over a finite
+field, and projects to the desired number of colours.
 
 The three-colour bounds in BipartiteTernary include
 37 <= R_3(K(2,5)) <= 39. The lower endpoint uses a symmetric
@@ -1032,3 +1042,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.three_five_range
 #print axioms Bounds558.three_three_range
 #print axioms Bounds558.ternary_family
+#print axioms Bounds558.Signs.Pattern.table
+#print axioms Bounds558.Signs.Pattern.realize
+#print axioms Bounds558.Signs.sufficient
+#print axioms Bounds558.Signs.Order.lower
+#print axioms Bounds558.Signs.power_lower
+#print axioms Bounds558.Signs.power_range
+#print axioms Bounds558.Signs.example337
+#print axioms Bounds558.Signs.example81
