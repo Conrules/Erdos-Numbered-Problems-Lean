@@ -66,9 +66,20 @@ import ErdosGraph3.TriangleCoverV
 import ErdosGraph3.OddSharp
 import ErdosGraph3.BipartiteFour
 import ErdosGraph3.BipartitePredecessor
+import ErdosGraph3.RadoPairUniform
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 112. RadoPairUniform reduces the sufficient base from
+3.146193221 to 3.059436819. For each C > 3.059436819 and all large
+n, k(n,j+2) <= n (C n / log n)^j simultaneously for every j >= 0.
+The finite bound uses Uniform.growth with the new coefficient.
+RadoPairRatio applies a product comparison to two independent
+draws of one marginal. Keeping the intersection of the two
+available sets on the other side saves a quadratic term. RadoBudget
+separates the leading constant from the finite-activity error.
+The exact directed Ramsey function remains undetermined.
 
 For k >= 25, BipartiteBand improves the nonsquare range in problem
 558 to t <= 4k-9. This uses an integral lower estimate on the
@@ -839,3 +850,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.twentyfive_ninetytwo
 #print axioms Bounds558.square_prime_power
 #print axioms Bounds558.upper_prime_predecessor
+#print axioms Bounds112.HardCore.pair_numeric
+#print axioms Bounds112.erdos112_budget
+#print axioms Bounds112.erdos112_pair_all
+#print axioms Bounds112.erdos112_pair_uniform
+#print axioms Bounds112.erdos112_pair_triangle
