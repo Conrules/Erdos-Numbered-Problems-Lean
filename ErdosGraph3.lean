@@ -99,9 +99,19 @@ import ErdosGraph3.OctetRobust
 import ErdosGraph3.LineThree
 import ErdosGraph3.LineRefined
 import ErdosGraph3.LineBlocks
+import ErdosGraph3.LineCoefficients
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #934, LineAll and LineCoefficients give a strict improvement at
+every t ≥ 4. With j = ⌊t/2⌋, h_t(d) is at most the ceiling of
+3d^t / (2(1+2L/(D·16^j))) for every positive degree bound d.
+For 2 ≤ j ≤ 6 take L = 1 and D = 36, 15, 9, 6, 5 respectively.
+For j ≥ 7 take D = 5 and L maximal with L⌈log₂(76L)⌉ ≤ j.
+For example the coefficient at t = 4 and t = 5 is 6912/4609.
+LineRefined gives 149/100 for t = 3. These are upper bounds.
+The exact values and sharp asymptotic coefficients remain open.
 
 For #934 with t ≥ 10 and positive d, LineBlocks proves
 h_t(d) ≤ ⌈3d^t / (2(1+L/(15·16^j)))⌉ for j = ⌊t/2⌋ and
@@ -1375,3 +1385,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds934.block_size
 #print axioms Bounds934.h_blocks
 #print axioms Bounds934.saving_factor
+#print axioms Bounds934.Screen.witness_gap
+#print axioms Bounds934.saving_all
+#print axioms Bounds934.certified_edges
+#print axioms Bounds934.far_all
+#print axioms Bounds934.h_all
+#print axioms Bounds934.h_multiplier
+#print axioms Bounds934.h_4_5
+#print axioms Bounds934.h_6_7
+#print axioms Bounds934.h_8_9
+#print axioms Bounds934.h_10_11
+#print axioms Bounds934.h_12_13
+#print axioms Bounds934.comparison_all
