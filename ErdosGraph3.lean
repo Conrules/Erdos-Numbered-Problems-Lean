@@ -98,9 +98,18 @@ import ErdosGraph3.OctetMain
 import ErdosGraph3.OctetRobust
 import ErdosGraph3.LineThree
 import ErdosGraph3.LineRefined
+import ErdosGraph3.LineBlocks
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #934 with t ≥ 10 and positive d, LineBlocks proves
+h_t(d) ≤ ⌈3d^t / (2(1+L/(15·16^j)))⌉ for j = ⌊t/2⌋ and
+L the largest positive integer satisfying L(5+⌈log₂ L⌉) ≤ j.
+LineTrade controls a variance on the complement of each support
+row. LineStarGram relates this variance to a two-step moment,
+and LineRate propagates the resulting gain to time 2j. See
+LineLongGraph for the comparison and references.
 
 For #934, LineRefined strengthens the diameter-three result below to
 h₃(d) ≤ ⌈149d³/100⌉. If no two edges are far, then 100m < 149d³.
@@ -1357,3 +1366,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds934.diameter_three_149
 #print axioms Bounds934.far_three_149
 #print axioms Bounds934.h_three_149
+#print axioms Bounds934.Screen.trade
+#print axioms Bounds934.Screen.star_gram
+#print axioms Bounds934.Screen.rate_power
+#print axioms Bounds934.Screen.gap_growth
+#print axioms Bounds934.long_diameter
+#print axioms Bounds934.h_long
+#print axioms Bounds934.block_size
+#print axioms Bounds934.h_blocks
+#print axioms Bounds934.saving_factor

@@ -15,7 +15,7 @@ open Finset
 open scoped Classical
 
 namespace Screen
-variable {V : Type*} [Fintype V] {C : Chain V} (B : Screen C)
+variable {V : Type*} [Fintype V] {C : Chain V} {r : ℝ} {W : Density C} (B : Screen C r W)
 
 def Z (x y : V) := C.a.E fun z => B.F x z * B.F y z
 def tensor (z u x : V) := B.F x z * B.F x u

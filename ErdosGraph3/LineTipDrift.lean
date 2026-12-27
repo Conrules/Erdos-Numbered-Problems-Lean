@@ -25,7 +25,7 @@ theorem excess_range (u v : V) : 0 ≤ B.excess u v ∧ B.excess u v ≤ B.loss 
   exact ⟨C.a.nnE fun y => mul_nonneg (B.D_lo u y) (B.lo v y),
     C.a.mono fun y => mul_le_of_le_one_right (B.D_lo u y) (B.hi v y)⟩
 
-theorem drift_eq (u v : V) :
+theorem drift_eq {W : Density C} (B : Screen C r W) (u v : V) :
     B.drift u v = B.loss u+B.loss v-r+2*B.overlap u v := by
   unfold drift
   change r-C.a.E (fun y => B.S u y+B.S v y-2*(B.S u y*B.S v y)) = _
