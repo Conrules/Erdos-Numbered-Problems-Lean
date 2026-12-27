@@ -81,9 +81,17 @@ import ErdosGraph3.Bipartite39
 import ErdosGraph3.BipartiteTernary
 import ErdosGraph3.BipartiteWalsh
 import ErdosGraph3.BipartiteMersenne
+import ErdosGraph3.BipartiteFourSmall
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+For every prime power k >= 11, problem 558 now has the interval
+4k²+1 <= R_k(K(2,5)) <= 4k²+k. More generally k=p^a and t=4p^b
+give the lower bound t k²+1 whenever p^(a+b) >= 11. For odd
+fields of order at least 25 this uses a signed second moment to
+complete a four-by-four sign pattern. The smaller primes use
+four explicit labels per field.
 
 Problem 558, t=q−1. If q is a prime power and q−1 is prime,
 Neighbor.interval gives (q−1)q²+1 <= R_q(K(2,q)) <= (q−1)q²+q.
@@ -1063,3 +1071,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Neighbor.four
 #print axioms Bounds558.Neighbor.eight
 #print axioms Bounds558.Neighbor.thirtytwo
+#print axioms Bounds558.Signs.exact_energy
+#print axioms Bounds558.Signs.Pool.complete
+#print axioms Bounds558.Signs.four_design
+#print axioms Bounds558.Signs.four_family
+#print axioms Bounds558.Signs.prime_power_five
+#print axioms Bounds558.Signs.eleven
