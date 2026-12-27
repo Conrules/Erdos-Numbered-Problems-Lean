@@ -89,9 +89,23 @@ import ErdosGraph3.BoxLog
 import ErdosGraph3.BoxLarge
 import ErdosGraph3.BoxThousand
 import ErdosGraph3.BoxNumerical
+import ErdosGraph3.TwelveExact
+import ErdosGraph3.TwelveCount
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811, K(3,4). For the order-twelve square of Lopez,
+testing the four-row, three-column orientation alone suffices
+to characterize compatible extra permutations. A permutation
+can be added as a row without creating such a rainbow rectangle
+if and only if it is one of the twelve rows. Two decision trees
+use 375 branching nodes in total. Every leaf gives an equality
+conflict or an explicit choice of columns and ordinary rows.
+With one incorrect entry between distinct types, fixing its
+position at the top left gives at least 96 ordered completions,
+and at least 120 when the replacement is the diagonal colour.
+See github.com/Javilop/erdos-811-bicliques, second supplement.
 
 Numerical comparisons for problem 609. The segmented checker
 proves, for example,
@@ -1207,3 +1221,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds609.Box.baseline8192
 #print axioms Bounds609.Box.finite3000
 #print axioms Bounds609.Box.finite8192
+#print axioms Bounds811.Twelve.exact_rows
+#print axioms Bounds811.Twelve.corner_count
+#print axioms Bounds811.Twelve.extra_count
