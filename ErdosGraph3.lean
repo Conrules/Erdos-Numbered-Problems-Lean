@@ -75,9 +75,23 @@ import ErdosGraph3.FiveWheel11
 import ErdosGraph3.FiveFork10
 import ErdosGraph3.LatinRobust
 import ErdosGraph3.FiveAlmost14
+import ErdosGraph3.LatinWindow
 
 /-!
 Partial results for Erdős problems 85, 112, 552, 558, 600, 609, 811, 902, 1011, 1013 and 1104.
+
+Problem 811. For each distinct ordered pair (x,y) let L count the
+other vertices z with c(x,z) = c(y,z), and M those for which both
+colours also equal c(x,y). Write Q for the variance of L over these
+pairs and B for the mean of M. In a completely balanced eight-colouring
+of positive degree d without a rainbow K(2,4), LatinWindow gives
+  5 Q + 12 B >= 7 d^2 - 30 d - 12,
+  8 Q + 16 B <= (d-1)(55d+16).
+In particular sum (L^2+2M) <= n d (d-1)(63d+8). LatinMoment also
+gives an explicit copy count if this upper bound fails. The upper
+estimate uses the Latin square theorem and a partition at every
+centre. The lower one keeps the exact monochromatic correction
+in the Tutte barrier argument. These are necessary conditions.
 
 Problem 811. For m >= 14 colours, FiveAlmost14 gives at least
 n^5 / 21814 ordered tuples admitting a rainbow K5 minus one edge,
@@ -969,3 +983,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds811.Five.Almost14.fraction
 #print axioms Bounds811.Five.Almost14.rainbow
 #print axioms Bounds811.Five.Almost14.graph
+#print axioms Bounds811.Latin.local_density
+#print axioms Bounds811.Latin.moment_density
+#print axioms Bounds811.Latin.moment_upper
+#print axioms Bounds811.Latin.high_agreement
+#print axioms Bounds811.Latin.lower_window
+#print axioms Bounds811.Latin.upper_window
