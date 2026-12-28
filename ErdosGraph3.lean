@@ -128,9 +128,17 @@ import ErdosGraph3.BridgeLinear
 import ErdosGraph3.ClippedEmbed
 import ErdosGraph3.ClippedLinear
 import ErdosGraph3.RareSmall
+import ErdosGraph3.RareLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+RareLinear increases the logarithmic exponent for 567(iii) to 11/15.
+For m > 0 edges, no isolates and degeneracy at most d, the bound
+d^15 ≤ m^6 (log m)^11 implies R(H₅,H) ≤ 2^40 m. RareH5 gives the
+finite criterion N ≥ 73728 m, N > 0, 2^240 d^15 ≤ N^6 (log N)^11.
+The construction combines two copies with no red cross-edges in
+the many-partner case and uses a restricted book count otherwise.
 
 RareSmall develops a second dichotomy for 567(iii). A partner of x has
 at most two common red neighbours with x. Either a large subset has few
@@ -1750,3 +1758,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.Clipped.erdos_567_h5_three_fifths
 #print axioms Bounds567.Packing.Rare.split_partners
 #print axioms Bounds567.Packing.Rare.Phase.small
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_rare
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_eleven_fifteenths
