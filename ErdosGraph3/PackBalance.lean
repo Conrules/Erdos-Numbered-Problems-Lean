@@ -37,13 +37,13 @@ lemma initial_price (host : Host G B n D J) (q : Room n D J M a d t) :
       linarith
     _ = n := by simp [host.size]
 
-lemma energy_test (host : Host G B n D J) (q : Room n D J M a d t)
+lemma energy_test_exp (host : Host G B n D J) (q : Room n D J M a d t)
     {j : ℕ} (cap : j ≤ d)
-    (good : price G B n D J M a j w ≤ (t:ℝ)*(n+1))
+    (good : price G B n D J M a j w ≤ exp (a/8))
     (z : ℝ) (part : exp z ≤ energy G B n D a w) : z ≤ a/4 := by
   have e : exp (-(j:ℝ)*cost n J M a + z) ≤ exp (a/8) := by
     rw [Real.exp_add]
-    exact (mul_le_mul_of_nonneg_left part (exp_pos _).le).trans (good.trans q.count)
+    exact (mul_le_mul_of_nonneg_left part (exp_pos _).le).trans good
   have c : 0 ≤ cost n J M a := by
     have p := host.pos
     have r := host.jp
@@ -53,10 +53,10 @@ lemma energy_test (host : Host G B n D J) (q : Room n D J M a d t)
   linarith only [Real.exp_le_exp.mp e,q.discount host.pos,
     mul_le_mul_of_nonneg_right (Nat.cast_le.mpr cap) c]
 
-lemma balance (host : Host G B n D J) (q : Room n D J M a d t)
-    {j : ℕ} (cap : j ≤ d) (good : price G B n D J M a j w ≤ (t:ℝ)*(n+1)) :
+lemma balance_exp (host : Host G B n D J) (q : Room n D J M a d t)
+    {j : ℕ} (cap : j ≤ d) (good : price G B n D J M a j w ≤ exp (a/8)) :
     Balanced G B n D w := by
-  have e := energy_test host q cap good
+  have e := energy_test_exp host q cap good
   constructor
   · have r := e (a + -a/n * mass B w)
       (le_add_of_nonneg_right (sum_nonneg fun _ _ => (exp_pos _).le))
@@ -74,6 +74,17 @@ lemma balance (host : Host G B n D J) (q : Room n D J M a d t)
     rw [add_mul,mul_right_comm (a/D),div_mul_cancel₀ _ host.dp.ne'] at g
     apply le_of_mul_le_mul_left _ q.ap
     linarith only [g,mul_pos q.ap host.dp]
+
+lemma energy_test (host : Host G B n D J) (q : Room n D J M a d t)
+    {j : ℕ} (cap : j ≤ d)
+    (good : price G B n D J M a j w ≤ (t:ℝ)*(n+1))
+    (z : ℝ) (part : exp z ≤ energy G B n D a w) : z ≤ a/4 := by
+  exact energy_test_exp host q cap (good.trans q.count) z part
+
+lemma balance (host : Host G B n D J) (q : Room n D J M a d t)
+    {j : ℕ} (cap : j ≤ d) (good : price G B n D J M a j w ≤ (t:ℝ)*(n+1)) :
+    Balanced G B n D w := by
+  exact balance_exp host q cap (good.trans q.count)
 
 #print axioms initial_price
 #print axioms balance

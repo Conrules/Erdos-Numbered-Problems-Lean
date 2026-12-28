@@ -122,9 +122,16 @@ import ErdosGraph3.PackEmbed
 import ErdosGraph3.PackTargetLog
 import ErdosGraph3.PackTrioTarget
 import ErdosGraph3.Q3Target
+import ErdosGraph3.OverlapEmbed
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+OverlapEmbed proves a second weighted packing theorem for 567. Under
+Capacity, the target may occupy n/768 sites irrespective of the weight
+cap M. LightOrder bounds two-step walks from the last vertex of each
+subproblem. Degeneracy d and maximum degree L suffice with K = d L.
+The proof tracks pairwise overlaps and the mass on already used sites.
 
 For 567(i), Q3Target proves that for a target of m edges, no isolates
 and degeneracy at most L ≥ 1 one may take the ceiling of the larger of
@@ -1693,3 +1700,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Cube.erdos_567_q3
 #print axioms Bounds567.Cube.erdos_567_q3_target
 #print axioms Bounds567.Cube.erdos_567_q3_general
+#print axioms Bounds567.Packing.pack_linear
+#print axioms Bounds567.Packing.pack_degree

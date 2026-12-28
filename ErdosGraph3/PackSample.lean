@@ -36,15 +36,12 @@ lemma remaining (m : 0 ≤ M) (bw : Bounded B w M)
       sdiff_union_inter]
   linarith
 
-theorem sample (host : Host G B n D J) (q : Room n D J M a d t) (bw : Bounded B w M)
-    (bal : Balanced G B n D w) (A : Finset V) (sz : #A ≤ t) :
-    ∃ P : Law B, P.Light G n D M ∧ ∀ z ∈ B, 0 < P.p z → z ∉ A ∧ 0 < w z := by
+theorem sample_mass (host : Host G B n D J) (bw : Bounded B w M)
+    (bal : Balanced G B n D w) (A : Finset V) (kept : n/2 ≤ mass (B \ A) w) :
+    ∃ P : Law B, P.Light G n D M ∧
+      (∀ z ∈ B, 0 < P.p z → z ∉ A ∧ 0 < w z) ∧ ∀ z ∈ B, P.p z * n ≤ 2 * w z := by
   let R := mass (B \ A) w
-  have cap : 4*(#A:ℝ)*M ≤ n := by
-    refine le_trans ?_ q.used
-    have z : (#A:ℝ) ≤ t := by exact_mod_cast sz
-    exact mul_le_mul_of_nonneg_right (by linarith) q.mp.le
-  have kept : n/2 ≤ R := remaining q.mp.le bw bal.1 A cap
+  change n/2 ≤ R at kept
   have p := host.pos
   have rp : 0 < R := by linarith
   let f (z : V) := if z ∉ A then w z / R else 0
@@ -68,7 +65,7 @@ theorem sample (host : Host G B n D J) (q : Room n D J M a d t) (bw : Bounded B 
     · rw [div_mul_cancel₀ _ rp.ne']
     · rw [zero_mul]
       exact (bw z hz).1
-  refine ⟨P,⟨?_,?_⟩,?_⟩
+  refine ⟨P,⟨?_,?_⟩,?_,?_⟩
   · intro z hz
     rw [le_div_iff₀ p]
     linarith only [mul_le_mul_of_nonneg_left kept (P.nonneg z hz),part z hz,(bw z hz).2]
@@ -85,7 +82,20 @@ theorem sample (host : Host G B n D J) (q : Room n D J M a d t) (bw : Bounded B 
     intro inA
     change 0 < f z at nz
     simp [f,inA] at nz
+  · intro z hz
+    linarith only [mul_le_mul_of_nonneg_left kept (P.nonneg z hz),part z hz]
+
+theorem sample (host : Host G B n D J) (q : Room n D J M a d t) (bw : Bounded B w M)
+    (bal : Balanced G B n D w) (A : Finset V) (sz : #A ≤ t) :
+    ∃ P : Law B, P.Light G n D M ∧ ∀ z ∈ B, 0 < P.p z → z ∉ A ∧ 0 < w z := by
+  have cap : 4*(#A:ℝ)*M ≤ n := by
+    refine le_trans ?_ q.used
+    have z : (#A:ℝ) ≤ t := by exact_mod_cast sz
+    exact mul_le_mul_of_nonneg_right (by linarith) q.mp.le
+  obtain ⟨P,l,u,_⟩ := sample_mass host bw bal A (remaining q.mp.le bw bal.1 A cap)
+  exact ⟨P,l,u⟩
 
 #print axioms remaining
+#print axioms sample_mass
 #print axioms sample
 end Bounds567.Packing
