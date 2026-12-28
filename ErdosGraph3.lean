@@ -108,9 +108,20 @@ import ErdosGraph3.CubeTruth
 import ErdosGraph3.CubeFiniteState
 import ErdosGraph3.CubeUniform
 import ErdosGraph3.CubeCircle
+import ErdosGraph3.CubeRadius
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86, CubeRadius proves a uniform quadratic edit radius.
+If H has density at least 1/2 + ε and differs from a fixed
+finite-state degree-k reference on at most θ² of all cube
+edges, then H contains a positive proportion of all squares
+whenever 0 < θ ≤ 1/2 and 2θ-θ² < ε, in large dimensions.
+In particular ε²/4 works for 0 < ε ≤ 1. CubeMoment uses
+conditional hit counts and charges only deletions when a
+reference square disappears. The bound does not require
+a state representation for H.
 
 For 86 the tolerated edit fraction is now independent of both the
 degree and the state space. In CubeUniform the order is ε, then
@@ -1505,3 +1516,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.uniform_degree
 #print axioms Bounds86.erdos_86_compact
 #print axioms Bounds86.erdos_86_circle
+#print axioms Bounds86.Packed.moment
+#print axioms Bounds86.side_discount
+#print axioms Bounds86.erdos_86_tangent
+#print axioms Bounds86.erdos_86_edit_radius
+#print axioms Bounds86.erdos_86_quadratic_edits
