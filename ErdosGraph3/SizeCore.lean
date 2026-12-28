@@ -19,9 +19,8 @@ variable {V W : Type*} [Fintype W] {N D d : ℕ}
 def core (H : SimpleGraph W) (N D : ℕ) : Finset W :=
   univ.filter (fun x => N < 3 * D * deg H univ x)
 
-lemma core_size (H : SimpleGraph W) [DecidableRel H.Adj]
-    (pos : 0 < N) (edges : 36 * #H.edgeFinset ≤ N) (D : ℕ) :
-    6 * #(core H N D) ≤ D := by
+lemma core_volume (H : SimpleGraph W) [DecidableRel H.Adj] (N D : ℕ) :
+    #(core H N D) * N ≤ 6 * D * #H.edgeFinset := by
   have h : #(core H N D) * N ≤ 3 * D * (2 * #H.edgeFinset) := by
     calc
       _ = ∑ _x ∈ core H N D, N := by simp
@@ -29,6 +28,12 @@ lemma core_size (H : SimpleGraph W) [DecidableRel H.Adj]
         sum_le_sum (fun _ hx => le_of_lt (mem_filter.mp hx).2)
       _ ≤ ∑ x, 3 * D * deg H univ x := subcount _
       _ = _ := by rw [← Finset.mul_sum, deg_sum]
+  linarith only [h]
+
+lemma core_size (H : SimpleGraph W) [DecidableRel H.Adj]
+    (pos : 0 < N) (edges : 36 * #H.edgeFinset ≤ N) (D : ℕ) :
+    6 * #(core H N D) ≤ D := by
+  have h := core_volume H N D
   apply le_of_mul_le_mul_right _ pos
   nlinarith [Nat.mul_le_mul_left D edges]
 

@@ -116,9 +116,19 @@ import ErdosGraph3.CubeLayerDensity
 import ErdosGraph3.CubeWindowCounts
 import ErdosGraph3.CubeCountLimit
 import ErdosGraph3.SizeGeneral
+import ErdosGraph3.SizeClique
+import ErdosGraph3.SizeLog
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567(iii), SizeClique gives R(H₅,K_{k+1}) ≤ 1 + 160 (4k/(1+log k))^(5/2)
+for k ≥ 2. SizeLog strengthens the general bound for any target H of m ≥ 1
+edges and no isolates to ⌈240 (9m/(1+log m))^(5/4)⌉. If H is missing
+from the blue graph, the red independence number on the first set is
+less than the order of the high-degree core. This lets the independent
+set bound vary with the maximum red degree. The proof reuses the local
+occupancy lemmas from problem 112.
 
 For 567(iii), SizeLinear proves H₅ versus every target of m edges, no isolates
 and degeneracy at most d when N > 0, N ≥ 36m and N² ≥ 2916 d⁵. In particular
@@ -1637,3 +1647,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.erdos_567_h5
 #print axioms Bounds567.erdos_567_h5_linear
 #print axioms Bounds567.erdos_567_h5_general
+#print axioms Bounds567.erdos_567_h5_clique
+#print axioms Bounds567.erdos_567_h5_log
