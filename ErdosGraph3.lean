@@ -106,9 +106,19 @@ import ErdosGraph3.CubeGraph
 import ErdosGraph3.CubeRobust
 import ErdosGraph3.CubeTruth
 import ErdosGraph3.CubeFiniteState
+import ErdosGraph3.CubeUniform
+import ErdosGraph3.CubeCircle
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86 the tolerated edit fraction is now independent of both the
+degree and the state space. In CubeUniform the order is ε, then
+δ, then the cutoff and state space, and finally the guaranteed
+fraction of squares and minimum dimension. The proof sums a
+geometrically decreasing sequence of losses. CubeCircle applies
+the result to polynomial phases modulo one tested against arcs,
+with a small average mass in a boundary band of fixed width.
 
 For 86, CubeFiniteState treats arbitrary Boolean outputs of a
 bounded-degree sum over any fixed finite additive commutative
@@ -1489,3 +1499,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_additive
 #print axioms Bounds86.erdos_86_finite_states
 #print axioms Bounds86.erdos_86_mod
+#print axioms Bounds86.erdos_86_uniform
+#print axioms Bounds86.uniform_edits
+#print axioms Bounds86.uniform_finite
+#print axioms Bounds86.uniform_degree
+#print axioms Bounds86.erdos_86_compact
+#print axioms Bounds86.erdos_86_circle

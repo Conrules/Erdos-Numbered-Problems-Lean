@@ -36,7 +36,7 @@ theorem graph_bias (hn : 0 < n) (h : H ≤ cube n)
 theorem Gauge.Bound.graph (e : D.Bound ρ N B k m r)
     (hr : 0 ≤ r) (pb : 0 < penalty N B) (pm : 2 ≤ m) (u : m ≤ n)
     (h : H ≤ cube n) (g : K ≤ cube n) (z : D.Regular k ρ (penalty N B)⁻¹ K)
-    (p : 11 + (k : ℝ) ≤ (N : ℝ) * (2 * ε))
+    (p : (12 : ℝ) ≤ (N : ℝ) * (2 * ε))
     (b : (1/2 + ε) * n * 2^(n-1) ≤ (H.edgeSet.ncard : ℝ))
     (c : penalty N m * edits H K ≤ (n : ℝ) * 2^(n-1)) :
     8 * (squareCount (cube n) : ℝ) ≤
@@ -44,7 +44,7 @@ theorem Gauge.Bound.graph (e : D.Bound ρ N B k m r)
   have hn : 0 < n := by omega
   have card : (univ : Finset (Fin n)).card = n := by simp
   obtain ⟨a,bad,t,s,q⟩ := z
-  have ev : (11 + (k : ℝ)) * n ≤ (N : ℝ) * (∑ i, bias (edgeRule H) i) := by
+  have ev : (12 : ℝ) * n ≤ (N : ℝ) * (∑ i, bias (edgeRule H) i) := by
     refine (mul_le_mul_of_nonneg_right p (Nat.cast_nonneg _)).trans ?_
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (graph_bias hn h b) (Nat.cast_nonneg _)

@@ -56,7 +56,7 @@ theorem StateRule.regular (h : StateRule M k H) {γ : ℝ} (hg : 0 ≤ γ) :
     have q := u i (insert c s) (by simp [ni,g.ne.2.symm])
       (by rw [card_insert_of_notMem nc]; omega)
     rw [p,q,Gauge.refl]
-  · intro i _ b _ c _ _ x _ _ _ w
+  · intro i _ b _ c _ _ x _ _ _ _ w
     have p : state univ a i (insert b x) = state univ a i (insert c x) := by
       by_contra t
       norm_num [discrete,t] at w

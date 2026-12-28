@@ -27,9 +27,12 @@ theorem Gauge.Stable.clean (s : D.Stable ρ I a f bad) (l : D.Layer 0 r I a)
   have b : ¬ bad i (insert u (paste I y x)) := by
     rw [← paste_add_in hu]
     exact fun a => g ⟨insert u y,i,hi,a⟩
+  have c : ¬ bad i (insert v (paste I y x)) := by
+    rw [← paste_add_in hv]
+    exact fun a => g ⟨insert v y,i,hi,a⟩
   dsimp only [Bounds86.pin]
   rw [paste_add_in hu,paste_add_in hv]
-  exact s i hi u hu v hv z (paste I y x) m n b
+  exact s i hi u hu v hv z (paste I y x) m n b c
     ((l.base hr hi hu hv z m n).trans e)
 
 variable [Fintype V]

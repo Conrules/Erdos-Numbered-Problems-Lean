@@ -31,12 +31,12 @@ theorem Gauge.Stable.local_of_exact (s : D.Stable ρ I a g bad)
 theorem Gauge.Bound.score (e : D.Bound ρ N B k m r) (size : J.card = m)
     (f : Rules V) (b : Blind J g) (s : D.Local ρ k r J g bad) (x : Finset V) :
     (∑ i ∈ J, credit N B (pin J f x) (pinBad J bad x) i) ≤
-      (8 + (k : ℝ)) * J.card + (N : ℝ) * J.card * ind (somewhere J (defect J f g) x) := by
+      allowance k * J.card + (N : ℝ) * J.card * ind (somewhere J (defect J f g) x) := by
   by_cases t : somewhere J (defect J f g) x
   · rw [ind,if_pos t,mul_one]
     have w := sum_le_sum (s := J) (fun i _ => credit_le N B (pin J f x) (pinBad J bad x) i)
     rw [sum_const,nsmul_eq_mul,mul_comm] at w
-    exact w.trans (le_add_of_nonneg_left (by positivity))
+    exact w.trans (le_add_of_nonneg_left (mul_nonneg (allowance_nn k) (Nat.cast_nonneg _)))
   · rw [ind,if_neg t,mul_zero,add_zero]
     obtain ⟨u,q⟩ := no_defect t
     obtain ⟨y,l,h⟩ := s x
@@ -51,7 +51,7 @@ theorem Gauge.Bound.score (e : D.Bound ρ N B k m r) (size : J.card = m)
 theorem Gauge.Bound.face_bound (e : D.Bound ρ N B k m r) (size : J.card = m)
     (f : Rules V) (b : Blind J g) (s : D.Local ρ k r J g bad) :
     (∑ i ∈ J, credit N B f bad i) ≤
-      (8 + (k : ℝ)) * J.card + penalty N m *
+      allowance k * J.card + penalty N m *
         ((∑ i ∈ J, err f g i) + pairs (sqRate f) J) := by
   have w := (uniform V).mono (e.score size f b s)
   rw [mean_credit,(uniform V).add,(uniform V).const,(uniform V).left] at w

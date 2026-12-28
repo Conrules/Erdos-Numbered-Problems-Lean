@@ -33,14 +33,15 @@ theorem state_face (u : J ⊆ I) (a : ArrayOf V M) {i : V} (hi : i ∈ J) (x y :
 
 theorem Gauge.Stable.pin (h : D.Stable ρ I a f bad) (u : J ⊆ I) (x : Finset V) :
     D.Stable ρ J (stateFace I J x a) (pin J f x) (pinBad J bad x) := by
-  intro i hi b hb c hc e y nb nc v w
-  dsimp only [pinBad] at v
+  intro i hi b hb c hc e y nb nc v z w
+  dsimp only [pinBad] at v z
   dsimp only [Bounds86.pin]
   rw [state_face u a hi,state_face u a hi,paste_add_in hb,paste_add_in hc] at w
   rw [paste_add_in hb,paste_add_in hc]
   rw [paste_add_in hb] at v
+  rw [paste_add_in hc] at z
   exact h i (u hi) b (u hb) c (u hc) e (paste J y x) (by simp [hb,nb])
-    (by simp [hc,nc]) v w
+    (by simp [hc,nc]) v z w
 
 theorem Blind.pin (h : Blind I f) (u : J ⊆ I) (x : Finset V) :
     Blind J (pin J f x) := by

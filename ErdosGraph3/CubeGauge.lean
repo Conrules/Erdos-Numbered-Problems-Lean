@@ -45,12 +45,12 @@ def Gauge.Layer (k : ℕ) (r : ℝ) (I : Finset V) (a : ArrayOf V M) :=
     ∀ s ⊆ I, i ∉ s → u ∉ s → v ∉ s → k ≤ s.card →
       D.gap (a i (insert u s)) (a i (insert v s)) ≤ r
 
-/-- Outside the exceptional words, a sufficiently small change
+/-- For two nonexceptional words, a sufficiently small change
 of state under a same-side swap cannot change the output. -/
 def Gauge.Stable (ρ : ℝ) (I : Finset V) (a : ArrayOf V M) (f : Rules V)
     (bad : ArrayOf V Prop) :=
   ∀ i ∈ I, ∀ u ∈ I, ∀ v ∈ I, SameSide i u v →
-    ∀ x : Finset V, u ∉ x → v ∉ x → ¬bad i (insert u x) →
+    ∀ x : Finset V, u ∉ x → v ∉ x → ¬bad i (insert u x) → ¬bad i (insert v x) →
       D.gap (state I a i (insert u x)) (state I a i (insert v x)) ≤ ρ →
       f i (insert u x) = f i (insert v x)
 
