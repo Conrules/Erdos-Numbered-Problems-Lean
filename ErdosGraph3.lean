@@ -125,9 +125,16 @@ import ErdosGraph3.Q3Target
 import ErdosGraph3.OverlapEmbed
 import ErdosGraph3.OverlapLinear
 import ErdosGraph3.BridgeLinear
+import ErdosGraph3.ClippedEmbed
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+ClippedEmbed gives a sparse-neighbourhood packing theorem. Clipped
+inverse-probability weights are controlled by the score w - w log w/log M.
+Tests between rows monitor ordered red edges. The mixed error involves
+only edges in a red neighbourhood. Codegrees of nonadjacent vertices
+are unrestricted. See Clipped.Board and Clipped.Margin for exact bounds.
 
 BridgeLinear removes the maximum-degree hypothesis for 567(iii).
 For every target with m > 0 edges, no isolated vertices and degeneracy
@@ -1723,3 +1730,4 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.erdos_567_h5_log_linear
 #print axioms Bounds567.Packing.erdos_567_h5_log_gain
 #print axioms Bounds567.Packing.erdos_567_h5_log_edges
+#print axioms Bounds567.Packing.Clipped.pack_clipped
