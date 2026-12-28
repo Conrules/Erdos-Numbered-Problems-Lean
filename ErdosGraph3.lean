@@ -102,9 +102,17 @@ import ErdosGraph3.LineBlocks
 import ErdosGraph3.LineCoefficients
 import ErdosGraph3.CubeSymmetry
 import ErdosGraph3.CubeDegree
+import ErdosGraph3.CubeGraph
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86 the statements erdos_86_bounded_degree and
+erdos_86_symmetric_above use graphs on Boolean vectors, the
+edge count of Formal Conjectures and a copy of cycleGraph 4.
+The extra assumption concerns the algebraic degree of directional
+edge indicators, or the symmetry of their high-degree terms.
+The unrestricted question is open.
 
 For 86, CubeDegree treats arbitrary fixed algebraic degree d over
 the field of two elements, including d = 3. For every positive
@@ -1427,3 +1435,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.level_exceptional
 #print axioms Bounds86.degree_exceptional
 #print axioms Bounds86.finite_degree_bound
+#print axioms Bounds86.edge_identity
+#print axioms Bounds86.finite_graph_bound
+#print axioms Bounds86.erdos_86_bounded_degree
+#print axioms Bounds86.erdos_86_symmetric_above
