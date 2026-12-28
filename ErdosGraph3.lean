@@ -115,9 +115,17 @@ import ErdosGraph3.CubeQueryLimit
 import ErdosGraph3.CubeLayerDensity
 import ErdosGraph3.CubeWindowCounts
 import ErdosGraph3.CubeCountLimit
+import ErdosGraph3.SizeGeneral
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567(iii), SizeLinear proves H₅ versus every target of m edges, no isolates
+and degeneracy at most d when N > 0, N ≥ 36m and N² ≥ 2916 d⁵. In particular
+N = 54Km suffices for m,K ≥ 1 and d⁵ ≤ K²m². SizeGeneral gives a bound
+of order m^(5/4) without the degeneracy restriction. The key estimate finds
+two nested red vertex sets of orders at least N/2 and D/2 with maximum
+degrees at most D and L and with D L² ≤ 12N when D > 0.
 
 CubeCountLimit allows exact counts of ones in arbitrary subsets of
 the coordinates, chosen separately for each pair of directions.
@@ -1626,3 +1634,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Palette.Predict.supply
 #print axioms Bounds86.erdos_86_fixed_counts
 #print axioms Bounds86.erdos_86_growing_counts
+#print axioms Bounds567.erdos_567_h5
+#print axioms Bounds567.erdos_567_h5_linear
+#print axioms Bounds567.erdos_567_h5_general
