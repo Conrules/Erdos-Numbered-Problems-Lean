@@ -111,9 +111,23 @@ import ErdosGraph3.CubeCircle
 import ErdosGraph3.CubeRadius
 import ErdosGraph3.CubeOrdered
 import ErdosGraph3.CubeMiddleRoot
+import ErdosGraph3.CubeQueryLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86, CubeQueryLimit proves the assertion under a local
+prediction hypothesis. On each pair of directions predict which
+of the two parallel edge pairs is complete, charging a mistake
+only if exactly one is complete. The predictor may use
+⌊log_B n⌋ arbitrary parity tests of the other bits and any
+Boolean readout, different for each pair. For excess ε choose
+a positive integer N with 2εN ≥ 7. The error allowance on
+each pair is 1/(2N³) of all words, and
+B = 2N·(2(N⁴+1))^⌈N/2⌉. For a fixed number of queries the
+theorem forces a positive fraction of all squares. This uses
+a common Fourier projection and repeated restriction of the
+input domain, without any degree bound on the edge rules.
 
 For #86, the square-root correction in CubeOrdered is necessary.
 CubeMiddleRoot constructs an ordered graph with both colours
@@ -1556,3 +1570,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Tournament.count
 #print axioms Bounds86.Tournament.extremal
 #print axioms Bounds86.erdos_86_ordered_lower
+#print axioms Bounds86.common_cut
+#print axioms Bounds86.peel
+#print axioms Bounds86.query_squares
+#print axioms Bounds86.erdos_86_log_queries
+#print axioms Bounds86.erdos_86_fixed_queries
