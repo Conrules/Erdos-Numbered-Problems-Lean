@@ -120,9 +120,17 @@ import ErdosGraph3.SizeClique
 import ErdosGraph3.SizeLog
 import ErdosGraph3.PackEmbed
 import ErdosGraph3.PackTargetLog
+import ErdosGraph3.PackTrioTarget
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567(ii), PackTrioTarget gives R(K₃,₃,H) at most the ceiling of the
+larger of 12m and (10241 L/(1+log L))³ for graphs H of degeneracy at most
+L ≥ 1, with m edges and no isolates. One can take L = √(2m) for m ≥ 1.
+PackTrio gives the criterion 30720 d ≤ N^(1/3) log N for N ≥ max(2,12m).
+This recovers the logarithmic degeneracy range of Yi Yu (Zenodo 24701886)
+with explicit finite inequalities.
 
 For 567(iii), PackTargetLog gives the stronger general upper bound
 ⌈(2050 √(2m)/(1+log m))^(5/2)⌉ for H₅ versus an arbitrary target with
@@ -1669,3 +1677,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.erdos_567_h5_pack
 #print axioms Bounds567.Packing.erdos_567_h5_degeneracy
 #print axioms Bounds567.Packing.erdos_567_h5_target_log
+#print axioms Bounds567.Packing.erdos_567_k33
+#print axioms Bounds567.Packing.erdos_567_k33_target
+#print axioms Bounds567.Packing.erdos_567_k33_general
