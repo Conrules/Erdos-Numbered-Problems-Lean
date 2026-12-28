@@ -130,9 +130,18 @@ import ErdosGraph3.ClippedLinear
 import ErdosGraph3.RareSmall
 import ErdosGraph3.RareLinear
 import ErdosGraph3.CubeGroupRule
+import ErdosGraph3.CubeGroupPredict
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86 one can instead test only squares on which the two
+single insertions give equal ordered group products. On these
+collisions, predict which parallel pair is complete from the
+three interval products when exactly one pair is complete.
+CubeGroupPredict gives a quantitative square lower bound at
+collisions under a total error budget. The graph itself need
+not be a group rule. The three-interval constants here are large.
 
 For #86 a shared ordered word in any group allows arbitrary
 direction-dependent decisions from its prefix and suffix at each
@@ -1773,3 +1782,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Stream.moving_cut
 #print axioms Bounds86.erdos_86_group_products
 #print axioms Bounds86.erdos_86_finite_group
+#print axioms Bounds86.Stream.graph_cost
+#print axioms Bounds86.Stream.collision_counts
+#print axioms Bounds86.erdos_86_product_collisions
+#print axioms Bounds86.erdos_86_group_prediction
