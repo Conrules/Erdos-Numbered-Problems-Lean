@@ -133,9 +133,16 @@ import ErdosGraph3.CubeGroupRule
 import ErdosGraph3.CubeGroupPredict
 import ErdosGraph3.CubeSweepLimit
 import ErdosGraph3.CubeDenseExact
+import ErdosGraph3.CubeDenseLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+CubeDenseLimit determines the unrestricted asymptotic minimum
+square fraction at every density threshold p in [3/4,1].
+It is 3p² - 2p, uniformly up to error 1/(n-1) for n ≥ 3.
+At p = 3/4 this gives 3/16, whereas the sharp ordered minimum
+tends to 1/4.
 
 For #86, without any rule assumption, CubeDenseExact gives the
 exact minimum number of coordinate squares at edge density at
@@ -1816,3 +1823,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_dense_grid
 #print axioms Bounds86.erdos_86_three_quarters
 #print axioms Bounds86.erdos_86_dense_equality
+#print axioms Bounds86.Dense.lower_curve
+#print axioms Bounds86.erdos_86_dense_band
+#print axioms Bounds86.erdos_86_dense_limit
