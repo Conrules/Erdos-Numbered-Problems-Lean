@@ -126,9 +126,17 @@ import ErdosGraph3.OverlapEmbed
 import ErdosGraph3.OverlapLinear
 import ErdosGraph3.BridgeLinear
 import ErdosGraph3.ClippedEmbed
+import ErdosGraph3.ClippedLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+ClippedLinear strengthens the range for Erdős 567(iii) with no
+maximum-degree restriction. For m > 0 edges, no isolates and degeneracy
+at most d, d⁵ ≤ m²(log m)³ implies R(H₅,H) ≤ 3037000500 m. The more
+flexible Clipped.erdos_567_h5_entropy only requires 36m ≤ N, N > 0
+and 2097152³ d⁵ ≤ N²(log N)³. The proof pairs entropy control at low
+red degree with a greedy argument inside a red neighbourhood.
 
 ClippedEmbed gives a sparse-neighbourhood packing theorem. Clipped
 inverse-probability weights are controlled by the score w - w log w/log M.
@@ -1731,3 +1739,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.erdos_567_h5_log_gain
 #print axioms Bounds567.Packing.erdos_567_h5_log_edges
 #print axioms Bounds567.Packing.Clipped.pack_clipped
+#print axioms Bounds567.Packing.Clipped.erdos_567_h5_entropy
+#print axioms Bounds567.Packing.Clipped.erdos_567_h5_three_fifths
