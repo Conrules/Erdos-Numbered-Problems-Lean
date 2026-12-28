@@ -110,9 +110,25 @@ import ErdosGraph3.CubeUniform
 import ErdosGraph3.CubeCircle
 import ErdosGraph3.CubeRadius
 import ErdosGraph3.CubeOrdered
+import ErdosGraph3.CubeMiddleRoot
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86, the square-root correction in CubeOrdered is necessary.
+CubeMiddleRoot constructs an ordered graph with both colours
+square-free and density at least 1/2 + 1/(2√(2n)) for n ≥ 2.
+The exact edge count is n(2^(n-1) + choose(n-1,⌊(n-1)/2⌋))/2.
+
+CubeGuide also considers a different restricted problem. Give
+the directions any tournament. On a coordinate square forbid
+both parallel edges in the tail direction at odd lower words
+and in the head direction at even lower words. There is no
+assumption of symmetry on the decisions that remain. For each
+fixed tournament, CubeGateCount gives the exact maximum and
+a threshold attaining it. CubeGateGraph proves uniqueness and
+edit stability in odd dimensions. CubeGateGap gives an exact
+deficit identity, including terms for violated constraints.
 
 For #86, CubeOrdered gives a finite-dimensional bound with
 no Ramsey term. If the rule at each direction is invariant
@@ -1533,3 +1549,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.ordered_positive
 #print axioms Bounds86.ordered_upper
 #print axioms Bounds86.erdos_86_ordered_density
+#print axioms Bounds86.squareFree_iff
+#print axioms Bounds86.Tournament.gap
+#print axioms Bounds86.Tournament.odd_stability
+#print axioms Bounds86.Tournament.unique_odd
+#print axioms Bounds86.Tournament.count
+#print axioms Bounds86.Tournament.extremal
+#print axioms Bounds86.erdos_86_ordered_lower
