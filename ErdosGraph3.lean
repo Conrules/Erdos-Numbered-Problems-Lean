@@ -114,9 +114,19 @@ import ErdosGraph3.CubeMiddleRoot
 import ErdosGraph3.CubeQueryLimit
 import ErdosGraph3.CubeLayerDensity
 import ErdosGraph3.CubeWindowCounts
+import ErdosGraph3.CubeCountLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+CubeCountLimit allows exact counts of ones in arbitrary subsets of
+the coordinates, chosen separately for each pair of directions.
+The masks may overlap. The readout is unrestricted and the error
+allowance is as in CubeWindowCounts. The number of counts can grow
+as floor((L(n)-B)/4), where L is the triple iterated base-2 integer
+logarithm and B is constant for fixed positive excess. For any fixed
+number of counts there is supersaturation. The key reduction colors
+each increasing triple by three mask membership vectors.
 
 CubeWindowCounts proves another case of #86. For each i < j predict
 which parallel pair is present, when exactly one is present, from
@@ -1612,3 +1622,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.ThinSet.many
 #print axioms Bounds86.erdos_86_three_intervals
 #print axioms Bounds86.erdos_86_three_counts
+#print axioms Bounds86.Triples.homogeneous
+#print axioms Bounds86.Palette.Predict.supply
+#print axioms Bounds86.erdos_86_fixed_counts
+#print axioms Bounds86.erdos_86_growing_counts
