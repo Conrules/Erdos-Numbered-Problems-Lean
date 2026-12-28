@@ -138,9 +138,18 @@ import ErdosGraph3.CubeRigidFinal
 import ErdosGraph3.CubeFlagsLine
 import ErdosGraph3.CubeShapeCorner
 import ErdosGraph3.CubeShapeContinuity
+import ErdosGraph3.CubeRateSharp
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, sharp order of uniform convergence. The minimum
+fraction of filled squares at threshold p lies between the
+limiting profile minus 1/(n−1) and that profile plus 6/(n−1),
+for every n ≥ 2 and every p in [0,1]. At p = 3/4 and n a
+multiple of four the difference is exactly −9/(16(n−1)).
+The upper bound samples two models in one lower dimension,
+uses one unchanged on a facet and recurses on the other.
 
 Problem 86, the limiting square density is convex as a
 function of the edge threshold. Its best Lipschitz constant
@@ -1868,3 +1877,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Shape.convex
 #print axioms Bounds86.Shape.lipschitz
 #print axioms Bounds86.Shape.optimal
+#print axioms Bounds86.Rate.transfer
+#print axioms Bounds86.Rate.pair
+#print axioms Bounds86.erdos_86_uniform_profile
+#print axioms Bounds86.erdos_86_profile_error
