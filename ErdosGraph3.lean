@@ -119,9 +119,18 @@ import ErdosGraph3.SizeGeneral
 import ErdosGraph3.SizeClique
 import ErdosGraph3.SizeLog
 import ErdosGraph3.PackEmbed
+import ErdosGraph3.PackTargetLog
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567(iii), PackTargetLog gives the stronger general upper bound
+⌈(2050 √(2m)/(1+log m))^(5/2)⌉ for H₅ versus an arbitrary target with
+m ≥ 1 edges and no isolates. The proof uses a weighted embedding of its
+high-degree core. PackTargets also suffices for degeneracy d whenever
+N > 0, 36m ≤ N, m ≤ N^(17/20) and 2560 d ≤ N^(2/5) log N.
+PackH5 retains a free parameter for the tradeoff. The unrestricted
+linear size bound remains open.
 
 For 567, PackEmbed proves a weighted greedy packing theorem for degenerate
 targets. PackHost specifies all finite hypotheses. In particular the local
@@ -1657,3 +1666,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.erdos_567_h5_clique
 #print axioms Bounds567.erdos_567_h5_log
 #print axioms Bounds567.Packing.pack
+#print axioms Bounds567.Packing.erdos_567_h5_pack
+#print axioms Bounds567.Packing.erdos_567_h5_degeneracy
+#print axioms Bounds567.Packing.erdos_567_h5_target_log
