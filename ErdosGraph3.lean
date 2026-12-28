@@ -113,9 +113,20 @@ import ErdosGraph3.CubeOrdered
 import ErdosGraph3.CubeMiddleRoot
 import ErdosGraph3.CubeQueryLimit
 import ErdosGraph3.CubeLayerDensity
+import ErdosGraph3.CubeWindowCounts
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+CubeWindowCounts proves another case of #86. For each i < j predict
+which parallel pair is present, when exactly one is present, from
+the numbers of ones before i, between i and j, and after j. The
+table may depend on i,j. With N ≥ 2 errors may occupy a fraction
+4/N² of all squares on each pair. For εN ≥ 6 and n ≥ N^(N³+9),
+density at least 1/2 + ε forces a positive fraction of all squares.
+There is no complexity bound on the edges. The proof uses nested
+ordered intervals and a second moment increment. CubeWindowGraph
+also works with the smaller recursive dimension Window.size N.
 
 CubeLayerDensity studies each unordered pair of directions on each
 layer of lower words. For either direction count parallel edge pairs
@@ -1595,3 +1606,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Layer.scaled_graph
 #print axioms Bounds86.Layer.fraction
 #print axioms Bounds86.erdos_86_layers
+#print axioms Bounds86.Window.increment
+#print axioms Bounds86.Window.no_pack
+#print axioms Bounds86.Window.sparse
+#print axioms Bounds86.ThinSet.many
+#print axioms Bounds86.erdos_86_three_intervals
+#print axioms Bounds86.erdos_86_three_counts
