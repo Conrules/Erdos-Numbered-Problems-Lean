@@ -131,9 +131,20 @@ import ErdosGraph3.RareSmall
 import ErdosGraph3.RareLinear
 import ErdosGraph3.CubeGroupRule
 import ErdosGraph3.CubeGroupPredict
+import ErdosGraph3.CubeSweepLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86 the sharp asymptotic minimum square fraction for ordered
+rules at edge density at least 1/2 + ε is 4ε². CubeSweepLimit
+proves both directions uniformly in 0 ≤ ε ≤ 1/2. At finite n
+one may replace ε by any nonnegative δ ≤ ε - 10/sqrt(n) - 1/n
+in the lower bound. CubeSweepSharp realizes k full directions
+and parity in the others, giving density (1+k/n)/2 and square
+fraction k(k-1)/(n(n-1)). A clipped count of earlier right hits
+is averaged over prefix permutations. Its change as the cut
+moves has total squared cost at most one.
 
 For #86 one can instead test only squares on which the two
 single insertions give equal ordered group products. On these
@@ -1786,3 +1797,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Stream.collision_counts
 #print axioms Bounds86.erdos_86_product_collisions
 #print axioms Bounds86.erdos_86_group_prediction
+#print axioms Bounds86.Sweep.tangent
+#print axioms Bounds86.erdos_86_ordered_squares
+#print axioms Bounds86.erdos_86_ordered_examples
+#print axioms Bounds86.erdos_86_ordered_limit
