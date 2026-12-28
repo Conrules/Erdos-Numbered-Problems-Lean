@@ -124,9 +124,17 @@ import ErdosGraph3.PackTrioTarget
 import ErdosGraph3.Q3Target
 import ErdosGraph3.OverlapEmbed
 import ErdosGraph3.OverlapLinear
+import ErdosGraph3.BridgeLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+BridgeLinear removes the maximum-degree hypothesis for 567(iii).
+For every target with m > 0 edges, no isolated vertices and degeneracy
+at most d, d⁵ ≤ (m log m)² implies R(H₅,H) ≤ 2097152 m. More generally,
+N ≥ 36864 m and 2097152² d⁵ ≤ (N log N)² suffice for N > 0. The proof
+uses a red codegree dichotomy, packing the exceptional vertices and the
+remaining core separately in the large-codegree case.
 
 OverlapLinear applies the positive-fraction theorem to 567(iii).
 For a target with m > 0 edges, no isolates, degeneracy d and maximum
@@ -1713,3 +1721,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.erdos_567_h5_walks
 #print axioms Bounds567.Packing.erdos_567_h5_max
 #print axioms Bounds567.Packing.erdos_567_h5_log_linear
+#print axioms Bounds567.Packing.erdos_567_h5_log_gain
+#print axioms Bounds567.Packing.erdos_567_h5_log_edges
