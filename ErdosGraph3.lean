@@ -136,9 +136,16 @@ import ErdosGraph3.CubeDenseExact
 import ErdosGraph3.CubeDenseLimit
 import ErdosGraph3.CubeRigidFinal
 import ErdosGraph3.CubeFlagsLine
+import ErdosGraph3.CubeShapeCorner
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, the minimum square density at each fixed edge
+threshold p has a limit. It equals the infimum for independent
+directions sampled with replacement in finite models. At p = 3/4
+this function is not differentiable. Both the limit statement
+and the failure of differentiability refer to unrestricted graphs.
 
 Problem 86, the slope change at edge density 3/4.
 Every cube subgraph satisfies (1−1/n)q+p/n ≥ (11/6)p−19/16
@@ -1848,3 +1855,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_corner_count
 #print axioms Bounds86.erdos_86_corner
 #print axioms Bounds86.erdos_86_corner_strict
+#print axioms Bounds86.erdos_86_profile
+#print axioms Bounds86.erdos_86_profile_high
+#print axioms Bounds86.Shape.supporting
+#print axioms Bounds86.erdos_86_nondifferentiable
