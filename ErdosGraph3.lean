@@ -134,9 +134,18 @@ import ErdosGraph3.CubeGroupPredict
 import ErdosGraph3.CubeSweepLimit
 import ErdosGraph3.CubeDenseExact
 import ErdosGraph3.CubeDenseLimit
+import ErdosGraph3.CubeRigidFinal
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, equality at three quarters. When 4 divides n > 0,
+all subgraphs of the n-cube minimizing the number of complete
+squares under the lower edge density constraint 3/4 are one
+construction up to coordinate permutation. Locally the live
+directions form three equal independent parts with all arcs
+following a directed triangle. Continuation from a word and
+its neighbors identifies the global four-block rule.
 
 CubeDenseLimit determines the unrestricted asymptotic minimum
 square fraction at every density threshold p in [3/4,1].
@@ -1826,3 +1835,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Dense.lower_curve
 #print axioms Bounds86.erdos_86_dense_band
 #print axioms Bounds86.erdos_86_dense_limit
+#print axioms Bounds86.Rigid.PackedLaw.classify
+#print axioms Bounds86.erdos_86_quarter_classification
+#print axioms Bounds86.erdos_86_quarter_minimizer
