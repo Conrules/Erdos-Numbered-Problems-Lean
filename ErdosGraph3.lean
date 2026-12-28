@@ -127,9 +127,16 @@ import ErdosGraph3.OverlapLinear
 import ErdosGraph3.BridgeLinear
 import ErdosGraph3.ClippedEmbed
 import ErdosGraph3.ClippedLinear
+import ErdosGraph3.RareSmall
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+RareSmall develops a second dichotomy for 567(iii). A partner of x has
+at most two common red neighbours with x. Either a large subset has few
+such pairs or a large subset has many partners at every vertex. In the
+latter regime Phase.small packs a small target inside a partner set.
+The threshold β in Phase satisfies β² = q⁵.
 
 ClippedLinear strengthens the range for Erdős 567(iii) with no
 maximum-degree restriction. For m > 0 edges, no isolates and degeneracy
@@ -1741,3 +1748,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.Clipped.pack_clipped
 #print axioms Bounds567.Packing.Clipped.erdos_567_h5_entropy
 #print axioms Bounds567.Packing.Clipped.erdos_567_h5_three_fifths
+#print axioms Bounds567.Packing.Rare.split_partners
+#print axioms Bounds567.Packing.Rare.Phase.small
