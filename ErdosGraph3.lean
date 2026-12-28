@@ -112,9 +112,23 @@ import ErdosGraph3.CubeRadius
 import ErdosGraph3.CubeOrdered
 import ErdosGraph3.CubeMiddleRoot
 import ErdosGraph3.CubeQueryLimit
+import ErdosGraph3.CubeLayerDensity
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+CubeLayerDensity studies each unordered pair of directions on each
+layer of lower words. For either direction count parallel edge pairs
+that are both present minus pairs that are both absent. If one score
+is nonpositive, with the choice permitted to vary arbitrarily by pair
+and layer, density is at most 1/2 + √(2n-1)/n. A special case forbids
+one parallel pair per layer according to an arbitrary tournament.
+More generally subtract full squares from the smaller score, retain
+its positive part, and sum to obtain Layer.residual. In any subgraph
+of density at least 1/2 + ε the number of full squares plus this
+remainder is at least t² times the ambient square count whenever
+0 ≤ t and √(2n-1) + 1 ≤ (ε-t)n, n positive. This leaves a measured
+obstruction for the unrestricted problem.
 
 For #86, CubeQueryLimit proves the assertion under a local
 prediction hypothesis. On each pair of directions predict which
@@ -1575,3 +1589,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.query_squares
 #print axioms Bounds86.erdos_86_log_queries
 #print axioms Bounds86.erdos_86_fixed_queries
+#print axioms Bounds86.Layer.Covered.sum
+#print axioms Bounds86.Layer.entry_count
+#print axioms Bounds86.Layer.directed_upper
+#print axioms Bounds86.Layer.scaled_graph
+#print axioms Bounds86.Layer.fraction
+#print axioms Bounds86.erdos_86_layers
