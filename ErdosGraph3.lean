@@ -118,9 +118,16 @@ import ErdosGraph3.CubeCountLimit
 import ErdosGraph3.SizeGeneral
 import ErdosGraph3.SizeClique
 import ErdosGraph3.SizeLog
+import ErdosGraph3.PackEmbed
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567, PackEmbed proves a weighted greedy packing theorem for degenerate
+targets. PackHost specifies all finite hypotheses. In particular the local
+condition sums squared codegrees from each host vertex, including the
+diagonal. PackStep selects an actual unused image on every step by bounding
+the average of the sum of the exponential tests.
 
 For 567(iii), SizeClique gives R(H₅,K_{k+1}) ≤ 1 + 160 (4k/(1+log k))^(5/2)
 for k ≥ 2. SizeLog strengthens the general bound for any target H of m ≥ 1
@@ -1649,3 +1656,4 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.erdos_567_h5_general
 #print axioms Bounds567.erdos_567_h5_clique
 #print axioms Bounds567.erdos_567_h5_log
+#print axioms Bounds567.Packing.pack
