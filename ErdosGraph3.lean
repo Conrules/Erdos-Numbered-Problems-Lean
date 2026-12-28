@@ -123,9 +123,17 @@ import ErdosGraph3.PackTargetLog
 import ErdosGraph3.PackTrioTarget
 import ErdosGraph3.Q3Target
 import ErdosGraph3.OverlapEmbed
+import ErdosGraph3.OverlapLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+OverlapLinear applies the positive-fraction theorem to 567(iii).
+For a target with m > 0 edges, no isolates, degeneracy d and maximum
+degree at most √m, the hypotheses d⁵ ≤ (m log m)² and N ≥ 300000 m
+suffice. OverlapTargets allows maximum degree of any fixed power
+below 3/5 with suitable constants, or a two-step elimination condition.
+The case of arbitrary targets remains open.
 
 OverlapEmbed proves a second weighted packing theorem for 567. Under
 Capacity, the target may occupy n/768 sites irrespective of the weight
@@ -1702,3 +1710,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Cube.erdos_567_q3_general
 #print axioms Bounds567.Packing.pack_linear
 #print axioms Bounds567.Packing.pack_degree
+#print axioms Bounds567.Packing.erdos_567_h5_walks
+#print axioms Bounds567.Packing.erdos_567_h5_max
+#print axioms Bounds567.Packing.erdos_567_h5_log_linear
