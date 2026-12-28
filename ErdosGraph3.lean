@@ -135,9 +135,16 @@ import ErdosGraph3.CubeSweepLimit
 import ErdosGraph3.CubeDenseExact
 import ErdosGraph3.CubeDenseLimit
 import ErdosGraph3.CubeRigidFinal
+import ErdosGraph3.CubeFlagsLine
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, the slope change at edge density 3/4.
+Every cube subgraph satisfies (1−1/n)q+p/n ≥ (11/6)p−19/16
+for edge density p and full square density q. This improves
+the degree parabola to the left of 3/4. A seven-row integral
+certificate checks every three-cube in the Lean kernel.
 
 Problem 86, equality at three quarters. When 4 divides n > 0,
 all subgraphs of the n-cube minimizing the number of complete
@@ -1838,3 +1845,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Rigid.PackedLaw.classify
 #print axioms Bounds86.erdos_86_quarter_classification
 #print axioms Bounds86.erdos_86_quarter_minimizer
+#print axioms Bounds86.erdos_86_corner_count
+#print axioms Bounds86.erdos_86_corner
+#print axioms Bounds86.erdos_86_corner_strict
