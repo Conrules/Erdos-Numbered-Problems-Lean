@@ -121,9 +121,18 @@ import ErdosGraph3.SizeLog
 import ErdosGraph3.PackEmbed
 import ErdosGraph3.PackTargetLog
 import ErdosGraph3.PackTrioTarget
+import ErdosGraph3.Q3Target
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567(i), Q3Target proves that for a target of m edges, no isolates
+and degeneracy at most L ≥ 1 one may take the ceiling of the larger of
+12m and (6291457 L/(1+log L))^(5/2). Q3Ramsey gives the log-enhanced
+degeneracy range of Yi Yu (Zenodo 24701824). We use the same three-bit
+cube as for problem 86. Q3Turan proves a coarse O(N^(8/5)) extremal
+bound by counting paths, following Füredi, arXiv:1307.1062.
+All three linear size questions in 567 remain open in general.
 
 For 567(ii), PackTrioTarget gives R(K₃,₃,H) at most the ceiling of the
 larger of 12m and (10241 L/(1+log L))³ for graphs H of degeneracy at most
@@ -1680,3 +1689,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.erdos_567_k33
 #print axioms Bounds567.Packing.erdos_567_k33_target
 #print axioms Bounds567.Packing.erdos_567_k33_general
+#print axioms Bounds567.Cube.degree_sum
+#print axioms Bounds567.Cube.erdos_567_q3
+#print axioms Bounds567.Cube.erdos_567_q3_target
+#print axioms Bounds567.Cube.erdos_567_q3_general
