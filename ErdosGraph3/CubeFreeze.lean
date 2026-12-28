@@ -17,7 +17,7 @@ open scoped Classical
 
 variable {V : Type*} [LinearOrder V] {I J X E : Finset V} {a : Rules V}
 
-theorem powerset_sum (d : Disjoint X E) (f : Finset V → ZMod 2) :
+theorem powerset_sum {M : Type*} [AddCommMonoid M] (d : Disjoint X E) (f : Finset V → M) :
     ∑ s ∈ (X ∪ E).powerset, f s =
     ∑ u ∈ X.powerset, ∑ v ∈ E.powerset, f (u ∪ v) := by
   induction X using Finset.induction_on generalizing f with

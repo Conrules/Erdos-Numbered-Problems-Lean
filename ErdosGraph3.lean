@@ -105,9 +105,19 @@ import ErdosGraph3.CubeDegree
 import ErdosGraph3.CubeGraph
 import ErdosGraph3.CubeRobust
 import ErdosGraph3.CubeTruth
+import ErdosGraph3.CubeFiniteState
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86, CubeFiniteState treats arbitrary Boolean outputs of a
+bounded-degree sum over any fixed finite additive commutative
+monoid. This includes an arbitrary function of a fixed number of
+polynomial residues modulo any fixed positive integer, even when
+the output function varies by direction. Edits and supersaturation
+are included. The proof in CubeStateLimit also works for state
+spaces admitting finite covers, provided the fraction of inputs
+unstable at a fixed positive resolution is sufficiently small.
 
 For 86, CubePatternLimit removes the degree bound for XORs of
 polynomially many conjunctions with arbitrary positive and negative
@@ -1474,3 +1484,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_polynomial_size
 #print axioms Bounds86.truthTable_rule
 #print axioms Bounds86.formula_size_obstruction
+#print axioms Bounds86.calibrate
+#print axioms Bounds86.Gauge.Bound.total
+#print axioms Bounds86.erdos_86_additive
+#print axioms Bounds86.erdos_86_finite_states
+#print axioms Bounds86.erdos_86_mod
