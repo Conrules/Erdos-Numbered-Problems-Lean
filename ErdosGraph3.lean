@@ -103,9 +103,20 @@ import ErdosGraph3.LineCoefficients
 import ErdosGraph3.CubeSymmetry
 import ErdosGraph3.CubeDegree
 import ErdosGraph3.CubeGraph
+import ErdosGraph3.CubeRobust
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86 the result is stable under a positive fraction of changes
+and implies supersaturation. For each fixed d and ε > 0 there are
+δ, η > 0 such that in every sufficiently large cube, a subgraph
+of density at least 1/2 + ε within δ of a degree-d reference graph
+contains at least η of all coordinate squares. Edit distance is
+relative to the number of undirected cube edges. The reference
+graph need not avoid squares. CubeStability gives a more local
+version, with separate approximations allowed on different axis sets.
+The constants are explicit in CubeMany and CubeRobust.
 
 For 86 the statements erdos_86_bounded_degree and
 erdos_86_symmetric_above use graphs on Boolean vectors, the
@@ -1439,3 +1450,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.finite_graph_bound
 #print axioms Bounds86.erdos_86_bounded_degree
 #print axioms Bounds86.erdos_86_symmetric_above
+#print axioms Bounds86.local_to_global
+#print axioms Bounds86.edit_identity
+#print axioms Bounds86.many_squares
+#print axioms Bounds86.all_squares
+#print axioms Bounds86.erdos_86_robust
+#print axioms Bounds86.positive_square_fraction
