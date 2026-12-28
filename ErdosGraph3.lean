@@ -104,9 +104,21 @@ import ErdosGraph3.CubeSymmetry
 import ErdosGraph3.CubeDegree
 import ErdosGraph3.CubeGraph
 import ErdosGraph3.CubeRobust
+import ErdosGraph3.CubeTruth
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For 86, CubePatternLimit removes the degree bound for XORs of
+polynomially many conjunctions with arbitrary positive and negative
+literals. Count terms across the directions together. Each test
+can involve all the other bits. There is still a dimension-free
+edit tolerance and a positive fraction of forced squares, even with
+an additional admissible background rule. CubeTruth shows that
+every graph has such a representation without a size restriction.
+In particular, in any hypothetical family of square-free graphs
+of density at least one half plus a fixed positive constant, the
+number of terms required would grow faster than every polynomial.
 
 For 86 the result is stable under a positive fraction of changes
 and implies supersaturation. For each fixed d and ε > 0 there are
@@ -1456,3 +1468,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.all_squares
 #print axioms Bounds86.erdos_86_robust
 #print axioms Bounds86.positive_square_fraction
+#print axioms Bounds86.Formula.global_charge
+#print axioms Bounds86.pattern_squares
+#print axioms Bounds86.erdos_86_patterns
+#print axioms Bounds86.erdos_86_polynomial_size
+#print axioms Bounds86.truthTable_rule
+#print axioms Bounds86.formula_size_obstruction
