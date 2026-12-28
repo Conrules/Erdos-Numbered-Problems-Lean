@@ -137,9 +137,15 @@ import ErdosGraph3.CubeDenseLimit
 import ErdosGraph3.CubeRigidFinal
 import ErdosGraph3.CubeFlagsLine
 import ErdosGraph3.CubeShapeCorner
+import ErdosGraph3.CubeShapeContinuity
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, the limiting square density is convex as a
+function of the edge threshold. Its best Lipschitz constant
+on the unit interval is four. A spare bit mixes two models
+while preserving the required density.
 
 Problem 86, the minimum square density at each fixed edge
 threshold p has a limit. It equals the infimum for independent
@@ -1859,3 +1865,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_profile_high
 #print axioms Bounds86.Shape.supporting
 #print axioms Bounds86.erdos_86_nondifferentiable
+#print axioms Bounds86.Shape.convex
+#print axioms Bounds86.Shape.lipschitz
+#print axioms Bounds86.Shape.optimal
