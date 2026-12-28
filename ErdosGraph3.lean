@@ -129,9 +129,19 @@ import ErdosGraph3.ClippedEmbed
 import ErdosGraph3.ClippedLinear
 import ErdosGraph3.RareSmall
 import ErdosGraph3.RareLinear
+import ErdosGraph3.CubeGroupRule
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+For #86 a shared ordered word in any group allows arbitrary
+direction-dependent decisions from its prefix and suffix at each
+pivot. With r the mean number of distinct effective letters in a
+uniform word, a square-free graph has density at most
+1/2 + sqrt(r/n) + 3r/n for n > 0. In a finite group r is at most
+its order. CubeConjugate constructs word-dependent color classes
+that survive resampling their own bits. CubeDynamicBound also works
+for abstract partitions with this property.
 
 RareLinear increases the logarithmic exponent for 567(iii) to 11/15.
 For m > 0 edges, no isolates and degeneracy at most d, the bound
@@ -1760,3 +1770,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.Rare.Phase.small
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_rare
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_eleven_fifteenths
+#print axioms Bounds86.Stream.moving_cut
+#print axioms Bounds86.erdos_86_group_products
+#print axioms Bounds86.erdos_86_finite_group
