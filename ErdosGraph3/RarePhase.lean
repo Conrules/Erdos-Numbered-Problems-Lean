@@ -26,7 +26,9 @@ structure Phase (X r q β : ℝ) (d : ℕ) : Prop where
   bp : 0 < β
   square : q^5 = β^2
   short : β ≤ X
-  rare : 1024*(d:ℝ)^2*β*q^3 ≤ X^3
+
+/-- The partner threshold here may come from a different degree parameter. -/
+def SparseCost (X q β : ℝ) (d : ℕ) := 1024*(d:ℝ)^2*β*q^3 ≤ X^3
 
 namespace Phase
 variable {X r q β n D L : ℝ} {d t : ℕ} (h : Phase X r q β d)

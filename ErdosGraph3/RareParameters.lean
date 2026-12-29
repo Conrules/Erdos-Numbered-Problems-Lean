@@ -16,7 +16,7 @@ variable {X r p q n D β : ℝ} {d t : ℕ}
 
 lemma find_phase (one : 1 ≤ X)
     (lim : (2:ℝ)^240*(d:ℝ)^15 ≤ X^6*(log X)^11) :
-    2916*(d:ℝ)^5 ≤ X^2 ∨ ∃ r q β, Phase X r q β d := by
+    2916*(d:ℝ)^5 ≤ X^2 ∨ ∃ r q β, Phase X r q β d ∧ SparseCost X q β d := by
   obtain ⟨r,rr,size⟩ := reserve_root one (by decide : 32 ≤ 128)
   have xp := one_pos.trans_le one
   have rp := one_pos.trans_le rr
@@ -56,7 +56,7 @@ lemma find_phase (one : 1 ≤ X)
   have bp : 0 < β := sqrt_pos_of_pos (pow_pos qp 5)
   have sq : q^5 = β^2 := (sq_sqrt (pow_pos qp 5).le).symm
   obtain ⟨short,rare⟩ := price_balance xp logbig top qp price bp sq
-  refine Or.inr ⟨r,q,β,size,huge,lo,hi,price,?_,?_,bp,sq,short,rare⟩
+  refine Or.inr ⟨r,q,β,⟨size,huge,lo,hi,price,?_,?_,bp,sq,short⟩,rare⟩
   · apply le_of_mul_le_mul_right _ lp
     linarith only [price,lo,dp,mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos rp)
       (pow_pos rp 49).le,pow_pos rp 49]

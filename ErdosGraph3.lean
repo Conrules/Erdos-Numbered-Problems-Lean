@@ -148,9 +148,18 @@ import ErdosGraph3.CubeSecantBounds
 import ErdosGraph3.CubeSigningExact
 import ErdosGraph3.CubeFoldExamples
 import ErdosGraph3.CubeDirectionalExact
+import ErdosGraph3.RareDualLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#567(iii), two degeneracy bounds. Let H have m positive edges, no
+isolates and degeneracy at most d. On the vertices of degree above
+2²⁵√m let its degeneracy be at most e. Then R(H₅,H) ≤ 2⁵⁰m if
+d⁵ ≤ m²(log m)⁵ and d¹⁰ e⁵ ≤ m⁶(log m)¹¹. In particular the
+first inequality suffices when e⁵ ≤ m² log m. RareDualTarget
+also allows a freely chosen exceptional set and an order condition
+on the remaining length-two walk counts.
 
 #86, two colors, directional stability. In any coloring with no
 monochromatic square the squared positive directional biases sum to
@@ -1973,3 +1982,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_cube25
 #print axioms Bounds86.erdos_86_directional_stability
 #print axioms Bounds86.erdos_86_two_color_equality
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_split
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_dual
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_full_log
