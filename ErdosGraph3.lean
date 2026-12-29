@@ -180,9 +180,18 @@ import ErdosGraph3.SevenAsymLimit
 import ErdosGraph3.FanoLimit
 import ErdosGraph3.FanoBalancedLimit
 import ErdosGraph3.CutDefectPenultimate
+import ErdosGraph3.PowerFieldMinimum
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+At six vertices and eight edges the first two patterns for
+large n are, in order, K₃,₃ minus an edge and K₂,₄. Both are
+unique up to isomorphism, with a gap asymptotic to
+(√3/2−2/√7)n√n. All remaining patterns cost at least ⌊n²/4⌋.
+Thus M(n,6,8)/(n√n) tends to 2/√7. A power-label version of
+the finite field construction gives the classical coefficient
+√t/2 for K₂,ₜ₊₁ and a host for uniform lower bounds.
 
 For k=2a+r with r in {0,1} and n ≥ sufficientOrder k, every
 minimizer with a(a+r)−m edges lies in a cut with smaller side
@@ -2357,3 +2366,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Cut.optimum_range
 #print axioms Bounds766.Cut.odd_unique
 #print axioms Bounds766.Cut.even_value
+#print axioms Bounds766.Powers.hosts
+#print axioms Bounds766.Powers.lower_by_check
+#print axioms Bounds766.Powers.complete_limit
+#print axioms Bounds766.Powers.gap_limit
+#print axioms Bounds766.Powers.ranking
+#print axioms Bounds766.Powers.six_unique
+#print axioms Bounds766.Powers.erdos_766_six_eight
+#print axioms Bounds766.Powers.separated
