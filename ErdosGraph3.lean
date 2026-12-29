@@ -142,9 +142,12 @@ import ErdosGraph3.CubeRateSharp
 import ErdosGraph3.CubeCriticalProblem
 import ErdosGraph3.CubeScaleCoefficient
 import ErdosGraph3.CubeChromaExact
+import ErdosGraph3.CubeEnvelopeLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, retaining just one color in the four-block construction gives F(1/2+x) ≤ 2x² + ((68+28√7)/27)x³ for 0 ≤ x ≤ 1/2. Thus the right-hand quadratic coefficient belongs to [0,2]. Its positivity remains open.
 
 Problem 86, a two-color count. At red average degree at least
 (n+b)/2 with b ≥ 0, the number of monochromatic squares is
@@ -1914,3 +1917,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_mono_bound
 #print axioms Bounds86.erdos_86_mono_exact
 #print axioms Bounds86.erdos_86_mono_binary
+#print axioms Bounds86.erdos_86_cubic_upper
+#print axioms Bounds86.erdos_86_cubic_examples
+#print axioms Bounds86.erdos_86_quadratic_coefficient
