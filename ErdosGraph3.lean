@@ -151,9 +151,18 @@ import ErdosGraph3.CubeDirectionalExact
 import ErdosGraph3.RareDualLinear
 import ErdosGraph3.RareIterLinear
 import ErdosGraph3.PiecesCost
+import ErdosGraph3.PiecesGeneral
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#568, every target without isolates. Under the quadratic clique
+test R(P,Kₜ) ≤ c t², if P has a vertex cover of order i+2,
+the exponent 2−(2/3)ⁱ suffices in the edge count of H. In order
+g ≥ 3 one may always take i=g−3. PiecesDelete also interpolates
+from any available bound for P with i vertices deleted, without
+a cover requirement. The case of a two-vertex cover is linear
+without either Ramsey hypothesis.
 
 #568, Ramsey bounds for ordered pieces. Assume R(P,Kₙ) ≤ c n².
 Take a cover of P of size j+1 with at most a other vertices,
@@ -2013,3 +2022,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds568.erdos_568_obstruction
 #print axioms Bounds568.erdos_568_excess
 #print axioms Bounds568.erdos_568_one_vertex
+#print axioms Bounds568.erdos_568_power
+#print axioms Bounds568.erdos_568_delete
+#print axioms Bounds568.erdos_568_all
+#print axioms Bounds568.erdos_568_two_cover
