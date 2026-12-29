@@ -179,9 +179,17 @@ import ErdosGraph3.FourLayerLimit
 import ErdosGraph3.SevenAsymLimit
 import ErdosGraph3.FanoLimit
 import ErdosGraph3.FanoBalancedLimit
+import ErdosGraph3.CutDefectPenultimate
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For k=2a+r with r in {0,1} and n ≥ sufficientOrder k, every
+minimizer with a(a+r)−m edges lies in a cut with smaller side
+a−d for some d satisfying d(d+r) ≤ m. At m=1 the minimizer is
+uniquely K(a,a+1) minus an edge for odd k. For even k the
+value is the smaller of the Turán numbers of K(a,a) minus
+an edge and K(a−1,a+1).
 
 The balanced bipartite version for K₃,₃ minus one edge has
 Zarankiewicz number (4/√7+o(1)) n√n with n vertices per side.
@@ -2346,3 +2354,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Missing.balanced
 #print axioms Bounds766.Fano.lift_free
 #print axioms Bounds766.Fano.zar_limit
+#print axioms Bounds766.Cut.optimum_range
+#print axioms Bounds766.Cut.odd_unique
+#print axioms Bounds766.Cut.even_value
