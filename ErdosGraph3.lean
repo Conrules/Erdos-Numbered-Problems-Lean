@@ -160,9 +160,15 @@ import ErdosGraph3.SixFieldAll
 import ErdosGraph3.SevenCubeNine
 import ErdosGraph3.SevenCosetNine
 import ErdosGraph3.SevenLeafStep
+import ErdosGraph3.SevenBrownGap
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+At k=7 the step 10 to 11 is strict for n≥8·4096³. More generally,
+if (k+1)²<6l and a k-vertex pattern with l edges exists, its minimum
+extremal number M satisfies n⁵≤472392M³ for n≥8·100³. We prove the
+needed K₃,₃-free construction over odd fields in three coordinates.
 
 At k=7, the step 8 to 9 is strictly increasing for all n≥4·largeOrder,
 with gap at least n√n/100. A general diagonal recurrence for the
@@ -2117,3 +2123,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Leaf.diagonal
 #print axioms Bounds766.Leaf.erdos_766_eight_nine
 #print axioms Bounds766.Leaf.eight_lt_nine
+#print axioms Bounds766.Brown.brown_free
+#print axioms Bounds766.Brown.field_lower
+#print axioms Bounds766.Brown.fixed_cubic
+#print axioms Bounds766.Brown.erdos_766_ten_eleven
