@@ -150,9 +150,20 @@ import ErdosGraph3.CubeFoldExamples
 import ErdosGraph3.CubeDirectionalExact
 import ErdosGraph3.RareDualLinear
 import ErdosGraph3.RareIterLinear
+import ErdosGraph3.PiecesCost
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#568, Ramsey bounds for ordered pieces. Assume R(P,Kₙ) ≤ c n².
+Take a cover of P of size j+1 with at most a other vertices,
+a ≥ 1. If each piece of an m-edge target has order at most √m
+and attaches along at most k earlier vertices, then
+R(P,H) ≤ (k+1)ʲ(2a+c)m for m positive and no isolates.
+PiecesProfile allows a varying boundary and piece order.
+PiecesCost gives a composition bound without the clique
+hypothesis, using the excess R(P,H[B])−|B| on each piece.
+The arbitrary-target implication in #568 remains open.
 
 #567(iii), another logarithmic gain. For every m-edge H with
 m positive, no isolates and degeneracy at most d, we prove
@@ -1996,3 +2007,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_general
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_linear
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_dual
+#print axioms Bounds568.erdos_568_pieces
+#print axioms Bounds568.erdos_568_blocks
+#print axioms Bounds568.erdos_568_profile
+#print axioms Bounds568.erdos_568_obstruction
+#print axioms Bounds568.erdos_568_excess
+#print axioms Bounds568.erdos_568_one_vertex
