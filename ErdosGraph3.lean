@@ -147,9 +147,17 @@ import ErdosGraph3.CubeMosaicExact
 import ErdosGraph3.CubeSecantBounds
 import ErdosGraph3.CubeSigningExact
 import ErdosGraph3.CubeFoldExamples
+import ErdosGraph3.CubeDirectionalExact
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#86, two colors, directional stability. In any coloring with no
+monochromatic square the squared positive directional biases sum to
+at most one. The Bialostocki bound (n+√n)2ⁿ/4 is attained in positive
+dimension exactly at powers of four. The weighted estimate allows
+monochromatic faces with an explicit loss. No oddness assumption on
+the color split on each square is needed.
 
 Problem 86, for q = 2ᵏ ≥ 2 and n = (q+1)², three length-(2q−1)
 Hamming blocks yield odd-square examples with mean signed degree
@@ -1963,3 +1971,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_three_blocks
 #print axioms Bounds86.erdos_86_square_sequence
 #print axioms Bounds86.erdos_86_cube25
+#print axioms Bounds86.erdos_86_directional_stability
+#print axioms Bounds86.erdos_86_two_color_equality
