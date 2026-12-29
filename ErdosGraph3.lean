@@ -145,9 +145,18 @@ import ErdosGraph3.CubeChromaExact
 import ErdosGraph3.CubeEnvelopeLimit
 import ErdosGraph3.CubeMosaicExact
 import ErdosGraph3.CubeSecantBounds
+import ErdosGraph3.CubeSigningExact
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, in a coloring without monochromatic squares write E for
+the size of one color. For r = t·2ᵏ, t positive, n = r²+1 ± 2ta
+and either 15a ≤ 7·2ᵏ or 2a = 2ᵏ, the maximum satisfies
+8rE + 2ⁿ = 2ⁿ(n + 2rn + r²). An odd-square coloring attains it.
+If t is odd, n and r have opposite parity and |n−r²−1| ≤ 14r/15,
+the bound is attained if and only if t divides n−1.
+See CubeSigningExact for the theorem and the relation to Wang's work.
 
 Problem 86, interpolate between the unequal partitions to obtain
 F(1/2+x) ≤ 2x² + (116/25)x³ for 0 ≤ x ≤ 1/4 and
@@ -1940,3 +1949,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_sixth
 #print axioms Bounds86.erdos_86_secants
 #print axioms Bounds86.erdos_86_secant_examples
+#print axioms Bounds86.erdos_86_two_color_inequality
+#print axioms Bounds86.erdos_86_two_color_exact
+#print axioms Bounds86.erdos_86_two_color_iff
+#print axioms Bounds86.erdos_86_two_color_63
