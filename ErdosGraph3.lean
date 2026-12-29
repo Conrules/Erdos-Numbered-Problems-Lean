@@ -162,9 +162,16 @@ import ErdosGraph3.SevenCosetNine
 import ErdosGraph3.SevenLeafStep
 import ErdosGraph3.SevenBrownGap
 import ErdosGraph3.SevenCosetBand
+import ErdosGraph3.SevenForkSharp
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+At (7,10), take K₂,₄ with one extra vertex joined to two of
+the four. Its Turán number and the fixed minimum M both satisfy
+4M² ≤ 3n³+14nM. For n=3q²≥8·4096³ and q=3^s,
+9q³−3q²−1 ≤ 2M ≤ 9q³+21q². Thus the upper coefficient √3/2
+is sharp on the ternary subsequence, with errors linear in n.
 
 All comparisons for k=7 hold simultaneously for n≥4·largeOrder
 in each interval [2.1q²,3.4q²] with q=3^s. The new comparison
@@ -2139,3 +2146,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.CosetGraph.erdos_766_nine_ten
 #print axioms Bounds766.CosetGraph.erdos_766_fixed_seven_band
 #print axioms Bounds766.CosetGraph.erdos_766_fixed_seven_often
+#print axioms Bounds766.Fork.degree_energy
+#print axioms Bounds766.Fork.extremal_quadratic
+#print axioms Bounds766.Fork.ten_quadratic
+#print axioms Bounds766.Fork.erdos_766_ternary_sharp
