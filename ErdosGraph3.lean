@@ -155,9 +155,18 @@ import ErdosGraph3.PiecesGeneral
 import ErdosGraph3.PiecesConditional
 import ErdosGraph3.ForcingStrict
 import ErdosGraph3.ForcingEndpoint
+import ErdosGraph3.SquaresSix
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+#766 at (6,7). For B₂, two squares sharing an edge, the
+ordinary Turán number satisfies e ≤ (2−√2)n√n + 14n.
+The bipartite bound is e ≤ (√2−1)n√n + 14n. In both settings
+SquaresQuadratic proves stronger finite estimates. Compare
+Zhao et al., arXiv:2604.11366, Theorems 1.2 and 1.5.
+The ordinary bound applies to the minimum over fixed patterns
+and to the variable-pattern threshold minus one.
 
 #766, minimum over fixed forbidden graphs. For every k ≥ 2,
 once n ≥ max k (sufficientOrder k), the value at ⌊k²/4⌋ strictly
@@ -2059,3 +2068,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Survives.price
 #print axioms Bounds766.pattern_price
 #print axioms Bounds766.erdos_766_fixed_terminal
+#print axioms Bounds766.Squares.quadratic
+#print axioms Bounds766.Squares.bipartite_sq
+#print axioms Bounds766.Squares.ordinary
+#print axioms Bounds766.Squares.bipartite
+#print axioms Bounds766.Squares.leading_gains
+#print axioms Bounds766.Squares.erdos_766_6_7
