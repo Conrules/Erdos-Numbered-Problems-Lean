@@ -159,9 +159,14 @@ import ErdosGraph3.SquaresSix
 import ErdosGraph3.SixFieldAll
 import ErdosGraph3.SevenCubeNine
 import ErdosGraph3.SevenCosetNine
+import ErdosGraph3.SevenLeafStep
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+At k=7, the step 8 to 9 is strictly increasing for all n≥4·largeOrder,
+with gap at least n√n/100. A general diagonal recurrence for the
+minimum comes from extending a copy by a leaf at a nonisolated vertex.
 
 The (7,9) upper coefficient is attained in the limit along n=2q²
 with q=2^s, s≥1. At those orders the minimum is at least 2q³−q.
@@ -2109,3 +2114,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Seven.nine_all
 #print axioms Bounds766.CosetGraph.erdos_766_nine_binary
 #print axioms Bounds766.CosetGraph.binary_sharp
+#print axioms Bounds766.Leaf.diagonal
+#print axioms Bounds766.Leaf.erdos_766_eight_nine
+#print axioms Bounds766.Leaf.eight_lt_nine
