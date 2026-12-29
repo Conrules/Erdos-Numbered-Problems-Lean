@@ -177,9 +177,17 @@ import ErdosGraph3.DiagonalRamseyTransfer
 import ErdosGraph3.FourLayerGap
 import ErdosGraph3.FourLayerLimit
 import ErdosGraph3.SevenAsymLimit
+import ErdosGraph3.FanoLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766 at six vertices and eight edges, the candidate K₃,₃
+minus one edge has extremal number (2/√7 + o(1)) n√n.
+The upper bound in general graphs is 28e² ≤ 16n³ + 26ne.
+The lower construction uses the complement of the Fano incidence
+matrix and signed layer parameters. At order 7p² the simple graph
+has exactly 14p³-2p edges for p > 1400 prime, p ≡ -1 mod 840.
 
 For 766 at seven vertices and nine edges, the minimum divided
 by n√n tends to √2/2, as does the extremal number for the
@@ -2322,3 +2330,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Leading.lower_fixed
 #print axioms Bounds766.Leading.erdos_766_nine
 #print axioms Bounds766.Leading.corner_limit
+#print axioms Bounds766.Missing.hole_size
+#print axioms Bounds766.Missing.extremal
+#print axioms Bounds766.Fano.no_hole
+#print axioms Bounds766.Fano.construction
+#print axioms Bounds766.Fano.sample
+#print axioms Bounds766.Fano.upper
+#print axioms Bounds766.Fano.hole_limit
