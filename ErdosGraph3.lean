@@ -167,9 +167,20 @@ import ErdosGraph3.ForcingGrowthSeven
 import ErdosGraph3.ThetaPathLeaves
 import ErdosGraph3.WengerRange
 import ErdosGraph3.BipartiteCountSteps
+import ErdosGraph3.SparseSetExtract
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+A nonuniform hypergraph tool for 766. Suppose each edge A
+has size from 2 to R, no two edges share two points, and
+there are no Berge triangles. For δ=exp(−L), L≥16R and
+32R Σ_A δ^|A| ≤ N L δ, there is an independent set of size
+at least N δ/(44R), where N is the vertex count. The stronger
+additive form Sparse.extract is suitable for random sampling.
+The proof pairs states at one representative of each incident
+edge, then uses the product generating function to control the
+energy. See SparseSetWeights for the source of the weight idea.
 
 For 766, the integer star tests in BipartiteCountTable give
 42 parameter pairs of common exponent 3/2 and 8 of exponent
@@ -2201,3 +2212,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Count.erdos_766_sparse_to_ten
 #print axioms Bounds766.Count.three_steps
 #print axioms Bounds766.Count.strict_steps
+#print axioms Bounds766.Occupancy.Sparse.extract
+#print axioms Bounds766.Occupancy.Sparse.independent_set
