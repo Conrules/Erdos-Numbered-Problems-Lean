@@ -157,9 +157,16 @@ import ErdosGraph3.ForcingStrict
 import ErdosGraph3.ForcingEndpoint
 import ErdosGraph3.SquaresSix
 import ErdosGraph3.SixFieldAll
+import ErdosGraph3.SevenCubeNine
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For (k,l)=(7,9) the punctured cube Q₃−v yields
+  ex(n,Q₃−v) ≤ n√n/√2 + n(√√n+9/2).
+The argument adds inequalities on two graphs on each neighbourhood
+and bounds the triangle error by two-step walks. For bipartite hosts
+we get 4e² ≤ n³+6ne. Both are for ordinary, non-induced copies.
 
 #766. All fixed-pattern comparisons hold for k ≤ 6 and
 all sufficiently large n. For the step 7 to 8 at k=6 the
@@ -2087,3 +2094,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.FieldGraph.fixed_lower
 #print axioms Bounds766.FieldGraph.erdos_766_seven_eight
 #print axioms Bounds766.FieldGraph.erdos_766_fixed_through_six
+#print axioms Bounds766.Seven.bipartite_corner
+#print axioms Bounds766.Seven.corner_bound
+#print axioms Bounds766.Seven.nine_upper
