@@ -153,9 +153,16 @@ import ErdosGraph3.RareIterLinear
 import ErdosGraph3.PiecesCost
 import ErdosGraph3.PiecesGeneral
 import ErdosGraph3.PiecesConditional
+import ErdosGraph3.ForcingStrict
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+#766, variable-pattern version f₁ of Erdős (1964).
+For a < b, f₁(n,k,a) < f₁(n,k,b) iff k ≤ n and a ≤ k.choose 2.
+For k ≤ n and 0 ≤ a ≤ b ≤ k.choose 2 the increase is at least b−a.
+This proves erdos_766.parts.ii as stated by Formal Conjectures.
+The minimum over fixed forbidden graphs is a separate question.
 
 #568 applied to the three branches of #567. Conditional on
 R(P,Kₜ) ≤ c t² for the particular P, the exponents in m are
@@ -2037,3 +2044,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds568.erdos_568_cube
 #print axioms Bounds568.erdos_568_trio
 #print axioms Bounds568.erdos_568_h5
+#print axioms Bounds766.gap
+#print axioms Bounds766.compare
+#print axioms Bounds766.erdos_766.parts.ii
