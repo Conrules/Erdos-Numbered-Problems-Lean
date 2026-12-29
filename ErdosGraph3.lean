@@ -163,9 +163,15 @@ import ErdosGraph3.SevenLeafStep
 import ErdosGraph3.SevenBrownGap
 import ErdosGraph3.SevenCosetBand
 import ErdosGraph3.SevenForkSharp
+import ErdosGraph3.ForcingGrowthSeven
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For k≤7, k<l≤⌊k²/4⌋, the variable forcing threshold and the
+minimum over fixed patterns are both Θ(n^(3/2)) if l≤2(k−2),
+and both Θ(n^(5/3)) otherwise. The estimates use explicit
+finite inequalities and also apply in ranges beyond k=7.
 
 At (7,10), take K₂,₄ with one extra vertex joined to two of
 the four. Its Turán number and the fixed minimum M both satisfy
@@ -2150,3 +2156,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Fork.extremal_quadratic
 #print axioms Bounds766.Fork.ten_quadratic
 #print axioms Bounds766.Fork.erdos_766_ternary_sharp
+#print axioms Bounds766.Growth.erdos_766_pair
+#print axioms Bounds766.Growth.erdos_766_triple
+#print axioms Bounds766.Growth.erdos_766_through_seven
