@@ -149,9 +149,17 @@ import ErdosGraph3.CubeSigningExact
 import ErdosGraph3.CubeFoldExamples
 import ErdosGraph3.CubeDirectionalExact
 import ErdosGraph3.RareDualLinear
+import ErdosGraph3.RareIterLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#567(iii), another logarithmic gain. For every m-edge H with
+m positive, no isolates and degeneracy at most d, we prove
+R(H₅,H) ≤ 2⁴³m if d¹⁵ ≤ m⁶(log m)¹¹(log(1+log m))⁴.
+This needs no second degeneracy bound. A second core in the
+neighbourhood permits weighted packing in the few-partner case.
+The same iterated logarithm also improves the two-parameter result.
 
 #567(iii), two degeneracy bounds. Let H have m positive edges, no
 isolates and degeneracy at most d. On the vertices of degree above
@@ -1985,3 +1993,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_split
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_dual
 #print axioms Bounds567.Packing.Rare.erdos_567_h5_full_log
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_general
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_linear
+#print axioms Bounds567.Packing.Rare.erdos_567_h5_iter_dual
