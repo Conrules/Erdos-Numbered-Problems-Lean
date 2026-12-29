@@ -173,9 +173,15 @@ import ErdosGraph3.JoinThetaEight
 import ErdosGraph3.JoinThetaFixed
 import ErdosGraph3.ShortJumpSteps
 import ErdosGraph3.DiagonalSeparation
+import ErdosGraph3.DiagonalRamseyTransfer
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 567, a graph on N > 0 vertices contains the three-cube with a long
+diagonal or its complement contains H whenever H has no isolates, at most
+N/12 edges and degeneracy at most N^(2/5) log N / 30720.
+This also improves the earlier constant for the ordinary cube.
 
 For 766 at k=8 and l=13 the fixed-pattern minimum equals
 the Turán number of the cube with one long diagonal for
@@ -2275,3 +2281,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Diagonal.erdos_766_eight_thirteen
 #print axioms Bounds766.Diagonal.erdos_766_unique
 #print axioms Bounds766.Diagonal.erdos_766_separation
+#print axioms Bounds567.Diagonal.diagonal_ramsey
+#print axioms Bounds567.Diagonal.erdos_567_cube
