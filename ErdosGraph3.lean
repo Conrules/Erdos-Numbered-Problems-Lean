@@ -164,9 +164,24 @@ import ErdosGraph3.SevenBrownGap
 import ErdosGraph3.SevenCosetBand
 import ErdosGraph3.SevenForkSharp
 import ErdosGraph3.ForcingGrowthSeven
+import ErdosGraph3.ThetaPathLeaves
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766, take t paths of length three with common endpoints and
+pairwise disjoint interiors. Write E for the extremal number. If
+t≥2 and 8(t−1)n≥125t², then (2E−5tn)₊³ ≤ (t−1)t n⁴. The argument
+uses an exchange of two paths for one, a padded Hall matching,
+and a degree sum with a correction at both ends of each edge.
+For k=2+2t+j and l≤3t+j the same bound holds for the fixed
+minimum with 5t replaced by 5t+j(1+4t+j), by attaching j leaves.
+
+For context on the separate ternary construction at (7,10),
+see Wang and Zhao, A Turán number with no asymptotic leading
+coefficient, https://hexagonmath.org/pdf/2612.00389v1 . Their
+lower construction uses a colour class of Lazebnik and Mubayi.
+The forbidden family and the seven-vertex minimization differ.
 
 For k≤7, k<l≤⌊k²/4⌋, the variable forcing threshold and the
 minimum over fixed patterns are both Θ(n^(3/2)) if l≤2(k−2),
@@ -2159,3 +2174,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Growth.erdos_766_pair
 #print axioms Bounds766.Growth.erdos_766_triple
 #print axioms Bounds766.Growth.erdos_766_through_seven
+#print axioms Bounds766.Theta.extremal_theta
+#print axioms Bounds766.Theta.erdos_766_theta
