@@ -141,9 +141,16 @@ import ErdosGraph3.CubeShapeContinuity
 import ErdosGraph3.CubeRateSharp
 import ErdosGraph3.CubeCriticalProblem
 import ErdosGraph3.CubeScaleCoefficient
+import ErdosGraph3.CubeChromaExact
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, a two-color count. At red average degree at least
+(n+b)/2 with b ≥ 0, the number of monochromatic squares is
+at least 2ⁿ(b²−n)/8. A four-block recursion gives equality
+whenever n = 4ʳm, b = 2ʳ(m−2d) and 0 ≤ 4d ≤ m. This includes
+the classical pair of square-free colors for m = 1, d = 0.
 
 Problem 86, parity on unused directions shows that
 F(p)/(p−1/2)² is nondecreasing on (1/2,1]. In particular
@@ -1903,3 +1910,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Scale.quadratic_limit
 #print axioms Bounds86.Scale.finite_cap
 #print axioms Bounds86.Scale.sufficient
+#print axioms Bounds86.Chroma.identity
+#print axioms Bounds86.erdos_86_mono_bound
+#print axioms Bounds86.erdos_86_mono_exact
+#print axioms Bounds86.erdos_86_mono_binary
