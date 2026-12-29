@@ -166,9 +166,18 @@ import ErdosGraph3.SevenForkSharp
 import ErdosGraph3.ForcingGrowthSeven
 import ErdosGraph3.ThetaPathLeaves
 import ErdosGraph3.WengerRange
+import ErdosGraph3.BipartiteCountSteps
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766, the integer star tests in BipartiteCountTable give
+42 parameter pairs of common exponent 3/2 and 8 of exponent
+5/3. In particular, for 8≤k≤10 and k<l≤2(k−2) the two
+exponents are both 4/3 when 2l+6≤3k and both 3/2 above it.
+For each function the later value eventually exceeds every
+fixed multiple of the earlier one at (8,9→10), (9,10→11)
+and (10,12→13). These are consecutive edge counts for each k.
 
 For 766 both threshold functions have order n^(4/3) if k≥8,
 l > min((k²+48k)/52, (k²+24k)/32) and 2l+6≤3k. This gives
@@ -2187,3 +2196,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Theta.erdos_766_theta
 #print axioms Bounds766.Wenger.erdos_766_four_interval
 #print axioms Bounds766.Wenger.orders_eight_to_twenty_two
+#print axioms Bounds766.Count.erdos_766_two_table
+#print axioms Bounds766.Count.erdos_766_three_table
+#print axioms Bounds766.Count.erdos_766_sparse_to_ten
+#print axioms Bounds766.Count.three_steps
+#print axioms Bounds766.Count.strict_steps
