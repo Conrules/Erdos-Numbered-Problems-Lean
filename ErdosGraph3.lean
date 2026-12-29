@@ -171,9 +171,19 @@ import ErdosGraph3.SparseSetExtract
 import ErdosGraph3.SparseRankSteps
 import ErdosGraph3.JoinThetaEight
 import ErdosGraph3.JoinThetaFixed
+import ErdosGraph3.ShortJumpSteps
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766, Sampling.erdos_766_eight_step makes the jump from
+13 edges to 14 at k=8 explicit. For each positive integer a,
+both functions increase by more than a factor a at every
+order n≥(4a)^15. Together with Rank.erdos_766_pair_step the
+successive ratios at 12, 13 and 14 edges tend to infinity.
+Sampling.lower_three gives n^5 ≤ 60(f₁−1)^3 under the
+three-star test. Sampling.lower_two gives n^3 ≤ 12(f₁−1)^2
+under the two-star test, with the cutoffs in those files.
 
 For 766, Join.erdos_766_join_range gives the exponent 8/5 as
 an upper bound for k≥8, 2l+14≤5k. The witnesses join an edge
@@ -2246,3 +2256,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Join.cube_bound
 #print axioms Bounds766.Join.erdos_766_join
 #print axioms Bounds766.Join.erdos_766_join_range
+#print axioms Bounds766.Sampling.thin
+#print axioms Bounds766.Sampling.prime_short
+#print axioms Bounds766.Sampling.lower_three
+#print axioms Bounds766.Sampling.lower_two
+#print axioms Bounds766.Sampling.erdos_766_eight_step
+#print axioms Bounds766.Sampling.erdos_766_eight_both
