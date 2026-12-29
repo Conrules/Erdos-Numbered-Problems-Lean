@@ -168,9 +168,20 @@ import ErdosGraph3.ThetaPathLeaves
 import ErdosGraph3.WengerRange
 import ErdosGraph3.BipartiteCountSteps
 import ErdosGraph3.SparseSetExtract
+import ErdosGraph3.SparseRankSteps
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766, Rank.erdos_766_lower gives both versions a lower
+bound of order at least n^(2−(k−2)/(l−1)) (log n)^(1/(l−1))
+throughout the question's range. Rank.sparse_family proves a
+stronger local restriction in every uniformity with a not
+dividing b, by sampling followed by independent set selection.
+Rank.erdos_766_pair_step shows a jump by every fixed factor
+from 2(k−2) to 2(k−2)+1, k≥5. Rank.erdos_766_theta_step gives
+the same conclusion from 3t to 3t+1 at k=2+2t, t≥2. Both
+conclusions hold for each order of quantifiers.
 
 A nonuniform hypergraph tool for 766. Suppose each edge A
 has size from 2 to R, no two edges share two points, and
@@ -2214,3 +2225,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Count.strict_steps
 #print axioms Bounds766.Occupancy.Sparse.extract
 #print axioms Bounds766.Occupancy.Sparse.independent_set
+#print axioms Bounds766.Rank.sparse_family
+#print axioms Bounds766.Rank.erdos_766_lower
+#print axioms Bounds766.Rank.erdos_766_pair_step
+#print axioms Bounds766.Rank.erdos_766_theta_step
