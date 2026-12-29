@@ -152,9 +152,17 @@ import ErdosGraph3.RareDualLinear
 import ErdosGraph3.RareIterLinear
 import ErdosGraph3.PiecesCost
 import ErdosGraph3.PiecesGeneral
+import ErdosGraph3.PiecesConditional
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+#568 applied to the three branches of #567. Conditional on
+R(P,Kₜ) ≤ c t² for the particular P, the exponents in m are
+10/9 for Q₃, 6/5 for K₃,₃, and 9/8 for H₅ against arbitrary
+targets without isolates. The H₅ proof splits the high-degree
+vertices twice. None of these clique tests is assumed in
+RareIterLinear.
 
 #568, every target without isolates. Under the quadratic clique
 test R(P,Kₜ) ≤ c t², if P has a vertex cover of order i+2,
@@ -2026,3 +2034,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds568.erdos_568_delete
 #print axioms Bounds568.erdos_568_all
 #print axioms Bounds568.erdos_568_two_cover
+#print axioms Bounds568.erdos_568_cube
+#print axioms Bounds568.erdos_568_trio
+#print axioms Bounds568.erdos_568_h5
