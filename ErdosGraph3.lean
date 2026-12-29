@@ -139,9 +139,16 @@ import ErdosGraph3.CubeFlagsLine
 import ErdosGraph3.CubeShapeCorner
 import ErdosGraph3.CubeShapeContinuity
 import ErdosGraph3.CubeRateSharp
+import ErdosGraph3.CubeCriticalProblem
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, the last zero of the profile is the limiting
+square-free edge density. Write F for the profile and D(n)
+for the maximum square-free density. Then 4(p−D(n)) ≤ (n−1)F(p)
+and n F(D(n)) ≤ D(n). The question is equivalent to F(p) > 0
+for every p in (1/2,1]. The threshold itself remains open.
 
 Problem 86, sharp order of uniform convergence. The minimum
 fraction of filled squares at threshold p lies between the
@@ -1881,3 +1888,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Rate.pair
 #print axioms Bounds86.erdos_86_uniform_profile
 #print axioms Bounds86.erdos_86_profile_error
+#print axioms Bounds86.Critical.convergence
+#print axioms Bounds86.erdos_86_profile_iff
+#print axioms Bounds86.erdos_86_extremal_bounds
