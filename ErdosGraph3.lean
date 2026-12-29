@@ -140,9 +140,16 @@ import ErdosGraph3.CubeShapeCorner
 import ErdosGraph3.CubeShapeContinuity
 import ErdosGraph3.CubeRateSharp
 import ErdosGraph3.CubeCriticalProblem
+import ErdosGraph3.CubeScaleCoefficient
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, parity on unused directions shows that
+F(p)/(p−1/2)² is nondecreasing on (1/2,1]. In particular
+F(p) ≤ 3(p−1/2)² below 3/4 and above 1/2. The quotient
+has a right-hand limit at 1/2. Positivity of that limit
+would imply the conjecture with order 1/sqrt(n) error.
 
 Problem 86, the last zero of the profile is the limiting
 square-free edge density. Write F for the profile and D(n)
@@ -1891,3 +1898,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.Critical.convergence
 #print axioms Bounds86.erdos_86_profile_iff
 #print axioms Bounds86.erdos_86_extremal_bounds
+#print axioms Bounds86.Scale.dilate
+#print axioms Bounds86.Scale.quadratic
+#print axioms Bounds86.Scale.quadratic_limit
+#print axioms Bounds86.Scale.finite_cap
+#print axioms Bounds86.Scale.sufficient
