@@ -146,9 +146,16 @@ import ErdosGraph3.CubeEnvelopeLimit
 import ErdosGraph3.CubeMosaicExact
 import ErdosGraph3.CubeSecantBounds
 import ErdosGraph3.CubeSigningExact
+import ErdosGraph3.CubeFoldExamples
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, for q = 2ᵏ ≥ 2 and n = (q+1)², three length-(2q−1)
+Hamming blocks yield odd-square examples with mean signed degree
+q+1−(2q−1)/(2q³). At n = 25 this proves the construction bound
+stated by Wang. The mean signed degree deficit is O(1/n) on this
+infinite sequence, without assuming either color is optimal.
 
 Problem 86, in a coloring without monochromatic squares write E for
 the size of one color. For r = t·2ᵏ, t positive, n = r²+1 ± 2ta
@@ -1953,3 +1960,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_two_color_exact
 #print axioms Bounds86.erdos_86_two_color_iff
 #print axioms Bounds86.erdos_86_two_color_63
+#print axioms Bounds86.erdos_86_three_blocks
+#print axioms Bounds86.erdos_86_square_sequence
+#print axioms Bounds86.erdos_86_cube25
