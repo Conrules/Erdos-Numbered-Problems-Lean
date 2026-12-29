@@ -172,9 +172,19 @@ import ErdosGraph3.SparseRankSteps
 import ErdosGraph3.JoinThetaEight
 import ErdosGraph3.JoinThetaFixed
 import ErdosGraph3.ShortJumpSteps
+import ErdosGraph3.DiagonalSeparation
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766 at k=8 and l=13 the fixed-pattern minimum equals
+the Turán number of the cube with one long diagonal for
+every n≥4^15. Diagonal.erdos_766_unique classifies all
+minimizers up to isomorphism. Diagonal.erdos_766_separation
+shows that the Turán number of every other pattern exceeds
+a times that of the minimizer plus a at every n≥(4a)^15
+for each positive integer a. The growth exponent of the
+minimizing Turán number is left open.
 
 For 766, Sampling.erdos_766_eight_step makes the jump from
 13 edges to 14 at k=8 explicit. For each positive integer a,
@@ -2262,3 +2272,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Sampling.lower_two
 #print axioms Bounds766.Sampling.erdos_766_eight_step
 #print axioms Bounds766.Sampling.erdos_766_eight_both
+#print axioms Bounds766.Diagonal.erdos_766_eight_thirteen
+#print axioms Bounds766.Diagonal.erdos_766_unique
+#print axioms Bounds766.Diagonal.erdos_766_separation
