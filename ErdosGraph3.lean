@@ -176,9 +176,16 @@ import ErdosGraph3.DiagonalSeparation
 import ErdosGraph3.DiagonalRamseyTransfer
 import ErdosGraph3.FourLayerGap
 import ErdosGraph3.FourLayerLimit
+import ErdosGraph3.SevenAsymLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766 at seven vertices and nine edges, the minimum divided
+by n√n tends to √2/2, as does the extremal number for the
+punctured cube divided by n√n. Also, for any fixed c < √2/2,
+the lower bound c n√n holds uniformly for all k ≥ 5 and
+⌊(k-1)²/4⌋ + 1 < l ≤ (k choose 2) when n is sufficiently large.
 
 For 766 the minimum over fixed patterns is eventually strictly
 increasing on k < l ≤ ⌊k²/4⌋ for every k ≤ 7. At k = 7 the gap from
@@ -2312,3 +2319,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Layers.erdos_766_fixed_seven
 #print axioms Bounds766.Layers.erdos_766_fixed_through_seven
 #print axioms Bounds766.Layers.erdos_766_ten_lower
+#print axioms Bounds766.Leading.lower_fixed
+#print axioms Bounds766.Leading.erdos_766_nine
+#print axioms Bounds766.Leading.corner_limit
