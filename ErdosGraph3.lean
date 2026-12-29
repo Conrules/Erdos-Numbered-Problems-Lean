@@ -144,9 +144,15 @@ import ErdosGraph3.CubeScaleCoefficient
 import ErdosGraph3.CubeChromaExact
 import ErdosGraph3.CubeEnvelopeLimit
 import ErdosGraph3.CubeMosaicExact
+import ErdosGraph3.CubeSecantBounds
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 600, 609, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 86, interpolate between the unequal partitions to obtain
+F(1/2+x) ≤ 2x² + (116/25)x³ for 0 ≤ x ≤ 1/4 and
+F(1/2+x) ≤ 2x² + (9/2)x³ + 40x⁶ on [0,1/8]. These are
+upper bounds for the one-color problem.
 
 Problem 86, for average red degree at least (n+b)/2 the minimum total
 number of monochromatic squares is 2ⁿ(b²−n)/8 if b = 2ʳk, k positive,
@@ -1930,3 +1936,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds86.erdos_86_mono_interval
 #print axioms Bounds86.erdos_86_mono_dyadic
 #print axioms Bounds86.erdos_86_mono_counts
+#print axioms Bounds86.erdos_86_mesh
+#print axioms Bounds86.erdos_86_sixth
+#print axioms Bounds86.erdos_86_secants
+#print axioms Bounds86.erdos_86_secant_examples
