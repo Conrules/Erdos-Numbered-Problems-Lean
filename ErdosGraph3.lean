@@ -165,9 +165,18 @@ import ErdosGraph3.SevenCosetBand
 import ErdosGraph3.SevenForkSharp
 import ErdosGraph3.ForcingGrowthSeven
 import ErdosGraph3.ThetaPathLeaves
+import ErdosGraph3.WengerRange
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766 both threshold functions have order n^(4/3) if k≥8,
+l > min((k²+48k)/52, (k²+24k)/32) and 2l+6≤3k. This gives
+20 pairs from (8,9) to (22,30), including both (10,11) and
+(10,12). The host is a Wenger graph on 2p³ vertices with p⁴
+edges. Counting paths at their endpoints and at their middle
+edges excludes every such k-vertex l-edge graph in this host.
+The upper bound uses the theta graph with at most one leaf.
 
 For 766, take t paths of length three with common endpoints and
 pairwise disjoint interiors. Write E for the extremal number. If
@@ -2176,3 +2185,5 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Growth.erdos_766_through_seven
 #print axioms Bounds766.Theta.extremal_theta
 #print axioms Bounds766.Theta.erdos_766_theta
+#print axioms Bounds766.Wenger.erdos_766_four_interval
+#print axioms Bounds766.Wenger.orders_eight_to_twenty_two
