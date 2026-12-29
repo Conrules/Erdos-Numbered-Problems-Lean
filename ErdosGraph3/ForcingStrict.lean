@@ -10,6 +10,12 @@ feasible edge counts. For arbitrary a < b the exact condition
 for a strict increase is k ≤ n and a ≤ k.choose 2. Equality
 in the additive bound is possible when k = n.
 
+The one-edge argument and an earlier Lean verification were
+reported by mnn31 on 2026-11-23 at
+https://github.com/google-deepmind/formal-conjectures/issues/8201 .
+Here we trace all lost edges at once and also classify
+strictness outside the interval asked for.
+
 The distinct question about the minimum of the extremal
 numbers of fixed patterns is treated separately.
 -/

@@ -154,9 +154,18 @@ import ErdosGraph3.PiecesCost
 import ErdosGraph3.PiecesGeneral
 import ErdosGraph3.PiecesConditional
 import ErdosGraph3.ForcingStrict
+import ErdosGraph3.ForcingEndpoint
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+#766, minimum over fixed forbidden graphs. For every k ≥ 2,
+once n ≥ max k (sufficientOrder k), the value at ⌊k²/4⌋ strictly
+exceeds the value at every smaller positive edge count. A finite
+star test often gives a smaller sufficient n. We do not deduce
+strictness at all interior steps. See ForcingFixed for a general
+comparison under arbitrary edge deletions and ForcingPrice for
+bounds for both versions.
 
 #766, variable-pattern version f₁ of Erdős (1964).
 For a < b, f₁(n,k,a) < f₁(n,k,b) iff k ≤ n and a ≤ k.choose 2.
@@ -2047,3 +2056,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.gap
 #print axioms Bounds766.compare
 #print axioms Bounds766.erdos_766.parts.ii
+#print axioms Bounds766.Survives.price
+#print axioms Bounds766.pattern_price
+#print axioms Bounds766.erdos_766_fixed_terminal
