@@ -169,9 +169,19 @@ import ErdosGraph3.WengerRange
 import ErdosGraph3.BipartiteCountSteps
 import ErdosGraph3.SparseSetExtract
 import ErdosGraph3.SparseRankSteps
+import ErdosGraph3.JoinThetaEight
+import ErdosGraph3.JoinThetaFixed
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+For 766, Join.erdos_766_join_range gives the exponent 8/5 as
+an upper bound for k≥8, 2l+14≤5k. The witnesses join an edge
+to a theta graph with leaves. Join.erdos_766_join gives the
+main coefficient and both errors. In particular the cube and
+the cube with a long diagonal have Turán numbers at most
+2^(−4/5)n^(8/5) + 2·2^(4/15)n^(22/15) + 21·2^(−1/5)n^(7/5).
+These are upper bounds. Optimality of the exponent is open.
 
 For 766, Rank.erdos_766_lower gives both versions a lower
 bound of order at least n^(2−(k−2)/(l−1)) (log n)^(1/(l−1))
@@ -2229,3 +2239,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Rank.erdos_766_lower
 #print axioms Bounds766.Rank.erdos_766_pair_step
 #print axioms Bounds766.Rank.erdos_766_theta_step
+#print axioms Bounds766.Join.unbalanced_theta
+#print axioms Bounds766.Join.cone_edges
+#print axioms Bounds766.Join.cube_inside_cone
+#print axioms Bounds766.Join.diagonal_bound
+#print axioms Bounds766.Join.cube_bound
+#print axioms Bounds766.Join.erdos_766_join
+#print axioms Bounds766.Join.erdos_766_join_range
