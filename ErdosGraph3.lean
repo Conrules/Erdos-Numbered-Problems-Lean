@@ -161,9 +161,16 @@ import ErdosGraph3.SevenCubeNine
 import ErdosGraph3.SevenCosetNine
 import ErdosGraph3.SevenLeafStep
 import ErdosGraph3.SevenBrownGap
+import ErdosGraph3.SevenCosetBand
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+All comparisons for k=7 hold simultaneously for n≥4·largeOrder
+in each interval [2.1q²,3.4q²] with q=3^s. The new comparison
+9 to 10 has gap at least n√n/200 there. It uses a rectangle
+completion law for a quotient by the additive group of order three.
+This covers infinitely many intervals but leaves gaps between them.
 
 At k=7 the step 10 to 11 is strict for n≥8·4096³. More generally,
 if (k+1)²<6l and a k-vertex pattern with l edges exists, its minimum
@@ -2127,3 +2134,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Brown.field_lower
 #print axioms Bounds766.Brown.fixed_cubic
 #print axioms Bounds766.Brown.erdos_766_ten_eleven
+#print axioms Bounds766.CosetGraph.ten_obstruction
+#print axioms Bounds766.CosetGraph.three_lower
+#print axioms Bounds766.CosetGraph.erdos_766_nine_ten
+#print axioms Bounds766.CosetGraph.erdos_766_fixed_seven_band
+#print axioms Bounds766.CosetGraph.erdos_766_fixed_seven_often
