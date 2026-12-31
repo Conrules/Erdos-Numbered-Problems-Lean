@@ -231,9 +231,21 @@ import ErdosGraph3.GapDensityOften
 import ErdosGraph3.GapBlockShares
 import ErdosGraph3.BicliqueSizeUpper
 import ErdosGraph3.BicliqueLowerLimit
+import ErdosGraph3.SkewProfileLower
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #563 take 0 < α < 1/2. Write I(p) = log 2 − H(p), where
+H is binary entropy in natural units. Then F(n,α) > c log n
+eventually for every positive c satisfying
+  c (2 I(α) − (2/5) α(1−α)(1−2α)²) < 1.
+More generally, take m tolerances pᵢ in (0,1/2] with
+  Σ (2m−2i+1) pᵢ ≤ α m²   (1 ≤ i ≤ m).
+It suffices that 2 c Σ I(pᵢ) < m. The proof chooses small
+groups in one colour at a time. Early tolerances affect more
+future edges and may profitably be made stricter than later ones.
+The limit asked for in #563 is not established.
 
 For #560 let B(n) = 2ⁿ (n−1)(n−1−log n) / e², with natural log.
 For every n ≥ 2, every host forcing a monochromatic K(n,n)
@@ -3233,3 +3245,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds560.Lower.integer
 #print axioms Bounds560.Lower.uniform
 #print axioms Bounds560.Lower.eventual
+#print axioms Bounds563.exact_F
+#print axioms Bounds563.Plan.force
+#print axioms Bounds563.Profile.closed
+#print axioms Bounds563.Profile.two
+#print axioms Bounds563.Profile.lower
+#print axioms Bounds563.Profile.strict
