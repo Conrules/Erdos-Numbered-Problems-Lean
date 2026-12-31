@@ -230,9 +230,21 @@ import ErdosGraph3.GapTraceOff
 import ErdosGraph3.GapDensityOften
 import ErdosGraph3.GapBlockShares
 import ErdosGraph3.BicliqueSizeUpper
+import ErdosGraph3.BicliqueLowerLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #560 let B(n) = 2ⁿ (n−1)(n−1−log n) / e², with natural log.
+For every n ≥ 2, every host forcing a monochromatic K(n,n)
+has more than B(n) edges, and some edge is on more than 2 B(n)
+four-cycles. If the host is K₄-free it has more than 2 B(n)
+edges. We also give a finite bound involving the four-cliques
+through the chosen edge and the degrees of its two endpoints.
+In particular S(n) > n² 2ⁿ / 11 for every n ≥ 6, and the constant
+1/11 can be replaced by any c < 1/e² for sufficiently large n.
+The proof uses an edge-local colouring criterion and encodes
+ordered rooted copies by matchings of opposite edges.
 
 For #560, let S(n) be the size Ramsey number of K(n,n). For n ≥ 4096,
   S(n) ≤ (e/2) n² 2ⁿ (n − √n/2 + 8 n^(1/4) + 6).
@@ -3211,3 +3223,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds560.witness
 #print axioms Bounds560.exact_upper
 #print axioms Bounds560.upper
+#print axioms Bounds560.Local.factorial_cost
+#print axioms Bounds560.Local.through_edge
+#print axioms Bounds560.Local.discrete
+#print axioms Bounds560.Lower.cycles
+#print axioms Bounds560.Lower.tradeoff
+#print axioms Bounds560.Lower.without_four
+#print axioms Bounds560.Lower.lower
+#print axioms Bounds560.Lower.integer
+#print axioms Bounds560.Lower.uniform
+#print axioms Bounds560.Lower.eventual
