@@ -226,9 +226,23 @@ import ErdosGraph3.PlaneRepairApproximate
 import ErdosGraph3.PlaneLogInteger
 import ErdosGraph3.PlaneWeightsInteger
 import ErdosGraph3.GapSpencerLimit
+import ErdosGraph3.GapTraceOff
+import ErdosGraph3.GapDensityOften
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1029, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #812 write R(k) = R(k,k). For every n ≥ 1 more than n/10
+of the indices 1 ≤ k ≤ n satisfy R(k+1) > 1.0276 R(k).
+For any 0 < c < √2 we give a positive, explicit lower bound
+on the fraction of ratios exceeding c. At c = √2 the count
+is at least logarithmic, with an explicit bound for n ≥ 17.
+We also prove 23 R(k+1) < 576 R(k), and for #1030 we obtain
+R(k+1,k) ≤ 24 R(k), for every k ≥ 1.
+The proof estimates a generating function of closed red
+degrees into a blue clique and counts pairs across a cut.
+The eventual lower bounds in #812 and convergence to a
+constant above one in #1030 remain open.
 
 For #1029 we formalize the Spencer lower bound and make the
 finite loss explicit. With R(k) the diagonal Ramsey number
@@ -3153,3 +3167,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Spencer.explicit
 #print axioms RamseyGaps.Spencer.second_term
 #print axioms RamseyGaps.Spencer.lower
+#print axioms RamseyGaps.Trace.moment
+#print axioms RamseyGaps.Trace.log_size
+#print axioms RamseyGaps.Trace.near_diagonal
+#print axioms RamseyGaps.Trace.diagonal_ratio
+#print axioms RamseyGaps.Density.density
+#print axioms RamseyGaps.Density.erdos_812_positive_share
+#print axioms RamseyGaps.Density.at_endpoint
+#print axioms RamseyGaps.Density.often
