@@ -220,9 +220,18 @@ import ErdosGraph3.EvenRamseyLimit
 import ErdosGraph3.EvenSplitLower
 import ErdosGraph3.EvenPolarityOften
 import ErdosGraph3.EvenReeOften
+import ErdosGraph3.EvenStarNumeric
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555, two disjoint stars per round improve the uniform
+lower coefficients for C₈ and C₁₀. For d=4,5 and every
+c < 2 ((d^(4/5)−1)/d)^(5/4), we prove R_k(C_(2d)) >
+c k^(5/4) for all sufficiently large k. In particular the
+rational coefficients 0.857448 and 0.893308, respectively,
+are certified. The construction uses d rounds to colour
+all crossing pairs between d groups of 2n vertices.
 
 For #555 with q=3^(2n+1), use two affine interpolation
 conditions and a square root of Frobenius to colour all
@@ -3061,3 +3070,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.Ree.expand
 #print axioms Bounds555.Ree.eight_often
 #print axioms Bounds555.Ree.ten_often
+#print axioms Bounds555.Star.step
+#print axioms Bounds555.Star.lower
+#print axioms Bounds555.Star.eight_number
+#print axioms Bounds555.Star.ten_number
