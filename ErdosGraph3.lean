@@ -194,9 +194,19 @@ import ErdosGraph3.RainbowCutQuarter
 import ErdosGraph3.RainbowAPPower
 import ErdosGraph3.ShadowTransfer
 import ErdosGraph3.ShadowUpper
+import ErdosGraph3.ShadowUniformUpper
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 in each fixed uniformity r ≥ 4, suppose
+that every four edges span at least 4r−4 vertices. Then
+|H| ≤ (1/(2r(r−1)(r−2)) + o(1)) n². The proof controls
+the sum of squared column densities on every row set
+by repeatedly adjusting the coefficients on disjoint
+sets of link vertices. It works for simple families
+by first deleting at most 2n/(r+1) edges to ensure
+linearity. For r = 4 it gives the coefficient 1/48.
 
 A finite proof of the Wu–Peng coefficient for #1178 gives
 |H| ≤ (1/18+ε)n² in the (7,4) case. It combines the #810
@@ -2596,3 +2606,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.stability
 #print axioms Bounds1178.upper
 #print axioms Bounds1178.near_equality
+#print axioms Bounds1178.Blocks.linearize
+#print axioms Bounds1178.Blocks.system
+#print axioms Bounds1178.Energy.finite
+#print axioms Bounds1178.Energy.all_scores
+#print axioms Bounds1178.Energy.shadow_bound
+#print axioms Bounds1178.Blocks.four_edges
+#print axioms Bounds1178.Blocks.improves
+#print axioms Bounds1178.Blocks.eleven_four
