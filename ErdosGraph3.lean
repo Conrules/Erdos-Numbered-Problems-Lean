@@ -182,9 +182,20 @@ import ErdosGraph3.FanoBalancedLimit
 import ErdosGraph3.CutDefectPenultimate
 import ErdosGraph3.PowerFieldMinimum
 import ErdosGraph3.FanPathGap
+import ErdosGraph3.CubeMinusEdgeLimit
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+766 (fixed forbidden graphs). Both ex(n,Q₃−e) and the minimum
+at (8,11), divided by n √n, tend to √2/2. Here Q₃−e is the
+cube with just one edge removed. The finite upper bound for
+ex(n,Q₃−e) is (√2/2) n √n + 504 n √(√n). In links between
+neighbourhoods a six-vertex path is forbidden, and two-by-three
+blocks are confined to a bounded set of exceptions per base
+pair. A weighted walk estimate absorbs the triangle error after
+a degree reduction. The limit for the minimum uses the earlier
+lower bound by vertex deletion.
 
 On eight vertices the fixed minimum at eleven edges exceeds
 the one at ten edges by more than c n√n for every fixed
@@ -2392,3 +2403,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Fan.fixed_delete
 #print axioms Bounds766.Fan.erdos_766_ten_eleven
 #print axioms Bounds766.Fan.strict
+#print axioms Bounds766.EdgeCube.cut_size
+#print axioms Bounds766.EdgeCube.bad_sum
+#print axioms Bounds766.EdgeCube.fine
+#print axioms Bounds766.EdgeCube.mean
+#print axioms Bounds766.EdgeCube.triangles
+#print axioms Bounds766.EdgeCube.payment
+#print axioms Bounds766.EdgeCube.heavy_cost
+#print axioms Bounds766.EdgeCube.edge_upper
+#print axioms Bounds766.EdgeCube.extremal_upper
+#print axioms Bounds766.EdgeCube.erdos_766_eleven
+#print axioms Bounds766.EdgeCube.cube_minus_edge_limit
