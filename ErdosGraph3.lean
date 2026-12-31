@@ -234,9 +234,18 @@ import ErdosGraph3.BicliqueLowerLimit
 import ErdosGraph3.SkewProfileLower
 import ErdosGraph3.SkewRampDual
 import ErdosGraph3.SkewBalanceFinite
+import ErdosGraph3.SkewUpperInterval
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #563, fix 0 ≤ α < 1/2. Set A = 2/(log 2 − H(α)), x = log n
+and L = log(Ax). For all sufficiently large n the threshold is at most
+  ceil(A(x−L+1) − 1 + ((A+3/2)L+4)/x).
+In particular it is less than A(x−L+1)+ε for every fixed ε > 0
+and all sufficiently large n. The theorem Upper.interval brackets
+(1−2α)² F(n,α)/log n between any fixed 0 < c < 4/3 and 4, first
+for α close enough to 1/2 from below and then for n large enough.
 
 For #563 write B = binom(m,2), I = log 2 − H(α), with 0 ≤ α ≤ 1/2.
 For m ≥ 3 the inequality 2e B binom(n−2,m−2) ≤ exp(B I)
@@ -3274,3 +3283,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds563.Tail.local_balance
 #print axioms Bounds563.Balance.exact_size
 #print axioms Bounds563.Balance.finite_upper
+#print axioms Bounds563.Upper.by_ceiling
+#print axioms Bounds563.Upper.rounded
+#print axioms Bounds563.Upper.second_order
+#print axioms Bounds563.Upper.interval
