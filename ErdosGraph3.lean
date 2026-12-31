@@ -195,9 +195,20 @@ import ErdosGraph3.RainbowAPPower
 import ErdosGraph3.ShadowTransfer
 import ErdosGraph3.ShadowUpper
 import ErdosGraph3.ShadowUniformUpper
+import ErdosGraph3.ShadowCliqueScale
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For the same four-edge problem in #1178, the clique
+decomposition improves the bound further to
+((3r−5)/(2r²(r−1)²(r−2)) + o(1)) n² for every r ≥ 3.
+Here (r−1)A + D is positive semidefinite for the adjacency
+and degree matrices of the linear shadow. Apply this form
+to approximating columns and use the degree-weighted
+quadratic estimate. The coefficients for r = 3, 4 and 5
+are 1/18, 7/576 and 1/240. In the large-uniformity limit
+the coefficient is at most (3/2+o(1))/r⁴.
 
 For #1178 in each fixed uniformity r ≥ 4, suppose
 that every four edges span at least 4r−4 vertices. Then
@@ -2614,3 +2625,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Blocks.four_edges
 #print axioms Bounds1178.Blocks.improves
 #print axioms Bounds1178.Blocks.eleven_four
+#print axioms Bounds1178.Rows.approximate_system
+#print axioms Bounds1178.Cliques.positive
+#print axioms Bounds1178.Cliques.cap
+#print axioms Bounds1178.Cliques.balance
+#print axioms Bounds1178.Cliques.better
+#print axioms Bounds1178.Cliques.four_edges
+#print axioms Bounds1178.Cliques.eleven_four
+#print axioms Bounds1178.Cliques.fifteen_four
+#print axioms Bounds1178.Cliques.large_uniformity
