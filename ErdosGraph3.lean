@@ -221,9 +221,17 @@ import ErdosGraph3.EvenSplitLower
 import ErdosGraph3.EvenPolarityOften
 import ErdosGraph3.EvenReeOften
 import ErdosGraph3.EvenStarNumeric
+import ErdosGraph3.EvenBridgeLower
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555 and C₆ we bridge the gaps between the polarity
+orders B = 2^(6i+3) using unequal splits and the cloned
+parabola packing. A uniform palette of cost at most
+1.654 n^(2/3) on n+1 vertices exists for all sufficiently
+large n. In particular R_k(C₆) > 0.470107 k^(3/2) for
+all sufficiently large k.
 
 For #555, two disjoint stars per round improve the uniform
 lower coefficients for C₈ and C₁₀. For d=4,5 and every
@@ -3074,3 +3082,6 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.Star.lower
 #print axioms Bounds555.Star.eight_number
 #print axioms Bounds555.Star.ten_number
+#print axioms Bounds555.Bridge.step
+#print axioms Bounds555.Bridge.budget
+#print axioms Bounds555.Bridge.six
