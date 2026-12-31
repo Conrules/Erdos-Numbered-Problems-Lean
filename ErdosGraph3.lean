@@ -214,9 +214,21 @@ import ErdosGraph3.PartiteSecondAnswer
 import ErdosGraph3.ConfigVolumeIntervals
 import ErdosGraph3.ConfigPartiteCases
 import ErdosGraph3.EvenParabolaResults
+import ErdosGraph3.EvenTwistResults
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #572 we also recover the known k=5 case and the
+weaker power 6/5 for k=4. An elementary field construction
+uses a twisted cubic and a fifth coordinate. A determinant
+factorization of a quadratic potential rules out all reduced
+circuits of up to ten edges, even in characteristics two and
+three. Splitting one side gives 4(q+1)q^5 edges on 5q^5+q^4
+vertices without a ten-cycle, or 3(q+1)q^5 edges on 4q^5+q^4
+vertices without an eight-cycle. For C₁₀ the coefficient at
+every large order can approach 4 / 5^(6/5) from below.
+The conjectured power 5/4 for C₈ is still out of reach.
 
 For #572 we formalize the known k=3 case in Mathlib's
 extremalNumber. For every prime power q we obtain 2q^4
@@ -2962,3 +2974,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds572.Parabola.extended
 #print axioms Bounds572.Parabola.six
 #print axioms Bounds572.Parabola.erdos_572_three
+#print axioms Bounds572.Twist.factor
+#print axioms Bounds572.Twist.reduced
+#print axioms Bounds572.Twist.both
+#print axioms Bounds572.Twist.extended_ten
+#print axioms Bounds572.Twist.extended_eight
+#print axioms Bounds572.Twist.erdos_572_five
+#print axioms Bounds572.Twist.eight
