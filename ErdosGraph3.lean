@@ -207,9 +207,19 @@ import ErdosGraph3.ConfigLinkQuantitative
 import ErdosGraph3.PartiteAnswer
 import ErdosGraph3.BalancedTwo
 import ErdosGraph3.NormPairThree
+import ErdosGraph3.BalancedCubicBound
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For n ≥ 1728 we obtain
+  2 ex(n,K_{3,3}) ≤ n^(5/3) + n^(4/3) − 2n/3 + 7n^(2/3)/3.
+The same right side bounds the number of ones in a square
+matrix avoiding a three-by-three all-ones submatrix. The
+argument centres a cubic moment at one, gives the local
+estimate a quadratic error, and cancels that error by
+transposing. The comparison is to (3.12) in the survey
+by Füredi and Simonovits, arXiv:1306.5167.
 
 For r=3 the quadratic norm graph of Alon, Rónyai
 and Szabó supplies the lower bound. The proof includes
@@ -2846,3 +2856,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds714.Norm.limit_three
 #print axioms Bounds714.Norm.erdos_714_three
 #print axioms Bounds714.Norm.erdos_1158_two_three
+#print axioms Bounds714.Cubic.rectangle
+#print axioms Bounds714.Cubic.square
+#print axioms Bounds714.Cubic.upper_three
+#print axioms Bounds714.Cubic.upper_box
