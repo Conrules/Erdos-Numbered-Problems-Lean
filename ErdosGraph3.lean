@@ -216,9 +216,18 @@ import ErdosGraph3.ConfigPartiteCases
 import ErdosGraph3.EvenParabolaResults
 import ErdosGraph3.EvenTwistResults
 import ErdosGraph3.EvenCliqueLinear
+import ErdosGraph3.EvenRamseyLimit
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555 write ramsey d k for R_k(C_{2d}), d ≥ 2.
+The numerical threshold exists, and the modular adjacency
+version agrees with the cyclic sequence formulation.
+For the four-cycle we prove the classical lower bound q²+2
+for q a prime power. Combining it with our #558 upper bound
+k²+k for k ≥ 3 gives R_k(C₄)/k² tending to one. The question
+asks for the general values, which remain undetermined.
 
 For #572, a one-sided splitting can be completed to cliques
 inside the fibres. A putative cycle visits at most half as
@@ -3003,3 +3012,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds572.Clique.formula
 #print axioms Bounds572.Clique.correction
 #print axioms Bounds572.Clique.infinitely_many
+#print axioms Bounds555.compatible
+#print axioms Bounds555.Admits.edges
+#print axioms Bounds555.standard
+#print axioms Bounds555.admits_iff
+#print axioms Bounds555.interval
+#print axioms Bounds555.square_limit
