@@ -212,9 +212,21 @@ import ErdosGraph3.BalancedCubicRange
 import ErdosGraph3.BalancedSecondAsymptotic
 import ErdosGraph3.PartiteSecondAnswer
 import ErdosGraph3.ConfigVolumeIntervals
+import ErdosGraph3.ConfigPartiteCases
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #1157 with v=rq, s=q^r, and r,q positive, let X(n)
+be the extremal number and let Z(n) be the extremal
+number from #1158 for r parts of size q. We prove
+(r! / r^r) Z(n) ≤ X(n) ≤ Z(n) and r! Z(⌊n/r⌋) ≤ X(n).
+The lower exponent in #1158 is thus equivalent to the
+corresponding lower exponent for the configuration.
+For graphs we transfer leading coefficients from #714
+by the bipartite double cover. This includes exponent 3/2
+for (4,4), exponent 5/3 for (6,9), and a four-term lower
+bound at twice the projective norm graph orders.
 
 For #1157 let B(r,v)=q^(r−k)(q+1)^k, where v=rq+k
 and 0 ≤ k < r. For r ≥ 2 we prove the dense threshold
@@ -2924,3 +2936,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1157.Volume.criterion
 #print axioms Bounds1157.Volume.exact_threshold
 #print axioms Bounds1157.Volume.powers_of_two
+#print axioms Bounds1157.Partite.sandwich
+#print axioms Bounds1157.Partite.equivalent
+#print axioms Bounds1157.Partite.blowup
+#print axioms Bounds1157.Partite.leading
+#print axioms Bounds1157.Partite.four_by_four
+#print axioms Bounds1157.Partite.six_by_nine
+#print axioms Bounds1157.Partite.projective
