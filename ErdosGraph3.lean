@@ -236,9 +236,19 @@ import ErdosGraph3.SkewRampDual
 import ErdosGraph3.SkewBalanceFinite
 import ErdosGraph3.SkewUpperInterval
 import ErdosGraph3.RamseyInverseEndpoint
+import ErdosGraph3.RamseyDropsSufficient
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #77 put L(n) = log R(n,n) and f(n) = L(n)/n. The limit of
+R(n,n)^(1/n) exists if and only if f(2^j) converges and, for every
+ε > 0, the set of n with f(3n)+ε < f(n) has natural density zero.
+For 0 < ε ≤ 1, one such n forces a fraction greater than ε/16 of
+the first 2n indices to violate the comparison at tolerance ε/4.
+The dyadic hypothesis follows, for example, from the eventual
+one-sided bound 2L(2^j) ≤ L(2^(j+1)) + C q^j for some 0 ≤ q < 2.
+The conditions in this reduction are not known to hold.
 
 The α = 0 case of #563 is equivalent to existence in #77.
 For each c > 0 the limit of F(n,0)/log n is c if and only if
@@ -3302,3 +3312,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Inverse.limits
 #print axioms RamseyGaps.Inverse.erdos77_iff_zero
 #print axioms RamseyGaps.Inverse.value
+#print axioms RamseyGaps.Mesh.covering
+#print axioms RamseyGaps.Mesh.criterion
+#print axioms RamseyGaps.Drops.many
+#print axioms RamseyGaps.Drops.density
+#print axioms RamseyGaps.Drops.existence
+#print axioms RamseyGaps.Drops.sufficiency
+#print axioms RamseyGaps.Drops.geometric
