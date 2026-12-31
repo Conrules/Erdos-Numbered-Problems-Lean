@@ -183,9 +183,20 @@ import ErdosGraph3.CutDefectPenultimate
 import ErdosGraph3.PowerFieldMinimum
 import ErdosGraph3.FanPathGap
 import ErdosGraph3.CubeMinusEdgeLimit
+import ErdosGraph3.CrownSteps
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+766 (fixed forbidden graphs). For each k ≤ 8 and all sufficiently
+large n, the proposed strict inequality holds for every pair of
+edge counts k < l < m ≤ ⌊k²/4⌋ except possibly (k,l,m) = (8,14,15).
+The step from eleven to twelve at order eight uses a general
+alternative at 2(d+1) vertices and d(d+1) edges. A minimizing
+bipartite pattern either has a vertex of degree at most d−1 or
+is the crown, whose single-edge deletions are all isomorphic.
+In the first case for d = 3, the lower coefficient 3/4 on seven
+vertices beats the upper coefficient √2/2 on eight vertices.
 
 766 (fixed forbidden graphs). Both ex(n,Q₃−e) and the minimum
 at (8,11), divided by n √n, tend to √2/2. Here Q₃−e is the
@@ -2414,3 +2425,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.EdgeCube.extremal_upper
 #print axioms Bounds766.EdgeCube.erdos_766_eleven
 #print axioms Bounds766.EdgeCube.cube_minus_edge_limit
+#print axioms Bounds766.Crown.assemble
+#print axioms Bounds766.Crown.Near.motion
+#print axioms Bounds766.Crown.Near.survives
+#print axioms Bounds766.Crown.alternative
+#print axioms Bounds766.Crown.separation
+#print axioms Bounds766.Crown.erdos_766_eleven_twelve
+#print axioms Bounds766.Crown.erdos_766_through_eight
