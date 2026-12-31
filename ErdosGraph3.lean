@@ -213,9 +213,20 @@ import ErdosGraph3.BalancedSecondAsymptotic
 import ErdosGraph3.PartiteSecondAnswer
 import ErdosGraph3.ConfigVolumeIntervals
 import ErdosGraph3.ConfigPartiteCases
+import ErdosGraph3.EvenParabolaResults
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #572 we formalize the known k=3 case in Mathlib's
+extremalNumber. For every prime power q we obtain 2q^4
+edges without a six-cycle on 3q^3 points, or 2(q+1)q^3
+edges on 3q^3+q^2 points. We prove the all-orders lower
+bound with every coefficient below 2 / 3^(4/3). The proof
+uses the affine parabola, optionally with its direction at
+infinity, and the classical one-sided splitting construction.
+The polygon and counting arguments allow general even lengths.
+The corresponding statement for all k remains open.
 
 For #1157 with v=rq, s=q^r, and r,q positive, let X(n)
 be the extremal number and let Z(n) be the extremal
@@ -2943,3 +2954,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1157.Partite.four_by_four
 #print axioms Bounds1157.Partite.six_by_nine
 #print axioms Bounds1157.Partite.projective
+#print axioms Bounds572.clones
+#print axioms Bounds572.Paint.total
+#print axioms Bounds572.Packing.power
+#print axioms Bounds572.powers
+#print axioms Bounds572.Parabola.finite
+#print axioms Bounds572.Parabola.extended
+#print axioms Bounds572.Parabola.six
+#print axioms Bounds572.Parabola.erdos_572_three
