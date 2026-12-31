@@ -268,9 +268,27 @@ import ErdosGraph3.HyperRamseyPrice
 import ErdosGraph3.HyperRamseyProfile
 import ErdosGraph3.HyperRamseyVary
 import ErdosGraph3.HyperRamseyAsymptotic
+import ErdosGraph3.ErdosRadoFiber
+import ErdosGraph3.ErdosRadoStable
+import ErdosGraph3.ErdosRadoBudget
+import ErdosGraph3.ErdosRadoRaise
+import ErdosGraph3.ErdosRadoSum
+import ErdosGraph3.ErdosRadoBound
+import ErdosGraph3.ErdosRadoLog
+import ErdosGraph3.ErdosRadoIterate
+import ErdosGraph3.ErdosRadoTransfer
+import ErdosGraph3.ErdosRadoMajorant
+import ErdosGraph3.ErdosRadoSlope
+import ErdosGraph3.ErdosRadoAny
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Prove the upper half of #562 at every fixed uniformity r ≥ 3 via
+the exact Erdős–Rado sum. For every ε > 0, eventually the (r-1)-fold
+logarithm is at most log log R₃(k) + log 3 + ε. Thus even one case
+with linear growth would imply #564. This does not assume a solution
+of the triple lower-bound problem.
 
 For #562 and #564, allow the uniformity r(k) to vary. On dividing by
 k times 2^(choose(k,r)/(k-r)), every limiting density x < 1 admits
@@ -3459,3 +3477,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.fixed
 #print axioms Bounds562.triple_scale
 #print axioms Bounds562.log_triples
+#print axioms Bounds562.Rado.recursion
+#print axioms Bounds562.Rado.binomial
+#print axioms Bounds562.Rado.shorter
+#print axioms Bounds562.Rado.double_log
+#print axioms Bounds562.Rado.transfer
+#print axioms Bounds562.Rado.compare_graph
+#print axioms Bounds562.Rado.linear
+#print axioms Bounds562.Rado.upper_562
+#print axioms Bounds562.Rado.theta_iff
+#print axioms Bounds562.Rado.double_iff_slope
+#print axioms Bounds562.Rado.necessary
+#print axioms Bounds562.Rado.any_iff
+#print axioms Bounds562.Rado.negative
