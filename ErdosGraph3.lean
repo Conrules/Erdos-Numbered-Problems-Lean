@@ -238,9 +238,17 @@ import ErdosGraph3.SkewUpperInterval
 import ErdosGraph3.RamseyInverseEndpoint
 import ErdosGraph3.RamseyDropsSufficient
 import ErdosGraph3.RatioColorSeries
+import ErdosGraph3.RatioScaleExistence
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #627 let P(k) be the first order forcing α(G)ω(G) > k².
+For r ≥ 0, the chromatic ratio divided by n/(log₂ n)² converges
+to (r/log 2)² if and only if log P(k)/k converges to r.
+This proves a convergence criterion following Henriksson's endpoint
+identities. A dyadic criterion also follows from the argument for #77.
+The existence of these limits remains open.
 
 For #627 let p(n) be the minimum of α(G)ω(G) over n-vertex graphs
 and f(n) the maximum of χ(G)/ω(G). For every n ≥ 1,
@@ -3337,3 +3345,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds627.gap_summable
 #print axioms Bounds627.gap_total
 #print axioms Bounds627.gap_cutoff
+#print axioms Bounds627.Scale.small_bound
+#print axioms Bounds627.Scale.large_bound
+#print axioms Bounds627.Scale.equivalence
+#print axioms Bounds627.Scale.fixed
+#print axioms Bounds627.Scale.existence
+#print axioms Bounds627.Scale.dyadic
