@@ -190,9 +190,21 @@ import ErdosGraph3.CubeFibresLimitations
 import ErdosGraph3.CubeHostEnvelope
 import ErdosGraph3.CubeHostSharp
 import ErdosGraph3.RainbowSquareUpper
+import ErdosGraph3.RainbowCutQuarter
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 810. The sharper bound is (1/4+o(1)) n² edges
+for any fixed linear number of colours. In fact every
+rectangle of the adjacency matrix has at most half of its
+cells occupied, up to o(n²) uniformly. For a proper partial
+Latin array a finite argument repeatedly removes disjoint
+sets of columns spanned by a single colour and tracks a
+separate correction for each row. An explicit recurrence
+bounds the required scale. Triangle removal then handles
+non-proper colourings. This still leaves open whether
+any positive edge density is possible.
 
 Problem 810. For large n any n-vertex graph with an
 n-colouring making every four-cycle rainbow has fewer
@@ -2533,3 +2545,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds810.latin_density
 #print axioms Bounds810.erdos_810_upper
 #print axioms Bounds810.density_restriction
+#print axioms Bounds810.Cuts.peel
+#print axioms Bounds810.Cuts.iterate
+#print axioms Bounds810.Cuts.finite_cut
+#print axioms Bounds810.Cuts.half_density
+#print axioms Bounds810.Cuts.rainbow_cut
+#print axioms Bounds810.Cuts.linear_palette
+#print axioms Bounds810.Cuts.quarter
+#print axioms Bounds810.Cuts.necessary
