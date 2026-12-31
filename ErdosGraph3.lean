@@ -218,9 +218,19 @@ import ErdosGraph3.EvenTwistResults
 import ErdosGraph3.EvenCliqueLinear
 import ErdosGraph3.EvenRamseyLimit
 import ErdosGraph3.EvenSplitLower
+import ErdosGraph3.EvenPolarityOften
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555 with q=2^(2n+1), a polarity and a two-point
+interpolation give a q²-colouring of all pairs between
+different first-coordinate classes in the affine q³-set.
+The colouring has no monochromatic six-cycle. Thus an
+avoiding palette of size k on q² vertices yields one of
+size q²+k on q³ vertices. For every fixed c<1 we obtain
+R_k(C₆) > c k^(3/2) for infinitely many k. The result
+concerns a subsequence and is a lower bound only.
 
 For #555, write W(α) = (2^α−1)^(1/α). At every large k we
 obtain R_k(C₆) > c k^(3/2) for each fixed c < W(2/3), and
@@ -3033,3 +3043,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.six
 #print axioms Bounds555.eight
 #print axioms Bounds555.ten
+#print axioms Bounds555.folded
+#print axioms Bounds555.Suzuki.across
+#print axioms Bounds555.Suzuki.expand
+#print axioms Bounds555.ScaleFamily.subsequence
+#print axioms Bounds555.six_often
