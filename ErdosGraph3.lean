@@ -181,9 +181,19 @@ import ErdosGraph3.FanoLimit
 import ErdosGraph3.FanoBalancedLimit
 import ErdosGraph3.CutDefectPenultimate
 import ErdosGraph3.PowerFieldMinimum
+import ErdosGraph3.FanPathGap
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+On eight vertices the fixed minimum at eleven edges exceeds
+the one at ten edges by more than c n√n for every fixed
+c < (√2+√3−3)/2 and all sufficiently large n. The ten-edge
+pattern is the fan in which the four neighbours of a vertex
+are connected by a once-subdivided path. Its Turán number
+is at most (3−√3)n√n/2 + 41n√(√n) + 2592n, with the leading
+term smaller by a factor of √2 for bipartite hosts. Deleting
+one vertex transfers the (7,9) lower bound to (8,11).
 
 At six vertices and eight edges the first two patterns for
 large n are, in order, K₃,₃ minus an edge and K₂,₄. Both are
@@ -2374,3 +2384,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Powers.six_unique
 #print axioms Bounds766.Powers.erdos_766_six_eight
 #print axioms Bounds766.Powers.separated
+#print axioms Bounds766.Fan.fan_size
+#print axioms Bounds766.Fan.trim_size
+#print axioms Bounds766.Fan.ordinary
+#print axioms Bounds766.Fan.bipartite
+#print axioms Bounds766.Fan.fan_upper
+#print axioms Bounds766.Fan.fixed_delete
+#print axioms Bounds766.Fan.erdos_766_ten_eleven
+#print axioms Bounds766.Fan.strict
