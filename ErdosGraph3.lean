@@ -215,9 +215,22 @@ import ErdosGraph3.ConfigVolumeIntervals
 import ErdosGraph3.ConfigPartiteCases
 import ErdosGraph3.EvenParabolaResults
 import ErdosGraph3.EvenTwistResults
+import ErdosGraph3.EvenCliqueLinear
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #572, a one-sided splitting can be completed to cliques
+inside the fibres. A putative cycle visits at most half as
+many original points as its length. These visits determine
+a flat polygon, forcing all the other vertices into one
+undersized fibre. At n=5q^5+q^4 this gives at least
+4q^6+10q^5 edges without C₁₀. As a consequence, for every
+c < 226/125 there are infinitely many n with
+  ex(n,C₁₀) ≥ 4(n/5)^(6/5) + c n.
+This strengthens the displayed construction at finite orders.
+It does not establish an optimal leading or second coefficient.
+Explicit intervals for C₆ and C₈ are included as well.
 
 For #572 we also recover the known k=5 case and the
 weaker power 6/5 for k=4. An elementary field construction
@@ -2981,3 +2994,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds572.Twist.extended_eight
 #print axioms Bounds572.Twist.erdos_572_five
 #print axioms Bounds572.Twist.eight
+#print axioms Bounds572.Clique.avoids
+#print axioms Bounds572.Clique.count
+#print axioms Bounds572.Clique.interpolate
+#print axioms Bounds572.Clique.six
+#print axioms Bounds572.Clique.eight
+#print axioms Bounds572.Clique.ten
+#print axioms Bounds572.Clique.formula
+#print axioms Bounds572.Clique.correction
+#print axioms Bounds572.Clique.infinitely_many
