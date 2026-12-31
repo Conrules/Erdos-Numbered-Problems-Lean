@@ -224,9 +224,23 @@ import ErdosGraph3.EvenStarNumeric
 import ErdosGraph3.EvenBridgeLower
 import ErdosGraph3.PlaneRepairApproximate
 import ErdosGraph3.PlaneLogInteger
+import ErdosGraph3.PlaneWeightsInteger
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158, 1159 and 1178.
+
+For #1159 a second argument gives the explicit bound
+  1 ≤ |S ∩ l| ≤ e log q − (log log q)/2 + 16
+simultaneously on every line, in every projective plane
+of order q ≥ 2. One integer k < e log q − (log log q)/2 + 17
+works for the strict convention |S ∩ l| < k for all planes of
+that order. The proof also gives e log n − (log (log n+4))/2 + 14
+for all n-uniform linear families with at most n² blocks.
+An adaptive choice of points avoids saturated blocks. Charge
+for missed blocks and for a forecast of large block loads,
+using a local bound on tilted binomial atoms. Finish by
+repairing the remaining misses within the same cap.
+The existence of an absolute bound is still open.
 
 For #1159 we prove the following logarithmic upper bound.
 For each c>exp(1) and every sufficiently large q there is
@@ -3117,3 +3131,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1159.uniform
 #print axioms Bounds1159.erdos_1159_log
 #print axioms Bounds1159.integer_bound
+#print axioms Bounds1159.Greedy.start
+#print axioms Bounds1159.Greedy.walk_bound
+#print axioms Bounds1159.Greedy.explicit_uniform
+#print axioms Bounds1159.Greedy.erdos_1159_explicit
+#print axioms Bounds1159.Greedy.strict_cap
+#print axioms Bounds1159.Greedy.below_e
