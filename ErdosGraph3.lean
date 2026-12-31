@@ -239,9 +239,16 @@ import ErdosGraph3.RamseyInverseEndpoint
 import ErdosGraph3.RamseyDropsSufficient
 import ErdosGraph3.RatioColorSeries
 import ErdosGraph3.RatioScaleExistence
+import ErdosGraph3.RatioPascalWindow
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #627 the product threshold satisfies P(k+1) ≤ 42 P(k) for
+every nonnegative k. The proof uses Pascal recursion inside two
+rectangles and an entropy bound outside them. For k ≥ 13 the
+maximum of R(s+1,t+1) subject to st ≤ k² is attained with both
+s and t in the interval (2(k+1)/41, 21k].
 
 For #627 let P(k) be the first order forcing α(G)ω(G) > k².
 For r ≥ 0, the chromatic ratio divided by n/(log₂ n)² converges
@@ -3351,3 +3358,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds627.Scale.fixed
 #print axioms Bounds627.Scale.existence
 #print axioms Bounds627.Scale.dyadic
+#print axioms Bounds627.Pascal.rectangle
+#print axioms Bounds627.Pascal.price
+#print axioms Bounds627.Pascal.ratio
+#print axioms Bounds627.Pascal.log_increment
+#print axioms Bounds627.Pascal.window
