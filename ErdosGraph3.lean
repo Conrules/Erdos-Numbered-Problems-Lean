@@ -219,9 +219,18 @@ import ErdosGraph3.EvenCliqueLinear
 import ErdosGraph3.EvenRamseyLimit
 import ErdosGraph3.EvenSplitLower
 import ErdosGraph3.EvenPolarityOften
+import ErdosGraph3.EvenReeOften
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555 with q=3^(2n+1), use two affine interpolation
+conditions and a square root of Frobenius to colour all
+crossing pairs on q⁵ vertices with q⁴ colours. For each
+d from 2 through 5, a palette of k colours on q⁴ vertices
+avoiding monochromatic C_(2d) extends to q⁴+k colours on
+q⁵ vertices. Thus for each of C₈ and C₁₀ separately,
+R_k(C) > c k^(5/4) infinitely often for every c<1.
 
 For #555 with q=2^(2n+1), a polarity and a two-point
 interpolation give a q²-colouring of all pairs between
@@ -3048,3 +3057,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.Suzuki.expand
 #print axioms Bounds555.ScaleFamily.subsequence
 #print axioms Bounds555.six_often
+#print axioms Bounds555.Ree.across
+#print axioms Bounds555.Ree.expand
+#print axioms Bounds555.Ree.eight_often
+#print axioms Bounds555.Ree.ten_often
