@@ -237,9 +237,18 @@ import ErdosGraph3.SkewBalanceFinite
 import ErdosGraph3.SkewUpperInterval
 import ErdosGraph3.RamseyInverseEndpoint
 import ErdosGraph3.RamseyDropsSufficient
+import ErdosGraph3.RatioColorSeries
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #627 let p(n) be the minimum of α(G)ω(G) over n-vertex graphs
+and f(n) the maximum of χ(G)/ω(G). For every n ≥ 1,
+  n/p(n) ≤ f(n) ≤ ∑_{i=1}^n 1/p(i).
+Moreover ∑_{n>m} (f(n)−n/p(n))/(n(n−1)) ≤ (1/m)∑_{i=1}^m 1/p(i)
+for m ≥ 1, so the entire series starting at n = 2 is at most one.
+The strict inverse of ceil(sqrt(p(n))) is a finite maximum of
+Ramsey numbers with a product constraint.
 
 For #77 put L(n) = log R(n,n) and f(n) = L(n)/n. The limit of
 R(n,n)^(1/n) exists if and only if f(2^j) converges and, for every
@@ -3319,3 +3328,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Drops.existence
 #print axioms RamseyGaps.Drops.sufficiency
 #print axioms RamseyGaps.Drops.geometric
+#print axioms Bounds627.minimum
+#print axioms Bounds627.product_threshold
+#print axioms Bounds627.dual
+#print axioms Bounds627.greedy
+#print axioms Bounds627.envelope
+#print axioms Bounds627.gap_sum
+#print axioms Bounds627.gap_summable
+#print axioms Bounds627.gap_total
+#print axioms Bounds627.gap_cutoff
