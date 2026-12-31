@@ -264,9 +264,19 @@ import ErdosGraph3.HyperRamseyFactorials
 import ErdosGraph3.HyperRamseyCorrection
 import ErdosGraph3.HyperRamseyTen
 import ErdosGraph3.HyperRamseySecond
+import ErdosGraph3.HyperRamseyPrice
+import ErdosGraph3.HyperRamseyProfile
+import ErdosGraph3.HyperRamseyVary
+import ErdosGraph3.HyperRamseyAsymptotic
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564, allow the uniformity r(k) to vary. On dividing by
+k times 2^(choose(k,r)/(k-r)), every limiting density x < 1 admits
+the lower coefficient (1-x) exp(-H(x)/(1-x))/e up to an arbitrary
+positive loss. This gives 1/e for all positive sublinear uniformities.
+For triples the coefficient on the k times 2^(k²/6) scale is 2^(1/3)/e.
 
 For #562, #564 and #1029, prove the lopsided local lemma by a switching
 injection. Splitting the two constant assignments saves a factor of two
@@ -3443,3 +3453,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.explicit
 #print axioms Bounds562.graph_second
 #print axioms Bounds562.triple_second
+#print axioms Bounds562.density_bound
+#print axioms Bounds562.varying
+#print axioms Bounds562.sublinear
+#print axioms Bounds562.fixed
+#print axioms Bounds562.triple_scale
+#print axioms Bounds562.log_triples
