@@ -186,9 +186,20 @@ import ErdosGraph3.CubeMinusEdgeLimit
 import ErdosGraph3.CrownSteps
 import ErdosGraph3.CubeFibresLower
 import ErdosGraph3.CrownSecondary
+import ErdosGraph3.CubeFibresLimitations
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+576. Within the mixed lifts the two terms are sharp up to
+an explicit linear remainder. For a q²-regular base relation
+on q⁴ points, assume at most one common neighbour for distinct
+points and none for distinct points within each of q² classes.
+The number I of ordered incidences in any set S satisfies
+(q+1)|S|² ≤ q⁴|S|+q³I. The selected bands attain equality
+and maximize the lifted edge count among all selections of
+that size for this base. The bound for an arbitrary selection
+is c N √N + d N √(√N) + N/256, with d = Bounds576.nextTerm.
 
 766. The full-cube construction also bounds the eight-vertex
 twelve-edge minimum from below, including the positive secondary
@@ -2472,3 +2483,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Crown.numerical
 #print axioms Bounds766.Crown.erdos_766_twelve_second
 #print axioms Bounds766.Crown.numerical_second
+#print axioms Bounds576.mixing
+#print axioms Bounds576.band_equality
+#print axioms Bounds576.band_min
+#print axioms Bounds576.band_best
+#print axioms Bounds576.main_envelope
+#print axioms Bounds576.second_envelope
+#print axioms Bounds576.lift_envelope
