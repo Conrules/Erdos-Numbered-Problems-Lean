@@ -232,9 +232,17 @@ import ErdosGraph3.GapBlockShares
 import ErdosGraph3.BicliqueSizeUpper
 import ErdosGraph3.BicliqueLowerLimit
 import ErdosGraph3.SkewProfileLower
+import ErdosGraph3.SkewRampDual
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #563, every 0 < c < 4/3 satisfies (1−2α)² F(n,α) > c log n
+for all α sufficiently close to 1/2 from below and all sufficiently
+large n depending on α. The tolerances vary linearly with the number
+of groups remaining. For any finite list satisfying the hypotheses
+of Profile.closed, the coefficient after this normalization is < 4/3.
+This last inequality applies only to this particular lower bound.
 
 For #563 take 0 < α < 1/2. Write I(p) = log 2 − H(p), where
 H is binary entropy in natural units. Then F(n,α) > c log n
@@ -3251,3 +3259,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds563.Profile.two
 #print axioms Bounds563.Profile.lower
 #print axioms Bounds563.Profile.strict
+#print axioms Bounds563.Taylor.quadratic
+#print axioms Bounds563.Taylor.envelope
+#print axioms Bounds563.Ramp.lower
+#print axioms Bounds563.Ramp.near_half
+#print axioms Bounds563.Ramp.ceiling
