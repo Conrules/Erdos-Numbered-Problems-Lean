@@ -204,9 +204,23 @@ import ErdosGraph3.ShadowComponentTransfer
 import ErdosGraph3.ConfigAnswer
 import ErdosGraph3.ConfigSampleBES
 import ErdosGraph3.ConfigLinkQuantitative
+import ErdosGraph3.PartiteAnswer
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #1158 let K_t(r) denote the complete t-partite t-graph
+with r vertices in each part. The configuration argument gives
+the lower bound Ω(n^(t−t(r−1)/(r^t−1)) (log n)^(1/(r^t−1))).
+The conjectured exponent t−r^(1−t) is larger. At that scale
+we prove an upper bound with coefficient at most
+
+    (1 + r/n^(1/r)) / t!     for n ≥ 2^r, t,r ≥ 2.
+
+The proof starts at uniformity two with the rectangular
+matrix induction of Nikiforov. The normalized common-link
+recurrence keeps the leading coefficient 1/t!. We also keep
+an integer family of bounds involving the smaller order n−r.
 
 For #1157 we have a lossless finite comparison for every
 d ≥ 0, 2 ≤ u ≤ v and n ≥ ds+v,
@@ -2787,3 +2801,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1157.Links.reduction
 #print axioms Bounds1157.Links.general_bound
 #print axioms Bounds1157.Links.small_counts
+#print axioms Bounds1158.compare
+#print axioms Bounds1158.log_lower
+#print axioms Bounds1158.gain
+#print axioms Bounds1158.extend_box
+#print axioms Bounds1158.discrete
+#print axioms Bounds1158.general_moment
+#print axioms Bounds1158.recurrence
+#print axioms Bounds1158.normalize
+#print axioms Bounds1158.Matrix.Free.bound
+#print axioms Bounds1158.Matrix.balanced
+#print axioms Bounds1158.two
+#print axioms Bounds1158.finite
+#print axioms Bounds1158.upper
+#print axioms Bounds1158.uniform_upper
