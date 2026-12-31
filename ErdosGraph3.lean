@@ -211,9 +211,20 @@ import ErdosGraph3.BalancedCubicBound
 import ErdosGraph3.BalancedCubicRange
 import ErdosGraph3.BalancedSecondAsymptotic
 import ErdosGraph3.PartiteSecondAnswer
+import ErdosGraph3.ConfigVolumeIntervals
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #1157 let B(r,v)=q^(r−k)(q+1)^k, where v=rq+k
+and 0 ≤ k < r. For r ≥ 2 we prove the dense threshold
+exactly. The configuration extremal number ex(n,r,v,s)
+is o(n^r) if and only if s ≤ B(r,v). In this case we give
+a polynomial saving, while otherwise at least B(r,n)
+edges are possible. The threshold for fixed s is the
+least v with B(r,v) ≥ s. For instance, when 2^k < s ≤ 2^(k+1)
+and k < r it equals r+k+1. This concerns exponent r.
+The Brown–Erdős–Sós variant asks about smaller exponents.
 
 For #1158 put T = t−1/r^(t−1) and x = n^(1/r).
 The new graph estimate gives, uniformly in t ≥ 2,
@@ -2908,3 +2919,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1158.Second.all_sizes
 #print axioms Bounds1158.Second.larger_r
 #print axioms Bounds1158.Second.uniform_second
+#print axioms Bounds1157.Volume.balanced_lower
+#print axioms Bounds1157.Volume.power_upper
+#print axioms Bounds1157.Volume.criterion
+#print axioms Bounds1157.Volume.exact_threshold
+#print axioms Bounds1157.Volume.powers_of_two
