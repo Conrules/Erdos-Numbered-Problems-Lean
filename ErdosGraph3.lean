@@ -206,9 +206,19 @@ import ErdosGraph3.ConfigSampleBES
 import ErdosGraph3.ConfigLinkQuantitative
 import ErdosGraph3.PartiteAnswer
 import ErdosGraph3.BalancedTwo
+import ErdosGraph3.NormPairThree
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For r=3 the quadratic norm graph of Alon, Rónyai
+and Szabó supplies the lower bound. The proof includes
+the two-solution calculation, passage to a simple graph
+and removal of the diagonal. For prime p there are
+p²(p−1) vertices and at least (p⁵−p⁴−p³+1)/2 edges.
+Padding gives the limiting coefficient 1/2 for all
+orders, settling the r=3 instance of #714 and the
+(t,r)=(2,3) instance of #1158.
 
 For #714 we show that the Mathlib extremal number for
 K_{r,r} agrees with the t=2 box number of #1158. Thus
@@ -2832,3 +2842,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds714.limit_two
 #print axioms Bounds714.erdos_714_two
 #print axioms Bounds714.erdos_1158_two_two
+#print axioms Bounds714.Norm.prime_case
+#print axioms Bounds714.Norm.limit_three
+#print axioms Bounds714.Norm.erdos_714_three
+#print axioms Bounds714.Norm.erdos_1158_two_three
