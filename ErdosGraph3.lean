@@ -240,9 +240,19 @@ import ErdosGraph3.RamseyDropsSufficient
 import ErdosGraph3.RatioColorSeries
 import ErdosGraph3.RatioScaleExistence
 import ErdosGraph3.RatioPascalWindow
+import ErdosGraph3.RatioAreaLink
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #77 and #627, sample ordered pairs 1 ≤ s,t ≤ N. Count a pair if
+log R(s+1,t+1) > H(k)+εk for some k with st ≤ k². Suppose H grows
+by at most 4 per step. Density zero at every ε > 0 is equivalent to
+log P(k) ≤ H(k)+o(k) in the one-sided sense of Area.Uniform.
+With H(k) = log R(k,k), this criterion makes the limit existence
+questions equivalent, and is necessary for the matching values.
+With H(k) = log P(3k)/3, it is equivalent to existence in #627
+when combined with convergence of log P(k)/k along powers of two.
 
 For #627 the product threshold satisfies P(k+1) ≤ 42 P(k) for
 every nonnegative k. The proof uses Pascal recursion inside two
@@ -3363,3 +3373,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds627.Pascal.ratio
 #print axioms Bounds627.Pascal.log_increment
 #print axioms Bounds627.Pascal.window
+#print axioms Bounds627.Area.many
+#print axioms Bounds627.Area.criterion
+#print axioms Bounds627.Area.erdos627_iff
+#print axioms Bounds627.Area.comparison
+#print axioms Bounds627.Area.matching
+#print axioms Bounds627.Area.necessary
+#print axioms Bounds627.Area.link
