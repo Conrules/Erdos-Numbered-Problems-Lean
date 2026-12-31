@@ -201,9 +201,19 @@ import ErdosGraph3.ShadowTrimGeneral
 import ErdosGraph3.ShadowAngleGeneral
 import ErdosGraph3.ShadowOneJoint
 import ErdosGraph3.ShadowComponentTransfer
+import ErdosGraph3.ConfigAnswer
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157 and 1178.
+
+For #1157 let ex(n,r,v,s) forbid s edges on v vertices.
+For r,s ≥ 2 and every v > (r−1)s, put h = r−1, a = v−hs
+and write s−1 = da+b with 0 ≤ b < a. For every n ≥ v,
+the answer is max(s−1, ⌊(dn+b)/(hd+1)⌋). The proof
+partitions the edges using families admitting all smaller
+sizes at a given vertex budget. Disjoint stars with
+unequal numbers of edges attain the bound. For n < v
+the convention with exact v-sets gives n choose r.
 
 For #1178, join hyperedges with at least two common
 points. Only o(n²) edges lie in components of size
@@ -2723,3 +2733,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Components.linearize
 #print axioms Bounds1178.Components.ruzsa_szemeredi
 #print axioms Bounds1178.Components.up_to_six
+#print axioms Bounds1157.upper_bound
+#print axioms Bounds1157.build
+#print axioms Bounds1157.exact_quotient
+#print axioms Bounds1157.long_range
+#print axioms Bounds1157.nineteen_eight
