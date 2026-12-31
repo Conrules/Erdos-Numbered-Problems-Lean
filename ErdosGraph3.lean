@@ -197,9 +197,21 @@ import ErdosGraph3.ShadowUpper
 import ErdosGraph3.ShadowUniformUpper
 import ErdosGraph3.ShadowCliqueScale
 import ErdosGraph3.ShadowManyUpper
+import ErdosGraph3.ShadowTrimGeneral
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 no linearity hypothesis is needed for the
+O(k/r⁴) density bound when k = o(r). For k ≥ 4 put
+d = ⌊(k−1)/4⌋. After deleting at most (k−1)² n edges,
+Hall's theorem lets us shrink all remaining edges by
+d vertices, keeping distinct edges and the same
+avoidance condition at uniformity r−d ≥ 2. Thus for
+r ≥ d+3 the coefficient is at most (k−3)C(r−d), with
+C(s) = (3s−5)/(2s²(s−1)²(s−2)). For fixed k the
+upper bound on the scaled density r⁴|H|/n² is
+3(k−3)/2 + o(1), first sending n and then r to infinity.
 
 For #1178 with k ≥ 4 prescribed edges, a linear r-graph
 avoiding k edges on at most k(r−2)+3 vertices has at most
@@ -2648,3 +2660,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Many.basic_cap
 #print axioms Bounds1178.Many.linear_upper
 #print axioms Bounds1178.Many.beats_counting
+#print axioms Bounds1178.Trim.prune
+#print axioms Bounds1178.Trim.allocate
+#print axioms Bounds1178.Trim.reduce
+#print axioms Bounds1178.Trim.upper
+#print axioms Bounds1178.Trim.uniform_bound
+#print axioms Bounds1178.Trim.varying_k
+#print axioms Bounds1178.Trim.large_r
