@@ -241,9 +241,17 @@ import ErdosGraph3.RatioColorSeries
 import ErdosGraph3.RatioScaleExistence
 import ErdosGraph3.RatioPascalWindow
 import ErdosGraph3.RatioAreaLink
+import ErdosGraph3.RatioShiftConditional
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Assume log₂ R(k,k)/k tends to ℓ. The limit in #627 equals ℓ²
+if and only if the following holds for every ε > 0. Among ordered
+pairs 2 ≤ i,j ≤ N+1, the fraction admitting some k with ij ≤ k²
+and R(i,j) > exp(εk) R(k,k) tends to zero. Thus the conditional
+theorem of Araujo, Filipe and Miyazaki also follows if the exact
+Ramsey comparison holds outside a set of planar density zero.
 
 For #77 and #627, sample ordered pairs 1 ≤ s,t ≤ N. Count a pair if
 log R(s+1,t+1) > H(k)+εk for some k with st ≤ k². Suppose H grows
@@ -3380,3 +3388,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds627.Area.matching
 #print axioms Bounds627.Area.necessary
 #print axioms Bounds627.Area.link
+#print axioms Bounds627.Shift.equivalent
+#print axioms Bounds627.Shift.compatible
+#print axioms Bounds627.Shift.conditional_sparse
+#print axioms Bounds627.Shift.conditional_density
+#print axioms Bounds627.Shift.conditional
