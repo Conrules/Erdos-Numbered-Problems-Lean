@@ -203,9 +203,25 @@ import ErdosGraph3.ShadowOneJoint
 import ErdosGraph3.ShadowComponentTransfer
 import ErdosGraph3.ConfigAnswer
 import ErdosGraph3.ConfigSampleBES
+import ErdosGraph3.ConfigLinkQuantitative
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157 and 1178.
+
+For #1157 we have a lossless finite comparison for every
+d ≥ 0, 2 ≤ u ≤ v and n ≥ ds+v,
+
+    ex(n,d+u,ds+v,s) ≤ ex(n,u,v,s).
+
+The argument uses minimal Hall obstructions, iterated
+Kruskal–Katona and replacement inside a maximal block.
+Combining this with all (t−2)-vertex links removes the
+extra factor in Proposition 1.2 of arXiv:1912.08834 in
+the range n ≥ (r−t)s+t+d. The right hand side uses
+n−t+2 vertices. We also formalize the equivalence of the
+triple case of #1178 with the general threshold conjecture
+at each fixed s, the exact three-edge result for 2 ≤ t < r
+and quantitative upper bounds for higher exponents.
 
 For #1157 the exact formula meets a superlinear regime
 at v = (r−1)s. The rank argument gives a factor
@@ -2757,3 +2773,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1157.Sample.linear_threshold
 #print axioms Bounds1157.Sample.erdos_1178_lower
 #print axioms Bounds1157.Sample.erdos_1178_three
+#print axioms Bounds1157.Links.choose
+#print axioms Bounds1157.Links.three_threshold
+#print axioms Bounds1157.Links.assign
+#print axioms Bounds1157.Links.Deficit.connected
+#print axioms Bounds1157.Links.Deficit.incidence
+#print axioms Bounds1157.Links.Deficit.reach
+#print axioms Bounds1157.Links.Block.no_deficit
+#print axioms Bounds1157.Links.replace_edges
+#print axioms Bounds1157.Links.lossless
+#print axioms Bounds1157.Links.triples_finite
+#print axioms Bounds1157.Links.threshold_iff
+#print axioms Bounds1157.Links.reduction
+#print axioms Bounds1157.Links.general_bound
+#print axioms Bounds1157.Links.small_counts
