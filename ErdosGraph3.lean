@@ -192,9 +192,17 @@ import ErdosGraph3.CubeHostSharp
 import ErdosGraph3.RainbowSquareUpper
 import ErdosGraph3.RainbowCutQuarter
 import ErdosGraph3.RainbowAPPower
+import ErdosGraph3.ShadowTransfer
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 in the (7,4) case, after at most n/2 deletions
+the triples are linear. Their shadow, coloured by the
+unique completing vertex, is proper and every four-cycle
+is rainbow. Thus any (7,4)-free family of m triples yields
+an instance of #810 with at least 3m−3n/2 edges. A uniform
+o(n²) bound in #810 would imply the (7,4) conjecture.
 
 For #810 the lower bound uses any four-term progression-free
 set on ceil(n/2) integers. With r = r₄(n) we obtain
@@ -2566,3 +2574,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds810.AP.lower
 #print axioms Bounds810.AP.behrend
 #print axioms Bounds810.AP.near_quadratic
+#print axioms Bounds1178.linearize
+#print axioms Bounds1178.latin
+#print axioms Bounds1178.edge_count
+#print axioms Bounds1178.transfer
+#print axioms Bounds1178.dense
+#print axioms Bounds1178.implication
