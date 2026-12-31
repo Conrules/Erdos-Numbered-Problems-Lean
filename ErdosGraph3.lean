@@ -189,9 +189,21 @@ import ErdosGraph3.CrownSecondary
 import ErdosGraph3.CubeFibresLimitations
 import ErdosGraph3.CubeHostEnvelope
 import ErdosGraph3.CubeHostSharp
+import ErdosGraph3.RainbowSquareUpper
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 810. For large n any n-vertex graph with an
+n-colouring making every four-cycle rainbow has fewer
+than 5833 n² / 20000 edges. First remove o(n²) edges to
+obtain a proper colouring, by encoding repeated incidences
+as edge-disjoint triangles. A recursion on partial Latin
+rectangles improves an upper density bound at side sum t
+times the palette size to a denominator 1+t/2−t²/12,
+for 0≤t≤1, up to a uniform additive error o(n²). Keeping
+the shapes of the last rectangles gives the stated bound.
+The existence of a fixed positive density remains open.
 
 Problem 576. The mixed construction is optimal even if every
 edge may be changed within the prescribed support. Let R be
@@ -2515,3 +2527,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds576.Host.strict
 #print axioms Bounds576.Host.band_optimal
 #print axioms Bounds576.Host.host_envelope
+#print axioms Bounds810.bad_bound
+#print axioms Bounds810.clean_cost
+#print axioms Bounds810.quadratic
+#print axioms Bounds810.latin_density
+#print axioms Bounds810.erdos_810_upper
+#print axioms Bounds810.density_restriction
