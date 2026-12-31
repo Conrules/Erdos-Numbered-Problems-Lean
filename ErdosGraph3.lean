@@ -193,9 +193,18 @@ import ErdosGraph3.RainbowSquareUpper
 import ErdosGraph3.RainbowCutQuarter
 import ErdosGraph3.RainbowAPPower
 import ErdosGraph3.ShadowTransfer
+import ErdosGraph3.ShadowUpper
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+A finite proof of the Wu–Peng coefficient for #1178 gives
+|H| ≤ (1/18+ε)n² in the (7,4) case. It combines the #810
+rectangle bound with a signed Goodman inequality using t²
+row samples. A one-sided cut error L costs at most
+(3^(t²)+1)nL + n³/t in the signed triangle sum. Both
+degree variance about (n+2)/3 and total link deficit
+must be small near equality in a linear system.
 
 For #1178 in the (7,4) case, after at most n/2 deletions
 the triples are linear. Their shadow, coloured by the
@@ -2580,3 +2589,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.transfer
 #print axioms Bounds1178.dense
 #print axioms Bounds1178.implication
+#print axioms Bounds1178.triangle_cap
+#print axioms Bounds1178.Goodman.signed
+#print axioms Bounds1178.Goodman.balance
+#print axioms Bounds1178.explicit_bound
+#print axioms Bounds1178.stability
+#print axioms Bounds1178.upper
+#print axioms Bounds1178.near_equality
