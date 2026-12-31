@@ -210,9 +210,18 @@ import ErdosGraph3.NormPairThree
 import ErdosGraph3.BalancedCubicBound
 import ErdosGraph3.BalancedCubicRange
 import ErdosGraph3.BalancedSecondAsymptotic
+import ErdosGraph3.PartiteSecondAnswer
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #1158 put T = t−1/r^(t−1) and x = n^(1/r).
+The new graph estimate gives, uniformly in t ≥ 2,
+  t! ex_t(n,K_t(r)) ≤ n^T [1 + (r−1)/(2r^(t−2)x) + R].
+The remainder R is bounded above by C(r)/x² if r ≥ 3
+and by 2/x^(3/2) if r = 2. The proof includes explicit
+bounds valid at every positive order. In particular the
+threshold for replacing R by ε/x is independent of t.
 
 For every r ≥ 3 and x = n^(1/r) ≥ 4r² we prove
   2 ex(n,K_{r,r}) ≤ n^(2−1/r) + (r−1)n^(2−2/r)/2
@@ -2894,3 +2903,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds714.Second.box
 #print axioms Bounds714.Second.graph
 #print axioms Bounds714.Second.asymptotic_graph
+#print axioms Bounds1158.Second.square_two
+#print axioms Bounds1158.Second.finite_upper
+#print axioms Bounds1158.Second.all_sizes
+#print axioms Bounds1158.Second.larger_r
+#print axioms Bounds1158.Second.uniform_second
