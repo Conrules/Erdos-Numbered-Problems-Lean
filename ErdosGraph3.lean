@@ -217,9 +217,16 @@ import ErdosGraph3.EvenParabolaResults
 import ErdosGraph3.EvenTwistResults
 import ErdosGraph3.EvenCliqueLinear
 import ErdosGraph3.EvenRamseyLimit
+import ErdosGraph3.EvenSplitLower
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #555, write W(α) = (2^α−1)^(1/α). At every large k we
+obtain R_k(C₆) > c k^(3/2) for each fixed c < W(2/3), and
+R_k(C₈), R_k(C₁₀) > c k^(5/4) for each fixed c < W(4/5).
+The construction uses binary splitting. We keep the finite
+recurrences and the constants from the geometric series.
 
 For #555 write ramsey d k for R_k(C_{2d}), d ≥ 2.
 The numerical threshold exists, and the modular adjacency
@@ -3018,3 +3025,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.admits_iff
 #print axioms Bounds555.interval
 #print axioms Bounds555.square_limit
+#print axioms Bounds555.six_family
+#print axioms Bounds555.eight_family
+#print axioms Bounds555.ten_family
+#print axioms Bounds555.ScaleFamily.cost
+#print axioms Bounds555.ScaleFamily.lower
+#print axioms Bounds555.six
+#print axioms Bounds555.eight
+#print axioms Bounds555.ten
