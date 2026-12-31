@@ -222,9 +222,19 @@ import ErdosGraph3.EvenPolarityOften
 import ErdosGraph3.EvenReeOften
 import ErdosGraph3.EvenStarNumeric
 import ErdosGraph3.EvenBridgeLower
+import ErdosGraph3.PlaneRepairApproximate
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158, 1159 and 1178.
+
+For #1159, let n=q+1 denote the line size in a plane of
+order q. For any fixed integer d≥3, the original question
+is equivalent to asking for bounded intersections while
+allowing m missed lines with m^d n² ≤ n^d. Such a set
+can be extended to hit all lines by adding at most d points
+per line. The repair works for any linear family of at most
+n² blocks of size n and has a finite exponential bound for
+arbitrary m. The constant-bound question remains open.
 
 For #555 and C₆ we bridge the gaps between the polarity
 orders B = 2^(6i+3) using unequal splits and the cloned
@@ -3085,3 +3095,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds555.Bridge.step
 #print axioms Bounds555.Bridge.budget
 #print axioms Bounds555.Bridge.six
+#print axioms Bounds1159.Family.repair
+#print axioms Bounds1159.Family.upgrade
+#print axioms Bounds1159.projective
+#print axioms Bounds1159.question_iff
