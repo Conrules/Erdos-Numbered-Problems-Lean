@@ -242,9 +242,22 @@ import ErdosGraph3.RatioScaleExistence
 import ErdosGraph3.RatioPascalWindow
 import ErdosGraph3.RatioAreaLink
 import ErdosGraph3.RatioShiftConditional
+import ErdosGraph3.HyperRamseyBase
+import ErdosGraph3.HyperRamseyBlocks
+import ErdosGraph3.HyperRamseyLocal
+import ErdosGraph3.HyperRamseyAvoid
+import ErdosGraph3.HyperRamseyCentered
+import ErdosGraph3.HyperRamseyLog
+import ErdosGraph3.HyperRamseyFinite
+import ErdosGraph3.HyperRamseyTriples
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564, give a two-colour local lemma for arbitrary uniformity.
+The finite lower bound keeps the midpoint shift of the falling factorial
+and Stirling's logarithmic correction. For triples the exponent is (k²+2)/6.
+This is still far below a doubly exponential lower bound.
 
 Assume log₂ R(k,k)/k tends to ℓ. The limit in #627 equals ℓ²
 if and only if the following holds for every ε > 0. Among ordered
@@ -3393,3 +3406,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds627.Shift.conditional_sparse
 #print axioms Bounds627.Shift.conditional_density
 #print axioms Bounds627.Shift.conditional
+#print axioms Bounds562.realizes
+#print axioms Bounds562.local_coloring
+#print axioms Bounds562.spencer
+#print axioms Bounds562.centered
+#print axioms Bounds562.uniform
+#print axioms Bounds562.triples
