@@ -235,9 +235,17 @@ import ErdosGraph3.SkewProfileLower
 import ErdosGraph3.SkewRampDual
 import ErdosGraph3.SkewBalanceFinite
 import ErdosGraph3.SkewUpperInterval
+import ErdosGraph3.RamseyInverseEndpoint
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+The α = 0 case of #563 is equivalent to existence in #77.
+For each c > 0 the limit of F(n,0)/log n is c if and only if
+the limit of R(k,k)^(1/k) is exp(1/c). At any 0 ≤ α < 1/2
+the analogous equivalence uses the first graph order where
+the strict density test at size k is impossible. The proof allows
+jumps in both thresholds and gives no value for the open limit.
 
 For #563, fix 0 ≤ α < 1/2. Set A = 2/(log 2 − H(α)), x = log n
 and L = log(Ax). For all sufficiently large n the threshold is at most
@@ -3287,3 +3295,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds563.Upper.rounded
 #print axioms Bounds563.Upper.second_order
 #print axioms Bounds563.Upper.interval
+#print axioms Bounds563.Inverse.dual_zero
+#print axioms Bounds563.Inverse.inverse
+#print axioms RamseyGaps.Inverse.Dual.root
+#print axioms RamseyGaps.Inverse.log_lower
+#print axioms RamseyGaps.Inverse.limits
+#print axioms RamseyGaps.Inverse.erdos77_iff_zero
+#print axioms RamseyGaps.Inverse.value
