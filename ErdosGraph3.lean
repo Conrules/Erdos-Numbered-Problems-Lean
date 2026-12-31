@@ -250,9 +250,29 @@ import ErdosGraph3.HyperRamseyCentered
 import ErdosGraph3.HyperRamseyLog
 import ErdosGraph3.HyperRamseyFinite
 import ErdosGraph3.HyperRamseyTriples
+import ErdosGraph3.LopsidedSwitch
+import ErdosGraph3.LopsidedCount
+import ErdosGraph3.LopsidedInduction
+import ErdosGraph3.LopsidedExistence
+import ErdosGraph3.LopsidedDegree
+import ErdosGraph3.LopsidedBlocks
+import ErdosGraph3.HyperRamseyLopsided
+import ErdosGraph3.HyperRamseyRoot
+import ErdosGraph3.HyperRamseySharp
+import ErdosGraph3.HyperRamseyGraph
+import ErdosGraph3.HyperRamseyFactorials
+import ErdosGraph3.HyperRamseyCorrection
+import ErdosGraph3.HyperRamseyTen
+import ErdosGraph3.HyperRamseySecond
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562, #564 and #1029, prove the lopsided local lemma by a switching
+injection. Splitting the two constant assignments saves a factor of two
+in the finite criterion. For k ≥ 10 this gives explicit corrections with
+log 4 for graphs and log 12 for triples, and a midpoint shift in both.
+The graph and uniformity-two Ramsey numbers agree on positive targets.
 
 For #562 and #564, give a two-colour local lemma for arbitrary uniformity.
 The finite lower bound keeps the midpoint shift of the falling factorial
@@ -3412,3 +3432,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.centered
 #print axioms Bounds562.uniform
 #print axioms Bounds562.triples
+#print axioms RamseyGaps.Lopsided.encoding
+#print axioms RamseyGaps.Lopsided.reserve
+#print axioms RamseyGaps.Lopsided.coloring
+#print axioms RamseyGaps.Lopsided.blocks
+#print axioms Bounds562.lopsided
+#print axioms Bounds562.sharp
+#print axioms Bounds562.improved
+#print axioms Bounds562.graph_eq
+#print axioms Bounds562.explicit
+#print axioms Bounds562.graph_second
+#print axioms Bounds562.triple_second
