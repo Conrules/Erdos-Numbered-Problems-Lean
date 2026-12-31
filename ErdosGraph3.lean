@@ -223,9 +223,21 @@ import ErdosGraph3.EvenReeOften
 import ErdosGraph3.EvenStarNumeric
 import ErdosGraph3.EvenBridgeLower
 import ErdosGraph3.PlaneRepairApproximate
+import ErdosGraph3.PlaneLogInteger
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158, 1159 and 1178.
+
+For #1159 we prove the following logarithmic upper bound.
+For each c>exp(1) and every sufficiently large q there is
+an integer k < c log q such that every projective plane of
+order q has a set meeting every line in at least one and
+strictly fewer than k points. A more general theorem applies
+to n-uniform linear families with at most n² blocks.
+Delete points on overfull blocks and bound the probability
+of uncovering another block using simultaneous incidences.
+The remaining misses can be repaired at lower order cost.
+This does not settle the absolute constant question.
 
 For #1159, let n=q+1 denote the line size in a plane of
 order q. For any fixed integer d≥3, the original question
@@ -3099,3 +3111,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1159.Family.upgrade
 #print axioms Bounds1159.projective
 #print axioms Bounds1159.question_iff
+#print axioms Bounds1159.Sample.exponential
+#print axioms Bounds1159.Family.one_group
+#print axioms Bounds1159.Family.thinning
+#print axioms Bounds1159.uniform
+#print axioms Bounds1159.erdos_1159_log
+#print axioms Bounds1159.integer_bound
