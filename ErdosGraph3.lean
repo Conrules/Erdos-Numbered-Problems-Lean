@@ -191,9 +191,17 @@ import ErdosGraph3.CubeHostEnvelope
 import ErdosGraph3.CubeHostSharp
 import ErdosGraph3.RainbowSquareUpper
 import ErdosGraph3.RainbowCutQuarter
+import ErdosGraph3.RainbowAPPower
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013 and 1104.
+
+For #810 the lower bound uses any four-term progression-free
+set on ceil(n/2) integers. With r = r₄(n) we obtain
+16|E|+4 ≥ 2(n−1)r+r² and a proper colouring with at
+most n colours. In particular, for every ε>0 and every
+sufficiently large n there is an example with n^(2−ε)
+or more edges, via Behrend's bound.
 
 Problem 810. The sharper bound is (1/4+o(1)) n² edges
 for any fixed linear number of colours. In fact every
@@ -2553,3 +2561,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds810.Cuts.linear_palette
 #print axioms Bounds810.Cuts.quarter
 #print axioms Bounds810.Cuts.necessary
+#print axioms Bounds810.AP.from_set
+#print axioms Bounds810.AP.lower_half
+#print axioms Bounds810.AP.lower
+#print axioms Bounds810.AP.behrend
+#print axioms Bounds810.AP.near_quadratic
