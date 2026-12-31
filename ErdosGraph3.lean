@@ -202,9 +202,20 @@ import ErdosGraph3.ShadowAngleGeneral
 import ErdosGraph3.ShadowOneJoint
 import ErdosGraph3.ShadowComponentTransfer
 import ErdosGraph3.ConfigAnswer
+import ErdosGraph3.ConfigSampleBES
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157 and 1178.
+
+For #1157 the exact formula meets a superlinear regime
+at v = (r−1)s. The rank argument gives a factor
+(log n)^(1/(s−1)) over n^((rs−v)/(s−1)) whenever
+s−1 does not divide v−r, with r < v. At integral
+exponents t we construct a family with Ω(n^t) edges
+avoiding all j-edge sets on at most (r−t)j+t vertices
+for 2 ≤ j ≤ s. This gives the full lower inequality
+in #1178. Combining it with the shadow argument recovers
+the classical exact threshold for three edges at every r.
 
 For #1157 let ex(n,r,v,s) forbid s edges on v vertices.
 For r,s ≥ 2 and every v > (r−1)s, put h = r−1, a = v−hs
@@ -2738,3 +2749,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1157.exact_quotient
 #print axioms Bounds1157.long_range
 #print axioms Bounds1157.nineteen_eight
+#print axioms Bounds1157.Sample.nonintegral
+#print axioms Bounds1157.Sample.finite
+#print axioms Bounds1157.Sample.brown_erdos_sos
+#print axioms Bounds1157.Sample.boundary
+#print axioms Bounds1157.Sample.superlinear
+#print axioms Bounds1157.Sample.linear_threshold
+#print axioms Bounds1157.Sample.erdos_1178_lower
+#print axioms Bounds1157.Sample.erdos_1178_three
