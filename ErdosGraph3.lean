@@ -225,9 +225,19 @@ import ErdosGraph3.EvenBridgeLower
 import ErdosGraph3.PlaneRepairApproximate
 import ErdosGraph3.PlaneLogInteger
 import ErdosGraph3.PlaneWeightsInteger
+import ErdosGraph3.GapSpencerLimit
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1029, 1104, 1157, 1158, 1159 and 1178.
+
+For #1029 we formalize the Spencer lower bound and make the
+finite loss explicit. With R(k) the diagonal Ramsey number
+and C = 3 − log 2 − (log (2π))/2, we prove for every k ≥ 6
+  R(k) > 2 + (√2/e) 2^(k/2) (k − (3/2) log k − C).
+The proof counts partial colourings, erases monochromatic
+cliques and uses Stirling's formula. In particular every
+c < √2/e is eventually a lower bound for R(k)/(k 2^(k/2)).
+The question asks for divergence, which remains open.
 
 For #1159 a second argument gives the explicit bound
   1 ≤ |S ∩ l| ≤ e log q − (log log q)/2 + 16
@@ -3137,3 +3147,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1159.Greedy.erdos_1159_explicit
 #print axioms Bounds1159.Greedy.strict_cap
 #print axioms Bounds1159.Greedy.below_e
+#print axioms RamseyGaps.Avoid.small
+#print axioms RamseyGaps.Local.expansion
+#print axioms RamseyGaps.Local.spencer
+#print axioms RamseyGaps.Spencer.explicit
+#print axioms RamseyGaps.Spencer.second_term
+#print axioms RamseyGaps.Spencer.lower
