@@ -199,9 +199,21 @@ import ErdosGraph3.ShadowCliqueScale
 import ErdosGraph3.ShadowManyUpper
 import ErdosGraph3.ShadowTrimGeneral
 import ErdosGraph3.ShadowAngleGeneral
+import ErdosGraph3.ShadowOneJoint
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 the finite projection now costs only one
+vertex per edge for every k. For 2 ≤ s < r there is
+a linear s-uniform system on the same ground set
+satisfying the same avoidance condition at s and
+losing at most (k−1)n/r edges. Combining this with
+the angle bound gives a coefficient at s = r−1
+for arbitrary systems when r ≥ 4. For any ε > 0,
+whenever k and r are both sufficiently large and
+then n is large depending on both, the upper bound
+on r⁴|H|/((k−3)n²) is 1/2+ε.
 
 For #1178 the average number of Berge triangles at an
 ordered intersecting pair of distinct edges can replace
@@ -2688,3 +2700,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Angles.upper
 #print axioms Bounds1178.Angles.large_r
 #print axioms Bounds1178.Angles.five_edges
+#print axioms Bounds1178.Single.clean
+#print axioms Bounds1178.Single.one
+#print axioms Bounds1178.Single.reduce
+#print axioms Bounds1178.Single.transfer
+#print axioms Bounds1178.Single.all_uniformities
+#print axioms Bounds1178.Single.joint
