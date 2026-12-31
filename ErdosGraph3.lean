@@ -198,9 +198,22 @@ import ErdosGraph3.ShadowUniformUpper
 import ErdosGraph3.ShadowCliqueScale
 import ErdosGraph3.ShadowManyUpper
 import ErdosGraph3.ShadowTrimGeneral
+import ErdosGraph3.ShadowAngleGeneral
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 the average number of Berge triangles at an
+ordered intersecting pair of distinct edges can replace
+the pointwise maximum in the aggregate estimate. In a
+linear system the ordered triangle count is at most
+ρ = 3(k−3)/(k−1) times the number of such ordered pairs
+plus O_k(|H|). This gives the coefficient
+(ρ/(s−1)+(k−3)/(2(s−2)))/(s²(s−1)) with s = r for
+linear systems and s = r−⌊(k−1)/4⌋ in general, for
+s ≥ 3. It improves the preceding estimate for every k ≥ 5.
+The scaled coefficient for arbitrary systems is now
+(k−3)/2 + ρ as an upper bound in the iterated limit.
 
 For #1178 no linearity hypothesis is needed for the
 O(k/r⁴) density bound when k = o(r). For k ≥ 4 put
@@ -2667,3 +2680,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Trim.uniform_bound
 #print axioms Bounds1178.Trim.varying_k
 #print axioms Bounds1178.Trim.large_r
+#print axioms Bounds1178.Angles.find_closed
+#print axioms Bounds1178.Angles.amortized
+#print axioms Bounds1178.Angles.estimate
+#print axioms Bounds1178.Angles.strict
+#print axioms Bounds1178.Angles.linear_upper
+#print axioms Bounds1178.Angles.upper
+#print axioms Bounds1178.Angles.large_r
+#print axioms Bounds1178.Angles.five_edges
