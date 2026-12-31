@@ -228,9 +228,20 @@ import ErdosGraph3.PlaneWeightsInteger
 import ErdosGraph3.GapSpencerLimit
 import ErdosGraph3.GapTraceOff
 import ErdosGraph3.GapDensityOften
+import ErdosGraph3.GapBlockShares
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #812(ii), fix d ≥ 2 and 0 ≤ a < (d+2)/2.
+Every sufficiently late interval of d consecutive indices
+contains a j with R(j+1) − R(j) > C j^a, for any fixed C > 0.
+In particular the quadratic jumps in this sense have gaps at
+most three and lower density at least one third. For each
+exponent below two the respective bounds are two and one half.
+We give a finite version via weighted counting of colourings
+and the disjoint union inequality for R(s,k). This is a
+short-interval result. The single-step lower bound is open.
 
 For #812 write R(k) = R(k,k). For every n ≥ 1 more than n/10
 of the indices 1 ≤ k ≤ n satisfy R(k+1) > 1.0276 R(k).
@@ -3175,3 +3186,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Density.erdos_812_positive_share
 #print axioms RamseyGaps.Density.at_endpoint
 #print axioms RamseyGaps.Density.often
+#print axioms RamseyGaps.Biased.off_diagonal
+#print axioms RamseyGaps.Orders.pair_bound
+#print axioms RamseyGaps.Blocks.along
+#print axioms RamseyGaps.Blocks.block
+#print axioms RamseyGaps.Blocks.dense_gaps
+#print axioms RamseyGaps.Blocks.three
+#print axioms RamseyGaps.Blocks.one_third
+#print axioms RamseyGaps.Blocks.one_half
