@@ -229,9 +229,19 @@ import ErdosGraph3.GapSpencerLimit
 import ErdosGraph3.GapTraceOff
 import ErdosGraph3.GapDensityOften
 import ErdosGraph3.GapBlockShares
+import ErdosGraph3.BicliqueSizeUpper
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #560, let S(n) be the size Ramsey number of K(n,n). For n ≥ 4096,
+  S(n) ≤ (e/2) n² 2ⁿ (n − √n/2 + 8 n^(1/4) + 6).
+An explicit complete bipartite host witnesses the estimate.
+Fix n−2 rows of a putative colouring, count shared neighbours
+and bound the number of exceptional rows by a cubic polynomial
+in the inner products of signed vectors. This gives a negative
+second term in the upper bound as n tends to infinity.
+Neither the exact minimum nor a matching lower order is claimed.
 
 For #812(ii), fix d ≥ 2 and 0 ≤ a < (d+2)/2.
 Every sufficiently late interval of d consecutive indices
@@ -3194,3 +3204,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Blocks.three
 #print axioms RamseyGaps.Blocks.one_third
 #print axioms RamseyGaps.Blocks.one_half
+#print axioms Bounds560.Code.packing
+#print axioms Bounds560.Rows.local_bound
+#print axioms Bounds560.Matrix.two_colours
+#print axioms Bounds560.Matrix.square
+#print axioms Bounds560.witness
+#print axioms Bounds560.exact_upper
+#print axioms Bounds560.upper
