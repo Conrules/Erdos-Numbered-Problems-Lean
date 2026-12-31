@@ -205,9 +205,18 @@ import ErdosGraph3.ConfigAnswer
 import ErdosGraph3.ConfigSampleBES
 import ErdosGraph3.ConfigLinkQuantitative
 import ErdosGraph3.PartiteAnswer
+import ErdosGraph3.BalancedTwo
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For #714 we show that the Mathlib extremal number for
+K_{r,r} agrees with the t=2 box number of #1158. Thus
+the exponent 2−2/(r+1) has a logarithmic improvement
+of power 1/(r²−1). The upper estimate has main term
+n^(2−1/r)/2. The classical r=2 case is recovered with
+limiting coefficient 1/2, verifying both questions
+for this special case.
 
 For #1158 let K_t(r) denote the complete t-partite t-graph
 with r vertices in each part. The configuration argument gives
@@ -2815,3 +2824,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1158.finite
 #print axioms Bounds1158.upper
 #print axioms Bounds1158.uniform_upper
+#print axioms Bounds714.equivalent
+#print axioms Bounds714.logarithmic
+#print axioms Bounds714.furedi
+#print axioms Bounds714.Sharp.limit
+#print axioms Bounds714.two_sharp
+#print axioms Bounds714.limit_two
+#print axioms Bounds714.erdos_714_two
+#print axioms Bounds714.erdos_1158_two_two
