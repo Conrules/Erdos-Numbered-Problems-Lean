@@ -233,9 +233,15 @@ import ErdosGraph3.BicliqueSizeUpper
 import ErdosGraph3.BicliqueLowerLimit
 import ErdosGraph3.SkewProfileLower
 import ErdosGraph3.SkewRampDual
+import ErdosGraph3.SkewBalanceFinite
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 555, 558, 560, 563, 567, 568, 572, 576, 600, 609, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #563 write B = binom(m,2), I = log 2 − H(α), with 0 ≤ α ≤ 1/2.
+For m ≥ 3 the inequality 2e B binom(n−2,m−2) ≤ exp(B I)
+implies F(n,α) ≤ m. The proof uses the entropy estimate for both
+tails, a counting form of the local lemma and deletion averaging.
 
 For #563, every 0 < c < 4/3 satisfies (1−2α)² F(n,α) > c log n
 for all α sufficiently close to 1/2 from below and all sufficiently
@@ -3264,3 +3270,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds563.Ramp.lower
 #print axioms Bounds563.Ramp.near_half
 #print axioms Bounds563.Ramp.ceiling
+#print axioms RamseyGaps.Pattern.local_lemma
+#print axioms Bounds563.Tail.local_balance
+#print axioms Bounds563.Balance.exact_size
+#print axioms Bounds563.Balance.finite_upper
