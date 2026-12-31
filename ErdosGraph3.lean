@@ -200,9 +200,20 @@ import ErdosGraph3.ShadowManyUpper
 import ErdosGraph3.ShadowTrimGeneral
 import ErdosGraph3.ShadowAngleGeneral
 import ErdosGraph3.ShadowOneJoint
+import ErdosGraph3.ShadowComponentTransfer
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178, join hyperedges with at least two common
+points. Only o(n²) edges lie in components of size
+at least ⌈k/3⌉. More generally, for m ≤ k ≤ mt a
+representative per component of size at least t
+forms a linear system with the m-edge avoidance
+property. Thus for k = 4, 5, 6 the linear angle
+coefficient applies unchanged at the original r.
+The argument includes the k = 3 removal result for
+all r ≥ 3 via the zero case of the energy bound.
 
 For #1178 the finite projection now costs only one
 vertex per edge for every k. For 2 ≤ s < r there is
@@ -2706,3 +2717,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Single.transfer
 #print axioms Bounds1178.Single.all_uniformities
 #print axioms Bounds1178.Single.joint
+#print axioms Bounds1178.Components.weighted
+#print axioms Bounds1178.Components.large_reduction
+#print axioms Bounds1178.Components.negligible
+#print axioms Bounds1178.Components.linearize
+#print axioms Bounds1178.Components.ruzsa_szemeredi
+#print axioms Bounds1178.Components.up_to_six
