@@ -280,9 +280,29 @@ import ErdosGraph3.ErdosRadoTransfer
 import ErdosGraph3.ErdosRadoMajorant
 import ErdosGraph3.ErdosRadoSlope
 import ErdosGraph3.ErdosRadoAny
+import ErdosGraph3.TreeTripleTree
+import ErdosGraph3.TreeTripleJoin
+import ErdosGraph3.TreeTriplePrune
+import ErdosGraph3.TreeTripleGlue
+import ErdosGraph3.TreeTripleCapacity
+import ErdosGraph3.TreeTripleSplit
+import ErdosGraph3.TreeTripleEnvelope
+import ErdosGraph3.TreeTripleProduct
+import ErdosGraph3.TreeTripleBit
+import ErdosGraph3.TreeTripleCell
+import ErdosGraph3.TreeTripleNode
+import ErdosGraph3.TreeTripleOrdered
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #564, obstruct a class of binary-tree constructions. A crossing
+triple can depend on its two branching nodes and on the side containing
+the close pair, with arbitrary local rules. The product of the red and
+blue capacities is at least twice the height plus two. This includes
+every ordered function of adjacent highest differing bits, even without
+any symmetry or tournament assumption. The restriction on the colouring
+is essential.
 
 Prove the upper half of #562 at every fixed uniformity r ≥ 3 via
 the exact Erdős–Rado sum. For every ε > 0, eventually the (r-1)-fold
@@ -3490,3 +3510,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Rado.necessary
 #print axioms Bounds562.Rado.any_iff
 #print axioms Bounds562.Rado.negative
+#print axioms Bounds564.Tree.prune
+#print axioms Bounds564.Fits.split
+#print axioms Bounds564.Fits.bound
+#print axioms Bounds564.Tree.product
+#print axioms Bounds564.Tree.witness
+#print axioms Bounds564.Cube.LocalRule.tree
+#print axioms Bounds564.Cube.LocalRule.product
+#print axioms Bounds564.Cube.OrderedRule.local_rule
+#print axioms Bounds564.Cube.OrderedRule.witness
