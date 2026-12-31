@@ -187,9 +187,25 @@ import ErdosGraph3.CrownSteps
 import ErdosGraph3.CubeFibresLower
 import ErdosGraph3.CrownSecondary
 import ErdosGraph3.CubeFibresLimitations
+import ErdosGraph3.CubeHostEnvelope
+import ErdosGraph3.CubeHostSharp
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+Problem 576. The mixed construction is optimal even if every
+edge may be changed within the prescribed support. Let R be
+a symmetric relation with at most one common neighbour for
+distinct vertices. Use two or three vertices over each point.
+If each point has at least three off-diagonal neighbours,
+a maximum cube-free graph uses a clique over each loop
+and all edges between related distinct fibres except for
+two deleted edges per triple-triple pair. This is achievable
+for every prescribed selection, with rigidity of the block
+counts at minimum off-diagonal degree four. Degree two
+can fail on nine vertices. At fixed order, a symmetric band
+containing level zero is optimal even over the selection.
+The two-term envelope holds throughout this host family.
 
 576. Within the mixed lifts the two terms are sharp up to
 an explicit linear remainder. For a q²-regular base relation
@@ -2490,3 +2506,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds576.main_envelope
 #print axioms Bounds576.second_envelope
 #print axioms Bounds576.lift_envelope
+#print axioms Bounds576.Host.stability
+#print axioms Bounds576.Host.exact_size
+#print axioms Bounds576.Host.filled_free
+#print axioms Bounds576.Host.optimum
+#print axioms Bounds576.Host.rigid
+#print axioms Bounds576.Host.sharp
+#print axioms Bounds576.Host.strict
+#print axioms Bounds576.Host.band_optimal
+#print axioms Bounds576.Host.host_envelope
