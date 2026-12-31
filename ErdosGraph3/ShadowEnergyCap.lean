@@ -15,37 +15,37 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
-def Uniform (G : SimpleGraph V) (h : ℕ) (ρ L : ℝ) : Prop :=
-  ∀ (D : Finset V) (v : V → ℝ), ∑ x ∈ D, score G h v x ≤ ρ*order V*mass D + L
+def Uniform (G : SimpleGraph V) (h κ : ℕ) (ρ L : ℝ) : Prop :=
+  ∀ (D : Finset V) (v : V → ℝ), ∑ x ∈ D, score G h κ v x ≤ ρ*order V*mass D + L
 
-def Cap (G : SimpleGraph V) (h : ℕ) (ρ L : ℝ) (u : V → ℝ) (C : Finset V)
+def Cap (G : SimpleGraph V) (h κ : ℕ) (ρ L : ℝ) (u : V → ℝ) (C : Finset V)
     (w : V → ℝ) : Prop :=
   ∀ (D : Finset V) (v : V → ℝ), (∀ y ∈ C, v y = u y) →
-    ∑ x ∈ D, (score G h v x + w x) ≤ ρ*order V*mass D + L
+    ∑ x ∈ D, (score G h κ v x + w x) ≤ ρ*order V*mass D + L
 
-lemma Uniform.start (p : Uniform G h ρ L) (u : V → ℝ) :
-    Cap G h ρ L u ∅ (fun _ => 0) := by
+lemma Uniform.start (p : Uniform G h κ ρ L) (u : V → ℝ) :
+    Cap G h κ ρ L u ∅ (fun _ => 0) := by
   intro D v _
   simpa using p D v
 
-def addGain (G : SimpleGraph V) (h : ℕ) (u v w : V → ℝ) (r : ℝ) (S : Finset V)
-    (x : V) := w x + if x ∈ S then gain G h u v r x else 0
+def addGain (G : SimpleGraph V) (h κ : ℕ) (u v w : V → ℝ) (r : ℝ) (S : Finset V)
+    (x : V) := w x + if x ∈ S then gain G h κ u v r x else 0
 
-lemma addGain_sum (a : S ⊆ A) : ∑ x ∈ A, addGain G h u v w r S x =
-    (∑ x ∈ A, w x) + ∑ x ∈ S, gain G h u v r x := by
+lemma addGain_sum (a : S ⊆ A) : ∑ x ∈ A, addGain G h κ u v w r S x =
+    (∑ x ∈ A, w x) + ∑ x ∈ S, gain G h κ u v r x := by
   have d : A.filter (fun x => x ∈ S) = S := by
     ext x
     exact mem_filter.trans ⟨fun t => t.2,fun t => ⟨a t,t⟩⟩
-  rw [show (fun x => addGain G h u v w r S x) =
-      fun x => w x + if x ∈ S then gain G h u v r x else 0 from rfl,
+  rw [show (fun x => addGain G h κ u v w r S x) =
+      fun x => w x + if x ∈ S then gain G h κ u v r x else 0 from rfl,
     sum_add_distrib,← sum_filter,d]
 
-lemma Cap.extend (p : Cap G h ρ L u C w) (d : Disjoint T C)
+lemma Cap.extend (p : Cap G h κ ρ L u C w) (d : Disjoint T C)
     (f : ∀ y ∉ T, v y = 0) (S : Finset V) (r : ℝ) :
-    Cap G h ρ (2*L) u (C ∪ T) (addGain G h u v w r S) := by
+    Cap G h κ ρ (2*L) u (C ∪ T) (addGain G h κ u v w r S) := by
   intro D a m
   have c (y : V) (t : y ∈ C) : a y = u y := m y (mem_union_left _ t)
   have k (y : V) (t : y ∈ C) : changeBy a v r y = u y := by

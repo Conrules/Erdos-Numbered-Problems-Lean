@@ -35,6 +35,7 @@ lemma normalize (p : 1 ≤ h) :
     volume h * coefficient h = Energy.rate h := by
   have t : 0 < (h:ℝ) := by exact_mod_cast (show 0 < h from p)
   unfold volume coefficient Energy.rate
+  rw [Nat.cast_one]
   rw [← mul_div_assoc,mul_one,div_eq_div_iff (by positivity) (by positivity)]
   ring
 
@@ -42,7 +43,7 @@ lemma linear_of_bound (p : 1 ≤ h) (e : 0 < ε)
     {H : Finset (Finset (Fin n))} (a : Free H h) (k : Linear H h)
     (u : weight (graph H).Adj univ univ ≤ (Energy.rate h+ε)*(n:ℝ)^2) :
     (#H:ℝ) ≤ (coefficient h+ε)*(n:ℝ)^2 := by
-  rw [weight_eq a k,← normalize p] at u
+  rw [weight_eq a.shape k,← normalize p] at u
   apply (mul_le_mul_iff_right₀ (volume_pos h)).mp
   refine u.trans ?_
   rw [← mul_assoc,mul_add]

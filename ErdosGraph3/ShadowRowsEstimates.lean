@@ -8,7 +8,7 @@ import ErdosGraph3.ShadowRowsApprox
 The approximation preserves the degree and triangle
 statistics up to δn³ and 2δn³ respectively in the needed
 directions. Its weighted sum of squares costs at most
-1/(2h) times the degree second moment plus δn³.
+κ/(2h) times the degree second moment plus δn³.
 -/
 
 noncomputable section
@@ -18,16 +18,16 @@ open scoped Classical
 
 variable {V X : Type} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
   {L : V → X} {A : Finset V} {W U : V → V → ℝ} {f g : V → ℝ}
-  {h k n : ℕ} {δ ε b : ℝ}
+  {h κ k n : ℕ} {δ ε b : ℝ}
 
-structure Estimates (G : SimpleGraph V) (h : ℕ) (δ : ℝ) (W : V → V → ℝ) : Prop where
+structure Estimates (G : SimpleGraph V) (h κ : ℕ) (δ : ℝ) (W : V → V → ℝ) : Prop where
   linear : moment G ≤ first G W + δ*(order V)^3
-  square : second G W ≤ rate h * moment G + δ*(order V)^3
+  square : second G W ≤ rate h κ * moment G + δ*(order V)^3
   triangle : mixed G W W ≤ triangles G + 2*δ*(order V)^3
 
 theorem estimate_of (p : 0 < δ) (a : 1 < (k:ℝ)*δ^2) (m : 0 < order V)
-    (u : Energy.Uniform G h 0 (δ/2^k * (order V)^2)) :
-    ∃ W : V → V → ℝ, Estimates G h δ W := by
+    (u : Energy.Uniform G h κ 0 (δ/2^k * (order V)^2)) :
+    ∃ W : V → V → ℝ, Estimates G h κ δ W := by
   obtain ⟨X,t,L,b,c⟩ := approximate G p a m
   refine ⟨rows G L,c.first_bound,?_,c.tri (rows_unit G L)⟩
   apply (weighted_rows u (by positivity) L).trans
@@ -39,10 +39,10 @@ theorem estimate_of (p : 0 < δ) (a : 1 < (k:ℝ)*δ^2) (m : 0 < order V)
 
 theorem approximate_system (q : 1 ≤ h) (p : 0 < δ) :
     ∀ᶠ n : ℕ in atTop, ∀ (G : SimpleGraph (Fin n)) (B : Fin n → Fin n → Finset (Fin n)),
-      System G B h → ∃ W, Estimates G h δ W := by
+      System G B h κ → ∃ W, Estimates G h κ δ W := by
   obtain ⟨k,w⟩ := exists_nat_gt (1/δ^2)
   have a := (div_lt_iff₀ (show 0 < δ^2 by positivity)).mp w
-  filter_upwards [all_scores q (show 0 < δ/2^k by positivity),eventually_ge_atTop 1]
+  filter_upwards [all_scores (κ := κ) q (show 0 < δ/2^k by positivity),eventually_ge_atTop 1]
     with n y m
   intro G B u
   have z : order (Fin n) = (n:ℝ) := by simp [order]

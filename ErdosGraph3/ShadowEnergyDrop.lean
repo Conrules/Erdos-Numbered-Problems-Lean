@@ -14,24 +14,24 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
-lemma Uniform.drop (b : System G B h) (p : 1 ≤ h) (a : 0 < r)
+lemma Uniform.drop (b : System G B h κ) (p : 1 ≤ h) (a : 0 < r)
     (d : 0 < δ) (k : ℕ) (w : 1 ≤ k*δ) (s : 2 ≤ r^2*δ*order V)
     (m : 4*(h:ℝ)*r ≤ ρ)
-    (u : Uniform G h (ρ+r^4) (δ/2^k * (order V)^2)) :
-    Uniform G h ρ (δ * (order V)^2) := by
+    (u : Uniform G h κ (ρ+r^4) (δ/2^k * (order V)^2)) :
+    Uniform G h κ ρ (δ * (order V)^2) := by
   intro A v
   have n := order_nn V
   have hA := mass_nn A
   have c : 0 ≤ ρ := (show 0 ≤ 4*(h:ℝ)*r by positivity).trans m
   rcases le_total (mass A) (δ*order V) with t | t
-  · exact (crude G h v A).trans (by
+  · exact (crude G h κ v A).trans (by
       linarith only [mul_le_mul_of_nonneg_left t n,
         show 0 ≤ ρ*order V*mass A by positivity])
-  rcases le_or_gt (∑ x ∈ A, score G h (mean G A) x) (4*(h:ℝ)*r*order V*mass A) with e|e
-  · apply (best G h v A).trans
+  rcases le_or_gt (∑ x ∈ A, score G h κ (mean G A) x) (4*(h:ℝ)*r*order V*mass A) with e|e
+  · apply (best G h κ v A).trans
     exact e.trans ((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right m n) hA).trans
       (le_add_of_nonneg_right (by positivity)))
   have f : 2 ≤ r^2*mass A := by

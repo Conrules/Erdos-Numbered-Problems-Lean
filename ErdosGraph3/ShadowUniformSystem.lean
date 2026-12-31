@@ -27,7 +27,7 @@ lemma Fork.one (s : Fork H i e f) (a : Free H h) (k : Linear H h)
     obtain ⟨t,n⟩ := mem_filter.mp pv
     have dy := (mem_block.mp r).2.1
     have dv := (mem_block.mp t).2.1
-    rw [block_eq a k s.right s.snd q dz] at r t
+    rw [block_eq a.shape k s.right s.snd q dz] at r t
     exact s.unique_end a k p p (mem_sdiff.mp r).1 (mem_sdiff.mp t).1 dx dx dy dv m n
   unfold Energy.joined unitAt
   rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one]
@@ -38,16 +38,16 @@ lemma Fork.empty (s : Fork H i e f) (a : Free H h) (k : Linear H h)
     (t : y ∈ block H i z) (d : (graph H).Adj x y) :
     Energy.joined (graph H) (block H) i z x = 0 := by
   obtain ⟨_,dy,zy,_⟩ := mem_block.mp t
-  rw [block_eq a k s.right s.snd q dz] at t
+  rw [block_eq a.shape k s.right s.snd q dz] at t
   refine sum_eq_zero fun u r => ?_
   have du := (mem_block.mp r).2.1
-  rw [block_eq a k s.left s.fst p dx] at r
+  rw [block_eq a.shape k s.left s.fst p dx] at r
   refine if_neg fun c => zy ?_
   exact s.unique_end a k (mem_sdiff.mp r).1 p q (mem_sdiff.mp t).1 du dx dz dy c.symm d
 
 theorem system (a : Free H h) (k : Linear H h) :
     Energy.System (graph H) (block H) h where
-  degree := block_size a k
+  degree := block_size a.shape k
   swap := swap H
   rotate := rotate H
   cross := by
@@ -56,6 +56,7 @@ theorem system (a : Free H h) (k : Linear H h) :
       rintro rfl
       exact m (mem_block.mpr ⟨dx,dz,d.symm,e,b,ei,p,q⟩)
     have s : Fork H i e f := ⟨b,c,ei,fi,t⟩
+    rw [Nat.cast_one]
     by_cases l : ∃ y ∈ block H i z, (graph H).Adj x y
     · obtain ⟨y,r,w⟩ := l
       rw [s.empty a k p q dx dz r w,add_zero]

@@ -15,7 +15,7 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
 def length (δ : ℝ) : ℕ := ⌈δ⁻¹⌉₊
@@ -27,16 +27,16 @@ def threshold (r : ℝ) : ℕ → ℝ → ℝ
   | 0, _ => 0
   | j+1, δ => max (2/(r^2*δ)) (threshold r j (δ / 2^(length δ)))
 
-theorem contract (b : System G B h) (p : 1 ≤ h) (a : 0 < r)
+theorem contract (b : System G B h κ) (p : 1 ≤ h) (a : 0 < r)
     (j : ℕ) (d : 0 < δ) (m : 4*(h:ℝ)*r ≤ ρ)
     (t : 1 ≤ ρ + j*r^4) (e : threshold r j δ ≤ order V) :
-    Uniform G h ρ (δ * (order V)^2) := by
+    Uniform G h κ ρ (δ * (order V)^2) := by
   induction j generalizing ρ δ with
   | zero =>
     simp only [Nat.cast_zero,zero_mul,add_zero] at t
     intro A v
     have c := mul_nonneg (order_nn V) (mass_nn A)
-    apply (crude G h v A).trans
+    apply (crude G h κ v A).trans
     linarith only [mul_le_mul_of_nonneg_right t c,mul_nonneg d.le (sq_nonneg (order V))]
   | succ j ih =>
     rw [threshold,max_le_iff] at e
@@ -45,9 +45,9 @@ theorem contract (b : System G B h) (p : 1 ≤ h) (a : 0 < r)
     exact ih (by positivity) (m.trans (le_add_of_nonneg_right (by positivity)))
       (by push_cast at t; linarith only [t]) e.2
 
-theorem finite (b : System G B h) (p : 1 ≤ h) (a : 0 < r) (d : 0 < δ)
+theorem finite (b : System G B h κ) (p : 1 ≤ h) (a : 0 < r) (d : 0 < δ)
     (e : threshold r (length (r^4)) δ ≤ order V) :
-    Uniform G h (4*(h:ℝ)*r) (δ * (order V)^2) :=
+    Uniform G h κ (4*(h:ℝ)*r) (δ * (order V)^2) :=
   contract b p a _ d le_rfl ((length_le (by positivity)).trans
     (le_add_of_nonneg_left (by positivity))) e
 

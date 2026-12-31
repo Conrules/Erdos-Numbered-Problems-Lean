@@ -15,7 +15,7 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
 abbrev order (V : Type*) [Fintype V] : ℝ := Fintype.card V
@@ -35,7 +35,7 @@ def times (B : V → V → Finset V) (i : V) (S : Finset V) (y : V) :=
 def support (B : V → V → Finset V) (i : V) (S : Finset V) := S.biUnion (B i)
 
 omit [Fintype V] in
-lemma System.times_le (b : System G B h) (i : V) (S : Finset V) (y : V) :
+lemma System.times_le (b : System G B h κ) (i : V) (S : Finset V) (y : V) :
     times B i S y ≤ h := by
   apply le_trans _ (b.bound i y)
   unfold times mass
@@ -54,7 +54,7 @@ lemma count_weight (B : V → V → Finset V) (i : V) (S : Finset V) (u : V → 
   rw [sum_comm]
   exact sum_congr rfl fun y _ => by rw [← sum_filter,sum_const,nsmul_eq_mul]; rfl
 
-lemma System.exchange (b : System G B h) (x : V) (u : V → ℝ) :
+lemma System.exchange (b : System G B h κ) (x : V) (u : V → ℝ) :
     ∑ i, ∑ y ∈ B i x, u y = ∑ y, h * unitAt G.Adj x y * u y := by
   simp_rw [b.swap _ x]
   rw [count_weight]

@@ -38,7 +38,7 @@ lemma triangle_count (G : SimpleGraph V) :
     ∑ y, unitAt G.Adj x y * (unitAt G.Adj x i * unitAt G.Adj y i))]
   exact sum_congr rfl fun x _ => by simp_rw [mul_sum]; rw [sum_comm]
 
-lemma link_weight (a : Free H h) (k : Linear H h) (i : V) :
+lemma link_weight (a : Shape H h) (k : Linear H h) (i : V) :
     weight (graph H).Adj (nbd (graph H) i) (nbd (graph H) i) =
       ∑ e ∈ links H i, ∑ f ∈ links H i, weight (graph H).Adj (part i e) (part i f) := by
   have u (A : Finset V) : weight (graph H).Adj A (nbd (graph H) i) =

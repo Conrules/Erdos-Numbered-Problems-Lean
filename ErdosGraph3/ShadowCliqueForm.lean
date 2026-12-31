@@ -43,7 +43,7 @@ lemma one_clique (p : #e = h+2) (v : V → ℝ) :
 def form (G : SimpleGraph V) (s : ℝ) (v : V → ℝ) :=
   ∑ p ∈ cells G.Adj univ univ, (s * (v p.1 * v p.2) + (v p.1)^2)
 
-theorem positive (a : Free H h) (k : Linear H h) (v : V → ℝ) :
+theorem positive (a : Shape H h) (k : Linear H h) (v : V → ℝ) :
     0 ≤ form (graph H) (side h) v := by
   rw [form,covered_pairs,sum_biUnion (disjoint_cells a k)]
   refine sum_nonneg fun e p => ?_

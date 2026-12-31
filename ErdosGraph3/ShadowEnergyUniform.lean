@@ -14,37 +14,37 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
 lemma constant_score (G : SimpleGraph V) (h : ℕ) (A : Finset V) :
-    ∑ x ∈ A, score G h (fun _ => rate h) x =
-      rate h * (weight G.Adj A univ - rate h * mass A * order V) := by
+    ∑ x ∈ A, score G h 1 (fun _ => rate h 1) x =
+      rate h 1 * (weight G.Adj A univ - rate h 1 * mass A * order V) := by
   rw [weight_sum]
-  simp only [show 2 * rate h - rate h = rate h by ring,score,entry,degreeIn,
+  simp only [show 2 * rate h 1 - rate h 1 = rate h 1 by ring,score,entry,degreeIn,
     sum_sub_distrib,sum_const,nsmul_eq_mul,card_univ,← mul_sum]
   unfold mass order
   ring
 
-lemma Uniform.linear (q : Uniform G h ρ L) (p : 1 ≤ h) (A : Finset V) :
-    weight G.Adj A univ ≤ rate h * mass A * order V +
+lemma Uniform.linear (q : Uniform G h 1 ρ L) (p : 1 ≤ h) (A : Finset V) :
+    weight G.Adj A univ ≤ rate h 1 * mass A * order V +
       2*h*(ρ*order V*mass A + L) := by
-  have a := q A (fun _ => rate h)
+  have a := q A (fun _ => rate h 1)
   rw [constant_score] at a
   have d := mul_le_mul_of_nonneg_left a (Nat.cast_nonneg h : (0:ℝ) ≤ h)
-  rw [← mul_assoc,rate_mul p] at d
+  rw [← mul_assoc,rate_mul p,Nat.cast_one] at d
   linarith only [d]
 
-lemma Uniform.small (q : Uniform G h ρ (δ*(order V)^2)) (p : 0 ≤ ρ) :
-    Uniform G h 0 ((ρ+δ)*(order V)^2) := by
+lemma Uniform.small (q : Uniform G h κ ρ (δ*(order V)^2)) (p : 0 ≤ ρ) :
+    Uniform G h κ 0 ((ρ+δ)*(order V)^2) := by
   intro A v
   apply (q A v).trans
   have t := mul_le_mul_of_nonneg_left (mass_le A) (mul_nonneg p (order_nn V))
   linarith only [t]
 
-theorem choose_size (h : ℕ) (p : 1 ≤ h) (e : 0 < ε) :
+theorem choose_size (h κ : ℕ) (p : 1 ≤ h) (e : 0 < ε) :
     ∃ N : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (B : V → V → Finset V),
-      N ≤ Fintype.card V → System G B h → Uniform G h 0 (ε*(order V)^2) := by
+      N ≤ Fintype.card V → System G B h κ → Uniform G h κ 0 (ε*(order V)^2) := by
   have hp : 0 < (h:ℝ) := by exact_mod_cast (show 0 < h from p)
   let r := ε/2 / (4*(h:ℝ))
   have a : 0 < r := by unfold r; positivity

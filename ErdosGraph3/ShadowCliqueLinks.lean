@@ -29,7 +29,7 @@ lemma nbd_mass (G : SimpleGraph V) (i : V) : Energy.mass (nbd G i) = deg G i := 
   simp [Energy.mass,deg,nbd,unitAt]
 
 omit [Fintype V] in
-lemma part_size (a : Free H h) (p : e ∈ links H i) :
+lemma part_size (a : Shape H h) (p : e ∈ links H i) :
     Energy.mass (part i e) = side h := by
   obtain ⟨t,r⟩ := mem_filter.mp p
   have m := card_erase_add_one r
@@ -38,7 +38,7 @@ lemma part_size (a : Free H h) (p : e ∈ links H i) :
   exact_mod_cast (show #(e.erase i) = h+1 by omega)
 
 omit [Fintype V] in
-lemma disjoint_parts (a : Free H h) (k : Linear H h) (i : V) :
+lemma disjoint_parts (a : Shape H h) (k : Linear H h) (i : V) :
     (links H i : Set (Finset V)).PairwiseDisjoint (part i) := by
   intro e p f q d
   obtain ⟨t,u⟩ := mem_filter.mp p
@@ -59,7 +59,7 @@ lemma pieces (H : Finset (Finset V)) (i : V) :
     obtain ⟨d,v⟩ := mem_erase.mp n
     exact ⟨d.symm,e,p,u,v⟩
 
-lemma degree_links (a : Free H h) (k : Linear H h) (i : V) :
+lemma degree_links (a : Shape H h) (k : Linear H h) (i : V) :
     deg (graph H) i = side h * Energy.mass (links H i) := by
   rw [← nbd_mass,pieces,Energy.mass,card_biUnion (disjoint_parts a k i),Nat.cast_sum]
   rw [sum_congr rfl (fun _ p => part_size a p)]

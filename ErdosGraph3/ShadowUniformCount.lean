@@ -15,7 +15,7 @@ open scoped Classical
 variable {V : Type*} {H F : Finset (Finset V)} {h n : ℕ}
   {e f g j D : Finset V} {i x y z u v w : V} {ε : ℝ}
 
-lemma disjoint_cells (a : Free H h) (k : Linear H h) :
+lemma disjoint_cells (a : Shape H h) (k : Linear H h) :
     (H : Set (Finset V)).PairwiseDisjoint offDiag := by
   intro e p f q d
   refine disjoint_left.mpr ?_
@@ -33,7 +33,7 @@ lemma covered_pairs (H : Finset (Finset V)) :
   change x ≠ y ∧ (∃ e ∈ H, x ∈ e ∧ y ∈ e) ↔ ∃ e ∈ H, x ∈ e ∧ y ∈ e ∧ x ≠ y
   grind
 
-theorem count (a : Free H h) (k : Linear H h) :
+theorem count (a : Shape H h) (k : Linear H h) :
     #(cells (graph H).Adj univ univ) = (h+2)*(h+1)*#H := by
   rw [covered_pairs,card_biUnion (disjoint_cells a k)]
   have m (e : Finset V) (p : e ∈ H) : #e.offDiag = (h+2)*(h+1) := by
@@ -42,7 +42,7 @@ theorem count (a : Free H h) (k : Linear H h) :
   rw [sum_congr rfl m]
   simp [mul_comm]
 
-theorem weight_eq (a : Free H h) (k : Linear H h) :
+theorem weight_eq (a : Shape H h) (k : Linear H h) :
     weight (graph H).Adj univ univ = ((h:ℝ)+2)*(h+1)*#H := by
   rw [weight,count a k]
   push_cast

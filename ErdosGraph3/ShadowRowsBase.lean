@@ -36,12 +36,12 @@ lemma adj_unit (G : SimpleGraph V) : UnitBox (unitAt G.Adj) :=
   fun x y => ⟨unit_nn G x y,unit_le G x y⟩
 
 def fit (G : SimpleGraph V) (W : V → V → ℝ) : ℝ :=
-  ∑ x, score G 0 (W x) x
+  ∑ x, score G 0 1 (W x) x
 
 lemma fit_upper (G : SimpleGraph V) (W : V → V → ℝ) :
     fit G W ≤ (order V)^2 := by
-  have t (x : V) : score G 0 (W x) x ≤ order V :=
-    (sum_le_sum (s := univ) fun y _ => entry_le G _ (W x) x y).trans (by simp [order])
+  have t (x : V) : score G 0 1 (W x) x ≤ order V :=
+    (sum_le_sum (s := univ) fun y _ => entry_le G _ _ (W x) x y).trans (by simp [order])
   exact (sum_le_sum (s := univ) fun x _ => t x).trans (by simp [order,sq])
 
 variable [Fintype X]
@@ -51,7 +51,7 @@ lemma partition (L : V → X) (f : V → ℝ) :
   exact (sum_fiberwise univ L f).symm
 
 lemma compute (G : SimpleGraph V) (L : V → X) (C : X → V → ℝ) :
-    fit G (fun x => C (L x)) = ∑ i, ∑ x ∈ cell L i, score G 0 (C i) x := by
+    fit G (fun x => C (L x)) = ∑ i, ∑ x ∈ cell L i, score G 0 1 (C i) x := by
   rw [fit,partition L]
   exact sum_congr rfl fun i _ => sum_congr rfl fun x t => by rw [mem_cell.mp t]
 
@@ -60,7 +60,7 @@ lemma fit_best (G : SimpleGraph V) (L : V → X) (C : X → V → ℝ) :
   rw [compute]
   change _ ≤ fit G (fun x => mean G (cell L (L x)))
   rw [compute G L (fun i => mean G (cell L i))]
-  exact sum_le_sum fun i _ => best G 0 (C i) _
+  exact sum_le_sum fun i _ => best G 0 1 (C i) _
 
 lemma fit_nn (G : SimpleGraph V) (L : V → X) : 0 ≤ fit G (rows G L) := by
   refine le_trans ?_ (fit_best G L (fun _ _ => 0))

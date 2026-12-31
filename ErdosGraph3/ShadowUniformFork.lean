@@ -26,17 +26,17 @@ structure Fork (H : Finset (Finset V)) (i : V) (e f : Finset V) : Prop where
 lemma Fork.rev (s : Fork H i e f) : Fork H i f e :=
   ⟨s.right,s.left,s.snd,s.fst,s.ne.symm⟩
 
-lemma Fork.outside (s : Fork H i e f) (a : Free H h) (k : Linear H h)
+lemma Fork.outside (s : Fork H i e f) (a : Shape H h) (k : Linear H h)
     (p : x ∈ e) (d : i ≠ x) : x ∉ f :=
   fun v => s.ne (k.unique a s.left s.right s.fst p s.snd v d)
 
-lemma Fork.size (s : Fork H i e f) (a : Free H h) : #(e ∪ f) ≤ 2*h+3 := by
+lemma Fork.size (s : Fork H i e f) (a : Shape H h) : #(e ∪ f) ≤ 2*h+3 := by
   have m : 0 < #(e ∩ f) := card_pos.mpr ⟨i,mem_inter.mpr ⟨s.fst,s.snd⟩⟩
   have v := card_union_add_card_inter e f
   rw [a.size s.left,a.size s.right] at v
   omega
 
-lemma grows (a : Free H h) (p : g ∈ H) (s : x ∈ g) (t : y ∈ g)
+lemma grows (a : Shape H h) (p : g ∈ H) (s : x ∈ g) (t : y ∈ g)
     (u : x ∈ D) (v : y ∈ D) (d : x ≠ y) : #(D ∪ g) ≤ #D + h := by
   have l : 1 < #(D ∩ g) := one_lt_card_iff.mpr
     ⟨x,y,mem_inter.mpr ⟨u,s⟩,mem_inter.mpr ⟨v,t⟩,d⟩
@@ -51,16 +51,16 @@ lemma Fork.unique_end (s : Fork H i e f) (a : Free H h) (k : Linear H h)
   by_contra l
   obtain ⟨xy,g,b,ax,ay⟩ := c
   obtain ⟨uv,j,m,au,av⟩ := d
-  have eg : e ≠ g := fun n => s.rev.outside a k r dy (n.symm ▸ ay)
-  have ej : e ≠ j := fun n => s.rev.outside a k t dv (n.symm ▸ av)
-  have fg : f ≠ g := fun n => s.outside a k p dx (n.symm ▸ ax)
-  have fj : f ≠ j := fun n => s.outside a k q du (n.symm ▸ au)
-  have gj : g ≠ j := fun n => fg (k.unique a s.right b r t ay (n.symm ▸ av) l)
+  have eg : e ≠ g := fun n => s.rev.outside a.shape k r dy (n.symm ▸ ay)
+  have ej : e ≠ j := fun n => s.rev.outside a.shape k t dv (n.symm ▸ av)
+  have fg : f ≠ g := fun n => s.outside a.shape k p dx (n.symm ▸ ax)
+  have fj : f ≠ j := fun n => s.outside a.shape k q du (n.symm ▸ au)
+  have gj : g ≠ j := fun n => fg (k.unique a.shape s.right b r t ay (n.symm ▸ av) l)
   have w := a.wide s.left s.right b m ⟨s.ne,eg,ej,fg,fj,gj⟩
   rw [← union_assoc] at w
-  have d1 := s.size a
-  have d2 := grows a b ax ay (mem_union_left f p) (mem_union_right e r) xy
-  have d3 := grows a m au av (mem_union_left g (mem_union_left f q))
+  have d1 := s.size a.shape
+  have d2 := grows a.shape b ax ay (mem_union_left f p) (mem_union_right e r) xy
+  have d3 := grows a.shape m au av (mem_union_left g (mem_union_left f q))
     (mem_union_left g (mem_union_right e t)) uv
   omega
 

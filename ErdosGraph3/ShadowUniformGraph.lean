@@ -44,7 +44,7 @@ lemma rotate (H : Finset (Finset V)) (i x y : V) :
   rw [mem_block,mem_block]
   grind
 
-lemma block_eq (a : Free H h) (k : Linear H h) (p : e ∈ H) (s : i ∈ e) (t : x ∈ e)
+lemma block_eq (a : Shape H h) (k : Linear H h) (p : e ∈ H) (s : i ∈ e) (t : x ∈ e)
     (d : i ≠ x) : block H i x = e \ {i,x} := by
   ext y
   rw [mem_block]
@@ -56,7 +56,7 @@ lemma block_eq (a : Free H h) (k : Linear H h) (p : e ∈ H) (s : i ∈ e) (t : 
   · rintro ⟨b,c⟩
     exact ⟨d,by grind,by grind,e,p,s,t,b⟩
 
-lemma block_size (a : Free H h) (k : Linear H h) (i x : V) :
+lemma block_size (a : Shape H h) (k : Linear H h) (i x : V) :
     Energy.mass (block H i x) = h * unitAt (graph H).Adj i x := by
   by_cases d : (graph H).Adj i x
   · rw [unitAt,if_pos d,mul_one]

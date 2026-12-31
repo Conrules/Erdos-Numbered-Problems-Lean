@@ -25,6 +25,7 @@ lemma factor_eq (t : 1 ≤ h) :
     factor h = (3*(h:ℝ)+1) / (2*((h:ℝ)+2)^2*(h+1)^2*h) := by
   have p : 0 < (h:ℝ) := by exact_mod_cast (show 0 < h from t)
   unfold factor threshold side Energy.rate volume
+  rw [Nat.cast_one]
   field_simp
   ring
 
@@ -50,7 +51,7 @@ theorem density (t : 1 ≤ h) (e : 0 < ε) :
   obtain ⟨F,s,k,d⟩ := remove_cost a
   rw [Fintype.card_fin] at d
   have w := u F (a.mono s) k
-  rw [total_eq,weight_eq (a.mono s) k,mul_assoc (volume h)] at w
+  rw [total_eq,weight_eq (a.mono s).shape k,mul_assoc (volume h)] at w
   have v := (mul_lt_mul_iff_right₀ (volume_pos h)).mp w
   have g := (div_le_iff₀ q).mp (l.le.trans (Nat.cast_le.mpr m))
   linarith only [d,v,mul_le_mul_of_nonneg_right g (Nat.cast_nonneg n : (0:ℝ) ≤ n)]

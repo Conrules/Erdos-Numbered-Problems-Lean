@@ -13,7 +13,7 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
 def hit (B : V → V → Finset V) (C : Finset V) (i x : V) :=
@@ -30,7 +30,7 @@ lemma hit_one (t : ¬Disjoint (B i x) C) : 1 ≤ hit B C i x := by
   exact_mod_cast (show 1 ≤ #((B i x).filter (· ∈ C)) from
     card_pos.mpr ⟨y,mem_filter.mpr ⟨a,c⟩⟩)
 
-lemma System.hit_small (b : System G B h) (C : Finset V) (x : V) :
+lemma System.hit_small (b : System G B h κ) (C : Finset V) (x : V) :
     ∑ i, hit B C i x ≤ h * mass C := by
   unfold hit
   rw [b.exchange x (fun y => if y ∈ C then 1 else 0)]
@@ -40,7 +40,7 @@ lemma System.hit_small (b : System G B h) (C : Finset V) (x : V) :
     mul_le_of_le_one_right (Nat.cast_nonneg h : (0:ℝ) ≤ h) (unit_le G x y)).trans
       (by simp [mass,mul_comm])
 
-lemma System.hit_bound (b : System G B h) (C A : Finset V) :
+lemma System.hit_bound (b : System G B h κ) (C A : Finset V) :
     ∑ i, ∑ x ∈ A, hit B C i x ≤ h * mass C * mass A := by
   rw [sum_comm]
   exact (sum_le_sum (s := A) fun x _ => b.hit_small C x).trans

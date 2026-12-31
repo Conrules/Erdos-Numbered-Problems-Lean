@@ -48,7 +48,7 @@ lemma within_link (a : Free H h) (k : Linear H h) (p : e ∈ links H i) :
       rw [if_pos rfl]
       refine (weight_le _ _ _).trans ?_
       change Energy.mass (part i e) * Energy.mass (part i e) ≤ _
-      rw [part_size a p,sq]
+      rw [part_size a.shape p,sq]
       exact le_add_of_nonneg_left zero_le_one
     rw [if_neg d,add_zero]
     exact between a k p t d
@@ -59,7 +59,7 @@ lemma at_vertex (a : Free H h) (k : Linear H h) (i : V) :
     (side h)⁻¹ * (deg (graph H) i)^2 + (side h)^2 * deg (graph H) i := by
   have t := sum_le_sum (s := links H i) fun _ p => within_link a k p
   rw [sum_const,nsmul_eq_mul] at t
-  rw [link_weight a k,degree_links a k]
+  rw [link_weight a.shape k,degree_links a.shape k]
   apply (mul_le_mul_of_nonneg_left t (side_pos h).le).trans
   rw [mul_pow,← mul_assoc ((side h)⁻¹),show (side h)⁻¹ * (side h)^2 = side h by
     rw [sq,← mul_assoc,inv_mul_cancel₀ (side_pos h).ne',one_mul]]

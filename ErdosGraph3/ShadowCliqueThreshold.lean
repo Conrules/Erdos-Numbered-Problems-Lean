@@ -18,7 +18,7 @@ variable {V : Type} [Fintype V] {G : SimpleGraph V}
   {W : V → V → ℝ} {s b δ ε : ℝ}
 
 lemma exclude (a : Free H h) (k : Linear H h)
-    (w : Estimates (graph H) h δ W) (m : 0 < Energy.order V) (p : threshold h < b)
+    (w : Estimates (graph H) h 1 δ W) (m : 0 < Energy.order V) (p : threshold h < b)
     (q : (side h)^2 < ((side h+1)*(b-threshold h)*b^2 - cost h b*δ)*Energy.order V) :
     total (graph H) < b*(Energy.order V)^2 := by
   by_contra! r
@@ -46,7 +46,7 @@ theorem shadow (t : 1 ≤ h) (p : threshold h < b) :
     rw [show cost h b*δ = d/2 from mul_div_cancel₀ _ c.ne']
     linarith only [q]
   obtain ⟨N,l⟩ := exists_nat_gt ((side h)^2 / (d - cost h b * δ))
-  filter_upwards [approximate_system t z,eventually_ge_atTop N,eventually_ge_atTop 1]
+  filter_upwards [approximate_system (κ := 1) t z,eventually_ge_atTop N,eventually_ge_atTop 1]
     with n f y r
   intro H a k
   obtain ⟨W,w⟩ := f _ _ (system a k)

@@ -14,16 +14,16 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
 def changeBy (u w : V → ℝ) (r : ℝ) (y : V) := u y - r*w y
 
-def gain (G : SimpleGraph V) (h : ℕ) (u w : V → ℝ) (r : ℝ) (x : V) :=
-  score G h (changeBy u w r) x - score G h u x
+def gain (G : SimpleGraph V) (h κ : ℕ) (u w : V → ℝ) (r : ℝ) (x : V) :=
+  score G h κ (changeBy u w r) x - score G h κ u x
 
-lemma gain_eq (G : SimpleGraph V) (h : ℕ) (S : Finset V) (u w : V → ℝ) (r : ℝ) :
-    ∑ x ∈ S, gain G h u w r x =
+lemma gain_eq (G : SimpleGraph V) (h κ : ℕ) (S : Finset V) (u w : V → ℝ) (r : ℝ) :
+    ∑ x ∈ S, gain G h κ u w r x =
       2*r*(mass S*(∑ y, w y * u y) - (∑ y, w y * col G S y)) -
         r^2*mass S*(∑ y, (w y)^2) := by
   simp only [gain,sum_sub_distrib,total_score]
@@ -31,18 +31,18 @@ lemma gain_eq (G : SimpleGraph V) (h : ℕ) (S : Finset V) (u w : V → ℝ) (r 
   exact sum_congr rfl fun _ _ => by unfold changeBy; ring
 
 lemma gain_same (a : ∀ y, w y ≠ 0 → v y = u y) :
-    gain G h v w r x = gain G h u w r x := by
+    gain G h κ v w r x = gain G h κ u w r x := by
   simp only [gain,score,← sum_sub_distrib]
   refine sum_congr rfl fun y _ => ?_
   by_cases t : w y = 0
   · simp [entry,changeBy,t]
   simp only [entry,changeBy,a y t]
 
-lemma System.load_sum (b : System G B h) (p : 1 ≤ h)
-    (m : ∀ x ∈ S, G.Adj i x) (e : ∀ x ∈ S, 2*(h:ℝ)^2*r < load B h u i x) :
-    (1/2 + 2*(h:ℝ)^2*r)*mass S ≤ ∑ y, times B i S y * u y := by
+lemma System.load_sum (b : System G B h κ) (p : 1 ≤ h)
+    (m : ∀ x ∈ S, G.Adj i x) (e : ∀ x ∈ S, 2*(h:ℝ)^2*r < load B h κ u i x) :
+    ((κ:ℝ)/2 + 2*(h:ℝ)^2*r)*mass S ≤ ∑ y, times B i S y * u y := by
   rw [← count_weight]
-  have d (x : V) (t : x ∈ S) : 1/2 + 2*(h:ℝ)^2*r ≤ ∑ y ∈ B i x, u y := by
+  have d (x : V) (t : x ∈ S) : (κ:ℝ)/2 + 2*(h:ℝ)^2*r ≤ ∑ y ∈ B i x, u y := by
     have a := e x t
     rw [b.load_eq p,unitAt,if_pos (m x t)] at a
     linarith only [a]

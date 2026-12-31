@@ -5,7 +5,7 @@ import ErdosGraph3.ShadowEnergyWeights
 
 On a row set A the optimal coefficient in column y is its
 relative degree d(y) in A. The resulting score divided by
-|A| is the sum of d(y)² − d(y)/(2h) over all columns.
+|A| is the sum of d(y)² − κd(y)/(2h) over all columns.
 -/
 
 noncomputable section
@@ -14,16 +14,16 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
-def rate (h : ℕ) : ℝ := 1 / (2*(h:ℝ))
+def rate (h : ℕ) (κ : ℕ := 1) : ℝ := κ / (2*(h:ℝ))
 
-def entry (G : SimpleGraph V) (h : ℕ) (u : V → ℝ) (x y : V) :=
-  (2*u y - rate h) * unitAt G.Adj x y - (u y)^2
+def entry (G : SimpleGraph V) (h κ : ℕ) (u : V → ℝ) (x y : V) :=
+  (2*u y - rate h κ) * unitAt G.Adj x y - (u y)^2
 
-def score (G : SimpleGraph V) (h : ℕ) (u : V → ℝ) (x : V) :=
-  ∑ y, entry G h u x y
+def score (G : SimpleGraph V) (h κ : ℕ) (u : V → ℝ) (x : V) :=
+  ∑ y, entry G h κ u x y
 
 def col (G : SimpleGraph V) (A : Finset V) (y : V) :=
   ∑ x ∈ A, unitAt G.Adj x y
@@ -54,9 +54,9 @@ lemma mean_eq (G : SimpleGraph V) (A : Finset V) (y : V) :
     exact le_antisymm p ((col_le G A y).trans m.ge)
   exact mul_div_cancel₀ _ m.ne'
 
-lemma total_score (G : SimpleGraph V) (h : ℕ) (u : V → ℝ) (A : Finset V) :
-    ∑ x ∈ A, score G h u x =
-      ∑ y, ((2*u y - rate h)*col G A y - mass A*(u y)^2) := by
+lemma total_score (G : SimpleGraph V) (h κ : ℕ) (u : V → ℝ) (A : Finset V) :
+    ∑ x ∈ A, score G h κ u x =
+      ∑ y, ((2*u y - rate h κ)*col G A y - mass A*(u y)^2) := by
   unfold score
   rw [sum_comm]
   simp only [entry,sum_sub_distrib,sum_const,nsmul_eq_mul,mass,col,← mul_sum]

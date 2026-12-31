@@ -15,10 +15,10 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
-lemma System.total_exact (b : System G B h) (a : ∀ x ∈ S, G.Adj i x) :
+lemma System.total_exact (b : System G B h κ) (a : ∀ x ∈ S, G.Adj i x) :
     ∑ y, times B i S y = h * mass S := by
   have t := count_weight B i S (fun _ => 1)
   simp only [sum_const,nsmul_eq_mul,mul_one] at t
@@ -29,7 +29,7 @@ lemma System.total_exact (b : System G B h) (a : ∀ x ∈ S, G.Adj i x) :
   rw [sum_congr rfl m]
   simp [mass,mul_comm]
 
-lemma System.support_large (b : System G B h) (p : 1 ≤ h) (a : ∀ x ∈ S, G.Adj i x) :
+lemma System.support_large (b : System G B h κ) (p : 1 ≤ h) (a : ∀ x ∈ S, G.Adj i x) :
     mass S ≤ mass (support B i S) := by
   have ph : 0 < (h:ℝ) := by exact_mod_cast (show 0 < h from p)
   apply (mul_le_mul_iff_right₀ ph).mp

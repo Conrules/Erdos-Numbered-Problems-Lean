@@ -28,7 +28,7 @@ def shifted (W : V → V → ℝ) (g : V → ℝ) (t : ℝ) (x y : V) :=
   W x y + t*g y
 
 lemma gap_eq (G : SimpleGraph V) (W : V → V → ℝ) (g : V → ℝ) (t : ℝ) (x : V) :
-    score G 0 (shifted W g t x) x - score G 0 (W x) x =
+    score G 0 1 (shifted W g t x) x - score G 0 1 (W x) x =
       2*t*gap G W g x - t^2 * ∑ y, (g y)^2 := by
   simp only [score,gap,mul_sum,← sum_sub_distrib]
   exact sum_congr rfl fun _ _ => by unfold entry shifted; ring
@@ -38,7 +38,7 @@ def direction (d δ : ℝ) := if d < 0 then -δ else δ
 lemma gap_improve (a : ∀ y, |g y| ≤ 1) (G : SimpleGraph V)
     (W : V → V → ℝ) (δ : ℝ) (x : V) :
     2*δ*|gap G W g x| - δ^2 * order V ≤
-    score G 0 (shifted W g (direction (gap G W g x) δ) x) x - score G 0 (W x) x := by
+    score G 0 1 (shifted W g (direction (gap G W g x) δ) x) x - score G 0 1 (W x) x := by
   have b : ∑ y, (g y)^2 ≤ order V := by
     have u (y : V) : (g y)^2 ≤ 1 := by
       simpa using pow_le_pow_left₀ (abs_nonneg (g y)) (a y) 2

@@ -44,7 +44,7 @@ lemma large (m : 0 < Energy.order V) (p : 0 ≤ b)
   exact ⟨u,by linarith only [u,mul_le_mul_of_nonneg_left q (mul_nonneg p m.le)]⟩
 
 theorem balance (a : Free H h) (k : Linear H h)
-    (w : Estimates (graph H) h δ W) (m : 0 < Energy.order V)
+    (w : Estimates (graph H) h 1 δ W) (m : 0 < Energy.order V)
     (p : 0 ≤ b) (q : b*(Energy.order V)^2 ≤ total (graph H)) :
     (side h+1)*(b-threshold h)*moment (graph H) ≤
       cost h b*δ*(Energy.order V)^3 + (side h)^2*(Energy.order V)^2 := by
@@ -57,7 +57,7 @@ theorem balance (a : Free H h) (k : Linear H h)
   have f := mul_le_mul_of_nonneg_left (total_le (graph H)) (sq_nonneg (side h))
   have g := congrArg (fun z => z * moment (graph H)) (threshold_mul h)
   unfold cost
-  linarith only [lower a k W b,c,d,e,w.square,cap a k,f,g]
+  linarith only [lower a.shape k W b,c,d,e,w.square,cap a k,f,g]
 
 #print axioms threshold_pos
 #print axioms threshold_mul

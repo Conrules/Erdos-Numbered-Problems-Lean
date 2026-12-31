@@ -196,9 +196,18 @@ import ErdosGraph3.ShadowTransfer
 import ErdosGraph3.ShadowUpper
 import ErdosGraph3.ShadowUniformUpper
 import ErdosGraph3.ShadowCliqueScale
+import ErdosGraph3.ShadowManyUpper
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 810, 811, 902, 934, 1011, 1013, 1104 and 1178.
+
+For #1178 with k ≥ 4 prescribed edges, a linear r-graph
+avoiding k edges on at most k(r−2)+3 vertices has at most
+((k−3)(3r−5)/(2r²(r−1)²(r−2)) + o(1)) n² edges.
+The proof bounds the cross-pairs of each pair of link
+blocks by k−3 and generalizes the energy method. For
+each fixed k it improves the leading coefficient of
+Gishboliner–Solymosi for all large enough r.
 
 For the same four-edge problem in #1178, the clique
 decomposition improves the bound further to
@@ -2634,3 +2643,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds1178.Cliques.eleven_four
 #print axioms Bounds1178.Cliques.fifteen_four
 #print axioms Bounds1178.Cliques.large_uniformity
+#print axioms Bounds1178.Many.cross_limit
+#print axioms Bounds1178.Many.controls
+#print axioms Bounds1178.Many.basic_cap
+#print axioms Bounds1178.Many.linear_upper
+#print axioms Bounds1178.Many.beats_counting

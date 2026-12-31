@@ -31,6 +31,14 @@ def Near (h : ℕ) (e f : Finset V) : Prop := e ≠ f ∧ #(e ∪ f) ≤ 2*h+2
 def Guard (H : Finset (Finset V)) (h : ℕ) (D : Finset V) : Prop :=
   ∀ ⦃e f⦄, e ∈ H → f ∈ H → Near h e f → e ∪ f ⊆ D
 
+structure Shape (H : Finset (Finset V)) (h : ℕ) : Prop where
+  size : ∀ ⦃e⦄, e ∈ H → #e = h+2
+
+lemma Free.shape (a : Free H h) : Shape H h := ⟨a.size⟩
+
+lemma Shape.mono (a : Shape H h) (b : F ⊆ H) : Shape F h :=
+  ⟨fun _ t => a.size (b t)⟩
+
 lemma Free.mono (a : Free H h) (b : F ⊆ H) : Free F h where
   size := fun _ t => a.size (b t)
   wide := fun _ _ _ _ p q r s => a.wide (b p) (b q) (b r) (b s)
@@ -52,7 +60,7 @@ lemma separate_bad (a : Free H h) (p : e ∈ H) (q : f ∈ H) (r : g ∈ H) (s :
   have := c.2
   omega
 
-lemma Linear.unique (k : Linear H h) (a : Free H h) (p : e ∈ H) (q : f ∈ H)
+lemma Linear.unique (k : Linear H h) (a : Shape H h) (p : e ∈ H) (q : f ∈ H)
     (s : x ∈ e) (t : y ∈ e) (u : x ∈ f) (v : y ∈ f) (d : x ≠ y) : e = f := by
   have f2 : 1 < #(e ∩ f) := one_lt_card_iff.mpr
     ⟨x,y,mem_inter.mpr ⟨s,u⟩,mem_inter.mpr ⟨t,v⟩,d⟩

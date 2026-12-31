@@ -35,7 +35,7 @@ lemma total_centered (G : SimpleGraph V) (W : V → V → ℝ) (s b : ℝ) :
   unfold Energy.order
   ring
 
-theorem lower (a : Free H h) (k : Linear H h) (W : V → V → ℝ) (b : ℝ) :
+theorem lower (a : Shape H h) (k : Linear H h) (W : V → V → ℝ) (b : ℝ) :
     2*(side h+1)*b*first (graph H) W -
       (side h+1)*b^2*Energy.order V*total (graph H) ≤
     side h * mixed (graph H) W W + second (graph H) W := by

@@ -14,11 +14,11 @@ open Finset SimpleGraph Bounds810 Filter
 open scoped Classical
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {B : V → V → Finset V}
-  {h : ℕ} {i x y z : V} {A S T C : Finset V}
+  {h κ : ℕ} {i x y z : V} {A S T C : Finset V}
   {u v w : V → ℝ} {r ε δ ρ L : ℝ}
 
-lemma gain_arith {H M a b c r : ℝ} (p : 0 ≤ r) (q : 0 ≤ M) (d : 2 ≤ r*M)
-    (u : (1/2 + 2*H^2*r)*M ≤ a) (v : b ≤ M^2/2 + 2*H^2*M)
+lemma gain_arith {H M a b c r K : ℝ} (p : 0 ≤ r) (q : 0 ≤ M) (d : 2 ≤ r*M)
+    (u : (K/2 + 2*H^2*r)*M ≤ a) (v : b ≤ K*M^2/2 + 2*H^2*M)
     (w : c ≤ H^2*M) :
     H^2*r^2*M^2 ≤ 2*r*(M*a-b) - r^2*M*c := by
   have t : H^2*r*M^2 ≤ M*a-b := by
@@ -35,11 +35,11 @@ lemma scale_arith {H M A T r : ℝ} (p : 0 ≤ r) (q : 0 ≤ M) (a : 0 ≤ A) (d
     mul_le_mul_of_nonneg_left m (show 0 ≤ r^2*H*M by positivity),
     mul_le_mul_of_nonneg_right u (show 0 ≤ r^2*M^2 by positivity)]
 
-lemma System.step_gain (b : System G B h) (p : 1 ≤ h) (q : 0 < r)
+lemma System.step_gain (b : System G B h κ) (p : 1 ≤ h) (q : 0 < r)
     (m : ∀ x ∈ S, G.Adj i x)
-    (e : ∀ x ∈ S, 2*(h:ℝ)^2*r < load B h u i x)
+    (e : ∀ x ∈ S, 2*(h:ℝ)^2*r < load B h κ u i x)
     (a : r*mass A ≤ mass S) (d : 2 ≤ r^2*mass A) :
-    r^3*mass A*mass (support B i S) ≤ ∑ x ∈ S, gain G h u (times B i S) r x := by
+    r^3*mass A*mass (support B i S) ≤ ∑ x ∈ S, gain G h κ u (times B i S) r x := by
   have t := b.cross_cap p m
   rw [joined_weight] at t
   have w : 2 ≤ r*mass S := by linarith only [d,mul_le_mul_of_nonneg_left a q.le]
