@@ -184,9 +184,22 @@ import ErdosGraph3.PowerFieldMinimum
 import ErdosGraph3.FanPathGap
 import ErdosGraph3.CubeMinusEdgeLimit
 import ErdosGraph3.CrownSteps
+import ErdosGraph3.CubeFibresLower
 
 /-!
-Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 766, 811, 902, 934, 1011, 1013 and 1104.
+
+576. Write c = √((40√10−112)/27) ≈ 0.732603334. For the full
+three-dimensional cube, ex(n,Q₃) > c n √n + 0.038 n √(√n)
+for infinitely many n. Every coefficient below c works in the
+n √n lower bound for all large n. The first coefficient and
+the mixed double and triple replacement method appear in
+https://hexagonmath.org/pdf/2612.00032v1 . We select triple
+fibres by the last coordinate of a four-coordinate affine
+polarity. Selecting t nonzero levels closed under negation
+saves t(p−t)p³/2 edges relative to the leading expression,
+before the p² loop correction. This yields the positive
+secondary term. It does not settle the exponent of Q₃.
 
 766 (fixed forbidden graphs). For each k ≤ 8 and all sufficiently
 large n, the proposed strict inequality holds for every pair of
@@ -2432,3 +2445,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds766.Crown.separation
 #print axioms Bounds766.Crown.erdos_766_eleven_twelve
 #print axioms Bounds766.Crown.erdos_766_through_eight
+#print axioms Bounds576.project
+#print axioms Bounds576.cube_free
+#print axioms Bounds576.lift_count
+#print axioms Bounds576.thin
+#print axioms Bounds576.selected
+#print axioms Bounds576.construction
+#print axioms Bounds576.lead_eval
+#print axioms Bounds576.next_lower
+#print axioms Bounds576.two_term
+#print axioms Bounds576.erdos_576_lower
+#print axioms Bounds576.erdos_576_correction
+#print axioms Bounds576.explicit
