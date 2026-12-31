@@ -208,9 +208,19 @@ import ErdosGraph3.PartiteAnswer
 import ErdosGraph3.BalancedTwo
 import ErdosGraph3.NormPairThree
 import ErdosGraph3.BalancedCubicBound
+import ErdosGraph3.BalancedCubicRange
 
 /-!
 Partial results for Erdős problems 85, 86, 112, 552, 558, 567, 568, 576, 600, 609, 714, 766, 810, 811, 902, 934, 1011, 1013, 1104, 1157, 1158 and 1178.
+
+For any prime power q the difference norm avoids loops.
+Adjoining r distinct points at infinity, 0 ≤ r ≤ q−1,
+gives q²(q−1)+r vertices and q²(q−1)(q²−1)/2 + rq²
+edges. At n=(q²+1)(q−1) this yields
+  2 ex(n,K_{3,3}) ≥ n^(5/3)+2n^(4/3)/3−n/3+28n^(2/3)/81.
+Thus the limsup of (ex(n,K_{3,3})−n^(5/3)/2)/n^(4/3)
+belongs to [1/3,1/2]. Its precise value remains undetermined
+by these estimates.
 
 For n ≥ 1728 we obtain
   2 ex(n,K_{3,3}) ≤ n^(5/3) + n^(4/3) − 2n/3 + 7n^(2/3)/3.
@@ -2860,3 +2870,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds714.Cubic.square
 #print axioms Bounds714.Cubic.upper_three
 #print axioms Bounds714.Cubic.upper_box
+#print axioms Bounds714.Norm.Project.free
+#print axioms Bounds714.Norm.Project.count
+#print axioms Bounds714.Norm.Project.interval
+#print axioms Bounds714.Cubic.lower_affine
+#print axioms Bounds714.Cubic.lower_projective
+#print axioms Bounds714.Cubic.second_coefficient
