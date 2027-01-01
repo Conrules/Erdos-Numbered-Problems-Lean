@@ -664,9 +664,36 @@ import ErdosGraph3.RootedAlternative
 import ErdosGraph3.RootedReserve
 import ErdosGraph3.RootedBound
 import ErdosGraph3.RootedOrdered
+import ErdosGraph3.DegenerateLists
+import ErdosGraph3.DegenerateChoice
+import ErdosGraph3.DegenerateExtend
+import ErdosGraph3.DegeneratePair
+import ErdosGraph3.DegenerateTrim
+import ErdosGraph3.DegenerateDouble
+import ErdosGraph3.DegenerateCost
+import ErdosGraph3.DegenerateBudget
+import ErdosGraph3.DegenerateSmall
+import ErdosGraph3.DegenerateComparison
+import ErdosGraph3.DegenerateSubset
+import ErdosGraph3.DegenerateThreshold
+import ErdosGraph3.DegenerateSeparate
+import ErdosGraph3.DegenerateTogether
+import ErdosGraph3.DegenerateLocal
+import ErdosGraph3.DegenerateReach
+import ErdosGraph3.DegenerateExcess
+import ErdosGraph3.DegenerateDisjoint
+import ErdosGraph3.DegenerateComponent
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 545 we also handle low degeneracy without any core assumption.
+If s = 2(floor(log₂ n)+1), n ≥ 128 and 2+2(s+1)s+s(s+3)d ≤ n,
+a d-degenerate graph as in the question has Ramsey number at most R(n,n).
+A separate exact result holds for n ≥ 524288 throughout 0 ≤ t < n.
+If G contains K_n and its component has at most one extra edge
+per extra vertex, R(G) = R(n,n). Arbitrary other components are
+allowed within the original edge budget. These are partial results.
 
 For #545, take any n-vertex core with n ≥ 128. Add fewer
 than n vertices in any order so that each has at most
@@ -4489,4 +4516,22 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Forest.erdos_545_forest
 #print axioms Bounds545.Forest.clique_forest
 #print axioms Bounds545.Forest.ordered_forest
+#print axioms Bounds545.Sparse.pair
+#print axioms Bounds545.Sparse.trim
+#print axioms Bounds545.Sparse.double
+#print axioms Bounds545.Sparse.force
+#print axioms Bounds545.Sparse.cost_bound
+#print axioms Bounds545.Sparse.paid
+#print axioms Bounds545.Sparse.small_order
+#print axioms Bounds545.Sparse.sparse_order
+#print axioms Bounds545.Sparse.erdos_545_sparse
+#print axioms Bounds545.Sparse.of_edges
+#print axioms Bounds545.Sparse.automatic
+#print axioms Bounds545.Sparse.finish
+#print axioms Bounds545.Sparse.together
+#print axioms Bounds545.Sparse.separate_edges
+#print axioms Bounds545.Sparse.count
+#print axioms Bounds545.Sparse.tight
+#print axioms Bounds545.Sparse.component_exact
+#print axioms Bounds545.Sparse.erdos_545_component
 #print axioms Bounds562.Star.Graph.Model.count
