@@ -774,9 +774,29 @@ import ErdosGraph3.RigidForkOpen
 import ErdosGraph3.RigidForkCount
 import ErdosGraph3.RigidForkMany
 import ErdosGraph3.RigidForkCritical
+import ErdosGraph3.RigidSystemsBase
+import ErdosGraph3.RigidSystemsGraph
+import ErdosGraph3.RigidSystemsPlace
+import ErdosGraph3.RigidSystemsTriangle
+import ErdosGraph3.RigidSystemsTarget
+import ErdosGraph3.RigidSystemsLabel
+import ErdosGraph3.RigidSystemsPair
+import ErdosGraph3.RigidSystemsSize
+import ErdosGraph3.RigidSystemsTest
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545 and all sufficiently large n, the Ramsey number
+of K_n with a triangle sharing one vertex equals R(n,n)+1
+if and only if a certain family exists. On R(n,n)−n vertices
+with no monochromatic n-clique, take n blue (n−1)-cliques,
+each meeting every blue (n−1)-clique, with each vertex in
+at most n−2 members. Repetitions count. A family of maximum
+multiplicity two would also give the strict lower bound
+for the proposed extremizer with t=3. In that case the
+support has size binom(n,2), with one point per index pair.
+Existence for either cap is left open.
 
 For #545 a hypothetical exceptional colouring with the
 unique red n-clique X must satisfy further vertex Ramsey
@@ -4834,4 +4854,20 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Rigid.State.many
 #print axioms Bounds545.Rigid.State.three
 #print axioms Bounds545.Rigid.State.critical_partition
+#print axioms Bounds545.Rigid.State.family
+#print axioms Bounds545.Rigid.Family.blue
+#print axioms Bounds545.Rigid.Family.red
+#print axioms Bounds545.Rigid.land
+#print axioms Bounds545.Rigid.Family.triangle_lower
+#print axioms Bounds545.Rigid.triangle_iff
+#print axioms Bounds545.Rigid.extra_iff
+#print axioms Bounds545.Rigid.Family.attachment
+#print axioms Bounds545.Rigid.low_multiplicity
+#print axioms Bounds545.Rigid.Family.label
+#print axioms Bounds545.Rigid.Family.singleton
+#print axioms Bounds545.Rigid.Family.exactly_two
+#print axioms Bounds545.Rigid.Family.volume
+#print axioms Bounds545.Rigid.Family.support
+#print axioms Bounds545.Rigid.failure_iff
+#print axioms Bounds545.Rigid.erdos_545_family
 #print axioms Bounds562.Star.Graph.Model.count
