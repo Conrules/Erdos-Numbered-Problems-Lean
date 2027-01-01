@@ -698,9 +698,38 @@ import ErdosGraph3.BurrTailOne
 import ErdosGraph3.BurrTailComponent
 import ErdosGraph3.BurrTailDelete
 import ErdosGraph3.BurrTailSmall
+import ErdosGraph3.CliqueEarBase
+import ErdosGraph3.CliqueEarAlign
+import ErdosGraph3.CliqueEarAttach
+import ErdosGraph3.CliqueEarDry
+import ErdosGraph3.CliqueEarPools
+import ErdosGraph3.CliqueEarPick
+import ErdosGraph3.CliqueEarLast
+import ErdosGraph3.CliqueEarSwitch
+import ErdosGraph3.CliqueEarSpare
+import ErdosGraph3.CliqueEarFork
+import ErdosGraph3.CliqueEarCheap
+import ErdosGraph3.CliqueEarOverlap
+import ErdosGraph3.CliqueEarRemove
+import ErdosGraph3.CliqueEarMixed
+import ErdosGraph3.CliqueEarCuts
+import ErdosGraph3.CliqueEarPressure
+import ErdosGraph3.CliqueEarOpposite
+import ErdosGraph3.CliqueEarAlternative
+import ErdosGraph3.CliqueEarBound
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 545, add a path of three edges between distinct vertices
+of an n-vertex core, then at most n−4 further vertices each
+with at most one earlier neighbour. For n ≥ 128 we obtain
+the bound R(n,n), sharp when the core is a clique. If the
+path is instead a triangle meeting the core in one vertex,
+the upper bound is R(n,n)+1. For a clique core the extra
+vertex can be necessary only if R(n,n)−R(n,n−1) = 2n−2.
+The proof uses opposite neighbourhoods and a simultaneous
+removal of two roots with overlapping degree costs.
 
 For 545, one of the exterior vertices may be joined to two core
 vertices. Arbitrarily branching trees may follow, so long as the
@@ -4579,4 +4608,21 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Bridge.classify
 #print axioms Bounds545.Bridge.at_most_two
 #print axioms Bounds545.Bridge.small_remainder
+#print axioms Bounds545.Ear.Tie.drop
+#print axioms Bounds545.Ear.Tie.attach
+#print axioms Bounds545.Ear.Dry.pick
+#print axioms Bounds545.Ear.Dry.equal
+#print axioms Bounds545.Ear.switch
+#print axioms Bounds545.Ear.Dry.fork
+#print axioms Bounds545.Ear.overlap
+#print axioms Bounds545.Ear.mixed
+#print axioms Bounds545.Ear.pair_cut
+#print axioms Bounds545.Ear.pressure
+#print axioms Bounds545.Ear.opposite
+#print axioms Bounds545.Ear.alternatives
+#print axioms Bounds545.Ear.pair_bound
+#print axioms Bounds545.Ear.Model.bound
+#print axioms Bounds545.Ear.exact_ear
+#print axioms Bounds545.Ear.triangle
+#print axioms Bounds545.Ear.erdos_545_ear
 #print axioms Bounds562.Star.Graph.Model.count
