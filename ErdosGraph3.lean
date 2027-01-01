@@ -894,9 +894,29 @@ import ErdosGraph3.SquareThinForward
 import ErdosGraph3.SquareThinInverse
 import ErdosGraph3.SquareThinEquivalent
 import ErdosGraph3.SquareThinExponent
+import ErdosGraph3.TriangleChoicesExchange
+import ErdosGraph3.TriangleChoicesBlock
+import ErdosGraph3.TriangleChoicesRepeat
+import ErdosGraph3.TriangleChoicesHalving
+import ErdosGraph3.TriangleChoicesSupport
+import ErdosGraph3.TriangleChoicesOverlap
+import ErdosGraph3.TriangleChoicesTriangle
+import ErdosGraph3.TriangleChoicesSelection
+import ErdosGraph3.TriangleChoicesAvoid
+import ErdosGraph3.TriangleChoicesThinning
+import ErdosGraph3.TriangleChoicesLog
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #667, TriangleChoicesLog extends the triangle removal
+argument to graphs in which each edge is in at most d triangles.
+For 1 ≤ d, 1 ≤ b and n < 2^b let D = 6d·2^d·b. If α(G) ≤ k,
+there is a spanning triangle-free subgraph of independence
+number at most m satisfying m log((D+2)/(d+3)) ≤ k(D−d−1). For fixed d
+this costs a factor O(log n / log log n). Each edge reads the
+bits of the triangles containing it. An involution exchanges
+a block of bits and bounds the cost of missing all requests.
 
 SquareThinExponent proves that #667 at p = 4 is equivalent
 to #159. In fact the infimum of the positive exponents u for
@@ -5149,4 +5169,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Square.necessary
 #print axioms Bounds667.Square.exponent
 #print axioms Bounds667.Square.erdos667_four_iff_erdos159
+#print axioms Bounds667.Choices.block
+#print axioms Bounds667.Choices.Tests.repeat_bound
+#print axioms Bounds667.Choices.Tests.count
+#print axioms Bounds667.Choices.tests
+#print axioms Bounds667.Choices.triangle_free
+#print axioms Bounds667.Choices.selection
+#print axioms Bounds667.Choices.avoid
+#print axioms Bounds667.Choices.thinning
+#print axioms Bounds667.Choices.thinning_explicit
+#print axioms Bounds667.Choices.thinning_log
 #print axioms Bounds562.Star.Graph.Model.count
