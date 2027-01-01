@@ -472,9 +472,31 @@ import ErdosGraph3.EarlyRamseyBinomial
 import ErdosGraph3.EarlyRamseyParameters
 import ErdosGraph3.EarlyRamseyExponent
 import ErdosGraph3.EarlyRamseyCriterion
+import ErdosGraph3.PairStarMean
+import ErdosGraph3.PairStarMoment
+import ErdosGraph3.PairStarTails
+import ErdosGraph3.PairStarCharge
+import ErdosGraph3.PairStarMerge
+import ErdosGraph3.PairStarTest
+import ErdosGraph3.PairStarRound
+import ErdosGraph3.PairStarKernel
+import ErdosGraph3.PairStarHigh
+import ErdosGraph3.PairStarTolerance
+import ErdosGraph3.PairStarBalanced
+import ErdosGraph3.PairStarProduct
+import ErdosGraph3.PairStarScales
+import ErdosGraph3.PairStarErrors
+import ErdosGraph3.PairStarDyadic
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+PairStarDyadic proves a pair-kernel estimate motivated by Lemma 2.2
+of Hexagon 2612.02598v2. The lower tolerance on n = 2^m leaves is
+(2n^2-1)b. Indicator rectangle tests suffice with explicit polynomial
+logarithmic precision. Odd moment positivity is proved by induction
+using independent laws. This verifies a component of the approach
+to Erdős 562 and 564. Splitting itself remains a hypothesis.
 
 EarlyRamseyCriterion weakens the splitting input for a negative
 answer to Erdős 562 and 564. With fixed numerical exponent C, it
@@ -3982,3 +4004,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Early.against_each
 #print axioms Bounds562.Early.against_triples
 #print axioms Bounds562.Early.obstruction
+#print axioms Bounds562.Star.positive
+#print axioms Bounds562.Star.mixed
+#print axioms Bounds562.Star.exact_tail
+#print axioms Bounds562.Star.odds
+#print axioms Bounds562.Star.merge
+#print axioms Bounds562.Star.Test.append
+#print axioms Bounds562.Star.Rectangle.test
+#print axioms Bounds562.Star.Kernel.bound
+#print axioms Bounds562.Star.attenuate
+#print axioms Bounds562.Star.Leaves.checked
+#print axioms Bounds562.Star.power_size
+#print axioms Bounds562.Star.total
+#print axioms Bounds562.Star.dyadic
