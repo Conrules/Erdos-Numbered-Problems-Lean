@@ -462,9 +462,27 @@ import ErdosGraph3.EarlyRamseyTerminal
 import ErdosGraph3.EarlyRamseyArrange
 import ErdosGraph3.EarlyRamseyInitial
 import ErdosGraph3.EarlyRamseyStop
+import ErdosGraph3.EarlyRamseyCoverage
+import ErdosGraph3.EarlyRamseyLevels
+import ErdosGraph3.EarlyRamseyPrefix
+import ErdosGraph3.EarlyRamseyConfig
+import ErdosGraph3.EarlyRamseySchedule
+import ErdosGraph3.EarlyRamseySize
+import ErdosGraph3.EarlyRamseyBinomial
+import ErdosGraph3.EarlyRamseyParameters
+import ErdosGraph3.EarlyRamseyExponent
+import ErdosGraph3.EarlyRamseyCriterion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+EarlyRamseyCriterion weakens the splitting input for a negative
+answer to Erdős 562 and 564. With fixed numerical exponent C, it
+suffices to have arbitrarily large s and just one j >= s for each
+such s, with the top s cuts at n = 2^(j+s). No target below 2^j
+is needed. The bound for log log R(3,n) divided by n is at most
+coeff(C) * (s+3)^2 / 2^s. The prefix existence problem remains open
+in this development.
 
 EarlyRamseyStop proves a weighted Erdős–Rado lemma independently
 of the splitting hypothesis. At most q graphs carry labels on pairs.
@@ -3950,3 +3968,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Early.initial
 #print axioms Bounds562.Early.abundant
 #print axioms Bounds562.Early.stop
+#print axioms Bounds562.Early.refine_coverage
+#print axioms Bounds562.Early.level
+#print axioms Bounds562.Early.levels
+#print axioms Bounds562.Early.finish_early
+#print axioms Bounds562.Early.prefix_of_splitting
+#print axioms Bounds562.Early.Config.bounds
+#print axioms Bounds562.Early.graph_length
+#print axioms Bounds562.Early.configure
+#print axioms Bounds562.Early.prefix_bound
+#print axioms Bounds562.Early.of_splitting
+#print axioms Bounds562.Early.low_targets
+#print axioms Bounds562.Early.against_each
+#print axioms Bounds562.Early.against_triples
+#print axioms Bounds562.Early.obstruction
