@@ -308,9 +308,25 @@ import ErdosGraph3.TreePriceHeight
 import ErdosGraph3.TreePriceLimit
 import ErdosGraph3.TreePriceUnrestricted
 import ErdosGraph3.TreePriceSeparation
+import ErdosGraph3.TreeBushBase
+import ErdosGraph3.TreeBushPath
+import ErdosGraph3.TreeBushReach
+import ErdosGraph3.TreeBushVolume
+import ErdosGraph3.TreeBushCount
+import ErdosGraph3.TreeBushBound
+import ErdosGraph3.TreeBushGrowth
+import ErdosGraph3.TreeBushCover
+import ErdosGraph3.TreeBushEntropy
+import ErdosGraph3.TreeBushSubsets
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #564, allow arbitrary nonuniform binary trees. A path projects
+to a graph colouring. Together with the complete subtree bound this gives
+logarithm of the leaf count o(k³) if there is no monochromatic k-set.
+At any depth n ≥ α k² in the full tree model, even a subset of exp(β n)
+leaves forces a monochromatic (k+1)-set for all large k, for fixed α,β > 0.
 
 Strengthen the #564 tree obstruction to a subquadratic bound.
 If neither colour admits k+1 leaves, the height plus one is at most
@@ -3557,3 +3573,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds564.Profile.separate_range
 #print axioms Bounds564.Profile.separate
 #print axioms Bounds564.Profile.ordered_separation
+#print axioms Bounds564.Bush.restrict
+#print axioms Bounds564.Path.step
+#print axioms Bounds564.Reaches.long
+#print axioms Bounds564.Bush.count
+#print axioms Bounds564.Bush.binomial
+#print axioms Bounds564.Bush.order
+#print axioms Bounds564.arbitrary_subset
+#print axioms Bounds564.Bush.log_size
+#print axioms Bounds564.subcubic
+#print axioms Bounds564.Tree.cover
+#print axioms Bounds564.small_volume
+#print axioms Bounds564.sparse_bound
+#print axioms Bounds564.large_subset
