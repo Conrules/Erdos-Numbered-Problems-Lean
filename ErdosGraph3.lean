@@ -556,9 +556,28 @@ import ErdosGraph3.SplitScreenWitness
 import ErdosGraph3.SplitScreenShift
 import ErdosGraph3.SplitScreenPacket
 import ErdosGraph3.SplitScreenIntersection
+import ErdosGraph3.SplitTrialRequest
+import ErdosGraph3.SplitTrialAlternatives
+import ErdosGraph3.SplitTrialDecision
+import ErdosGraph3.SplitTrialSearch
+import ErdosGraph3.SplitTrialLive
+import ErdosGraph3.SplitTrialEndpoints
+import ErdosGraph3.SplitTrialBoundary
+import ErdosGraph3.SplitTrialTarget
+import ErdosGraph3.SplitTrialBound
+import ErdosGraph3.SplitTrialCriterion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 we connect the insertion, activity and copying
+arguments to the short-prefix bound. At a nonempty level only
+one selected law and list need to have a split, independently of
+choices at other levels. The law must be diffuse, the list must
+cover at least half of the pairs after every allowed shift,
+and all parent classes must already be rare. The criterion uses
+one explicit size and one schedule for each tested target.
+Existence of these splits or valid search states is not proved.
 
 For #562 and #564, in the dyadic setting a failed sparse
 child test gives the two numerical insertion inequalities
@@ -4190,4 +4209,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Screen.shifted
 #print axioms Bounds562.Star.Screen.packet_of_not_rare
 #print axioms Bounds562.Star.Screen.select
+#print axioms Bounds562.Trial.Search.result
+#print axioms Bounds562.Trial.descend
+#print axioms Bounds562.Trial.blocked
+#print axioms Bounds562.Trial.stuck_iff
+#print axioms Bounds562.Trial.fixed_bound
+#print axioms Bounds562.Trial.against_each
+#print axioms Bounds562.Trial.against_triples
+#print axioms Bounds562.Trial.barriers
 #print axioms Bounds562.Star.Graph.Model.count
