@@ -649,9 +649,34 @@ import ErdosGraph3.GapCloneGraph
 import ErdosGraph3.GapCloneCheck
 import ErdosGraph3.GapCloneRoot
 import ErdosGraph3.GapCloneIncrease
+import ErdosGraph3.RootedBase
+import ErdosGraph3.RootedPlaces
+import ErdosGraph3.RootedJoin
+import ErdosGraph3.RootedGrow
+import ErdosGraph3.RootedLabels
+import ErdosGraph3.RootedBranch
+import ErdosGraph3.RootedAvailable
+import ErdosGraph3.RootedLift
+import ErdosGraph3.RootedMiss
+import ErdosGraph3.RootedPeel
+import ErdosGraph3.RootedDescent
+import ErdosGraph3.RootedAlternative
+import ErdosGraph3.RootedReserve
+import ErdosGraph3.RootedBound
+import ErdosGraph3.RootedOrdered
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545, take any n-vertex core with n ≥ 128. Add fewer
+than n vertices in any order so that each has at most
+one earlier neighbour, counting all core vertices as
+earlier. Then R(G) ≤ R(n,n), giving the exact comparison
+for these graphs at every permitted edge count. For a
+clique core we have equality. In particular a forest of
+rooted trees with arbitrary depth and at most n−1 new
+vertices can be attached to K_n. There is also a two-pattern
+version with an explicit polynomial reserve.
 
 For #545 and #812(ii) the one-step inequality of Xu,
 Shao and Radziszowski (2011) is formalized. For k ≥ 5,
@@ -4451,4 +4476,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms RamseyGaps.Clone.increase
 #print axioms RamseyGaps.Clone.step
 #print axioms RamseyGaps.Clone.diagonal
+#print axioms Bounds545.Forest.Grows.add
+#print axioms Bounds545.Forest.Grows.label
+#print axioms Bounds545.Forest.Grows.place
+#print axioms Bounds545.Forest.Pattern.tip
+#print axioms Bounds545.Forest.Tip.lift
+#print axioms Bounds545.Forest.descend
+#print axioms Bounds545.Forest.alternatives
+#print axioms Bounds545.Forest.reserve_le
+#print axioms Bounds545.Forest.Pattern.bound
+#print axioms Bounds545.Forest.Pattern.diagonal
+#print axioms Bounds545.Forest.erdos_545_forest
+#print axioms Bounds545.Forest.clique_forest
+#print axioms Bounds545.Forest.ordered_forest
 #print axioms Bounds562.Star.Graph.Model.count
