@@ -858,9 +858,39 @@ import ErdosGraph3.BookDegreeCeiling
 import ErdosGraph3.BookDegreeLimit
 import ErdosGraph3.BookDegreeIndex
 import ErdosGraph3.BookDegreeResult
+import ErdosGraph3.LocalDensityBase
+import ErdosGraph3.LocalDensityEdges
+import ErdosGraph3.LocalDensityClique
+import ErdosGraph3.LocalDensityFamily
+import ErdosGraph3.LocalDensityWitness
+import ErdosGraph3.LocalDensityFinite
+import ErdosGraph3.LocalDensityScale
+import ErdosGraph3.LocalDensityEstimate
+import ErdosGraph3.LocalDensityLog
+import ErdosGraph3.LocalDensityLimits
+import ErdosGraph3.LocalDensityUpper
+import ErdosGraph3.LocalDensityStars
+import ErdosGraph3.LocalDensityInsert
+import ErdosGraph3.LocalDensityCaps
+import ErdosGraph3.LocalDensityGreedy
+import ErdosGraph3.LocalDensityBook
+import ErdosGraph3.LocalDensityExtremal
+import ErdosGraph3.LocalDensityPower
+import ErdosGraph3.LocalDensityJumps
+import ErdosGraph3.LocalDensityFour
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #667, LocalDensityJumps proves strict increases at
+q = choose(p−2,2) and q = choose(p−1,2) for every p ≥ 4.
+The first jump ends at exponent 1/2, the second at 1.
+With r = choose(p,2) − q ≥ 1 and p ≥ 3 the weighted local
+lemma gives c(p,q) ≤ (p−2)/r. At r = 2p−4, the estimates
+from #159 improve the finite square-root guarantee by a
+logarithmic factor. See https://erdosproblemaday.com/report/667
+for related arguments. We verify p = 3 and reduce p = 4
+to the open inequality c(4,3) > 1/2.
 
 For #159, BookDegreeResult proves R(C₄,Kₖ) ≤ (1+ε)(k/log k)²
 for large k. For K₂,ₜ₊₁ instead of C₄ multiply the right side
@@ -5064,4 +5094,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds159.Weight.four_cycle
 #print axioms Bounds159.Weight.all_bicliques
 #print axioms Bounds159.Weight.erdos159_log
+#print axioms Bounds667.card_edges
+#print axioms Bounds667.criterion
+#print axioms Bounds667.effective
+#print axioms Bounds667.upper
+#print axioms Bounds667.book_lower
+#print axioms Bounds667.log_lower
+#print axioms Bounds667.square_root
+#print axioms Bounds667.exact_mid
+#print axioms Bounds667.jump_mid
+#print axioms Bounds667.endpoint
+#print axioms Bounds667.jump_last
+#print axioms Bounds667.three
+#print axioms Bounds667.four_bounds
+#print axioms Bounds667.four_iff
 #print axioms Bounds562.Star.Graph.Model.count
