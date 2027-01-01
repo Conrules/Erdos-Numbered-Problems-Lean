@@ -633,9 +633,21 @@ import ErdosGraph3.ColexOutside
 import ErdosGraph3.ColexBoundary
 import ErdosGraph3.ColexTarget
 import ErdosGraph3.ColexStability
+import ErdosGraph3.SplitTrialAudit
+import ErdosGraph3.SplitTrialFloor
+import ErdosGraph3.SplitTrialPersistent
+import ErdosGraph3.SplitTrialExact
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 we check the exact strength of the
+selected-input condition. At one prescribed order it is
+equivalent to the corresponding Ramsey upper bound. For
+each fixed C, Targets C is equivalent to failure of #564.
+The positive alternative requires examples for one fixed
+length at all sufficiently large dyadic indices. These
+equivalences do not decide the growth of R₃.
 
 For #545, let G have no isolated vertices and binom(n,2)+t
 edges. Suppose n ≥ 180 and some n vertices span at least
@@ -4391,4 +4403,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.near_clique
 #print axioms Bounds545.erdos_545_additive
 #print axioms Bounds545.clique_range
+#print axioms Bounds562.Trial.target_iff
+#print axioms Bounds562.Trial.example_iff
+#print axioms Bounds562.Trial.size_floor
+#print axioms Bounds562.Trial.scale_lower
+#print axioms Bounds562.Trial.persistent_double
+#print axioms Bounds562.Trial.double_iff_persistent
+#print axioms Bounds562.Trial.fixed_iff_persistent
+#print axioms Bounds562.Trial.often_iff
+#print axioms Bounds562.Trial.targets_iff
+#print axioms Bounds562.Trial.targets_iff_failure
 #print axioms Bounds562.Star.Graph.Model.count
