@@ -330,9 +330,24 @@ import ErdosGraph3.TreeEditsDistance
 import ErdosGraph3.TreeEditsPacking
 import ErdosGraph3.TreeEditsMany
 import ErdosGraph3.TreeEditsSeparation
+import ErdosGraph3.TreeStableTiny
+import ErdosGraph3.TreeStableMixed
+import ErdosGraph3.TreeStableObstruction
+import ErdosGraph3.TreeStablePacks
+import ErdosGraph3.TreeStableIndependence
+import ErdosGraph3.TreeStablePlant
+import ErdosGraph3.TreeStableSharp
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564, on the same N-point cube of depth floor(k²/6), allow
+strictly fewer than N^(3γ) arbitrary edits to a two-node colouring,
+with 0 ≤ γ ≤ 1 fixed. The largest achievable size of a subset free
+of monochromatic k-sets is at least floor(N^γ) and below N^(γ+ε)
+for every ε > 0 eventually. A disjoint packing by monochromatic
+k-sets leaves fewer than N^(γ+ε) uncovered. For γ < 1 the previous
+packing exponents at all intersection scales persist after editing.
 
 For 564, the obstruction to colourings determined by two branching
 nodes persists under edits. At depth at least αk², take any induced
@@ -3620,3 +3635,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds564.Edits.many
 #print axioms Bounds564.Edits.triple_disjoint
 #print axioms Bounds564.Edits.separation
+#print axioms Bounds564.Edits.mixed
+#print axioms Bounds564.Edits.robust_blockers
+#print axioms Bounds564.Edits.robust
+#print axioms Bounds564.Edits.exceptional
+#print axioms Bounds564.Edits.any_exception
+#print axioms Bounds564.Edits.near_cover
+#print axioms Bounds564.Edits.sharp
