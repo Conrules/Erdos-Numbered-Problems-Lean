@@ -612,9 +612,23 @@ import ErdosGraph3.ChromaStableOne
 import ErdosGraph3.ChromaStableBudget
 import ErdosGraph3.ChromaStableDescent
 import ErdosGraph3.ChromaStableLinear
+import ErdosGraph3.ChromaRamseySurplus
+import ErdosGraph3.ChromaRamseyWeight
+import ErdosGraph3.ChromaRamseyLinear
+import ErdosGraph3.ChromaRamseyQuadratic
+import ErdosGraph3.ChromaRamseyPolynomial
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87 and every fixed positive integer C, there is a
+θ > 0 such that every k-chromatic graph G with at most
+Ck² edges satisfies
+  R(G) ≥ L (R(k)/L)^θ,  L = 2^(k/2)/4,  k ≥ 2.
+Thus R(G) > k^θ 2^(k/2)/4 for all sufficiently large k.
+The same holds with arbitrarily many edges if G contains a
+k-chromatic subgraph on at most Ck vertices. The exponent
+is explicit and very small. The full comparison is open.
 
 For #87, our density lemma applies at any fixed linear
 order. Suppose S is not k-colourable, 4|S| ≤ Mk with
@@ -4331,4 +4345,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.Stable.descent
 #print axioms Bounds87.Stable.linear
 #print axioms Bounds87.Stable.alternative
+#print axioms Bounds87.improve
+#print axioms Bounds87.linear_log
+#print axioms Bounds87.linear_core
+#print axioms Bounds87.erdos_87_interpolation
+#print axioms Bounds87.erdos_87_polynomial
 #print axioms Bounds562.Star.Graph.Model.count
