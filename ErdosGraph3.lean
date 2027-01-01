@@ -487,9 +487,18 @@ import ErdosGraph3.PairStarProduct
 import ErdosGraph3.PairStarScales
 import ErdosGraph3.PairStarErrors
 import ErdosGraph3.PairStarDyadic
+import ErdosGraph3.PairStarIndependent
+import ErdosGraph3.PairStarImage
+import ErdosGraph3.PairStarPadding
+import ErdosGraph3.PairStarGeneral
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+PairStarGeneral treats an arbitrary finite nonempty leaf list.
+It obtains tolerance 8n²b from indicator rectangle tests, with
+16nδ <= b and an explicit sharp exponent. Adding dummy leaves
+preserves the independent law after projection.
 
 PairStarDyadic proves a pair-kernel estimate motivated by Lemma 2.2
 of Hexagon 2612.02598v2. The lower tolerance on n = 2^m leaves is
@@ -4017,3 +4026,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.power_size
 #print axioms Bounds562.Star.total
 #print axioms Bounds562.Star.dyadic
+#print axioms Bounds562.Star.probe
+#print axioms Bounds562.Star.subprobe
+#print axioms Bounds562.Star.project
+#print axioms Bounds562.Star.star_pad
+#print axioms Bounds562.Star.embedded
+#print axioms Bounds562.Star.pair_stars
