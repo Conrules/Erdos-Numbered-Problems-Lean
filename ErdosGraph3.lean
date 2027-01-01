@@ -683,9 +683,36 @@ import ErdosGraph3.DegenerateReach
 import ErdosGraph3.DegenerateExcess
 import ErdosGraph3.DegenerateDisjoint
 import ErdosGraph3.DegenerateComponent
+import ErdosGraph3.BurrTailThin
+import ErdosGraph3.BurrTailCross
+import ErdosGraph3.BurrTailSingle
+import ErdosGraph3.BurrTailDiagonal
+import ErdosGraph3.BurrTailHandle
+import ErdosGraph3.BurrTailSpecial
+import ErdosGraph3.BurrTailMissing
+import ErdosGraph3.BurrTailPivot
+import ErdosGraph3.BurrTailMixed
+import ErdosGraph3.BurrTailEither
+import ErdosGraph3.BurrTailExact
+import ErdosGraph3.BurrTailOne
+import ErdosGraph3.BurrTailComponent
+import ErdosGraph3.BurrTailDelete
+import ErdosGraph3.BurrTailSmall
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 545, one of the exterior vertices may be joined to two core
+vertices. Arbitrarily branching trees may follow, so long as the
+total number of exterior vertices is at most n−2. For n ≥ 128
+the upper bound is R(n,n), with equality for a clique core.
+This uses the two-neighbour extension argument of Burr, Erdős,
+Faudree and Schelp (1989). We also allow arbitrary separate
+components subject to the original edge budget for n ≥ 524288.
+The latter case is checked by a common neighbour and the total
+edge count in the component of the clique.
+For n ≥ 128 and no isolates, at most two arbitrary edges outside
+an induced n-vertex subgraph already give the upper bound R(n,n).
 
 For 545 we also handle low degeneracy without any core assumption.
 If s = 2(floor(log₂ n)+1), n ≥ 128 and 2+2(s+1)s+s(s+3)d ≤ n,
@@ -4534,4 +4561,22 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Sparse.tight
 #print axioms Bounds545.Sparse.component_exact
 #print axioms Bounds545.Sparse.erdos_545_component
+#print axioms Bounds545.Bridge.Thin.twice
+#print axioms Bounds545.Bridge.Thin.one
+#print axioms Bounds545.Bridge.Thin.both
+#print axioms Bounds545.Bridge.Handle.remove
+#print axioms Bounds545.Bridge.special
+#print axioms Bounds545.Bridge.mixed
+#print axioms Bounds545.Bridge.either
+#print axioms Bounds545.Bridge.paired
+#print axioms Bounds545.Bridge.exact_clique
+#print axioms Bounds545.Bridge.separate
+#print axioms Bounds545.Bridge.one
+#print axioms Bounds545.Bridge.component_two
+#print axioms Bounds545.Bridge.erdos_545_two
+#print axioms Bounds545.Bridge.two_high
+#print axioms Bounds545.Bridge.forest_two
+#print axioms Bounds545.Bridge.classify
+#print axioms Bounds545.Bridge.at_most_two
+#print axioms Bounds545.Bridge.small_remainder
 #print axioms Bounds562.Star.Graph.Model.count
