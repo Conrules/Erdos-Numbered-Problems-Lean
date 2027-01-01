@@ -800,9 +800,27 @@ import ErdosGraph3.TriangleGapsCount
 import ErdosGraph3.TriangleGapsDensity
 import ErdosGraph3.TriangleGapsSublinear
 import ErdosGraph3.TriangleGapsRate
+import ErdosGraph3.TriangleWindowsBase
+import ErdosGraph3.TriangleWindowsGrowth
+import ErdosGraph3.TriangleWindowsCover
+import ErdosGraph3.TriangleWindowsMany
+import ErdosGraph3.TriangleWindowsNear
+import ErdosGraph3.TriangleWindowsProfile
+import ErdosGraph3.TriangleWindowsJoint
+import ErdosGraph3.TriangleWindowsResult
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Both limits in #544 hold on one set S meeting [n,(1+ε)n]
+for every sufficiently large n and each ε > 0. More precisely,
+if m ≥ 2, d ≥ 1, 4 d² ≤ m and 8 d³ ≤ log(m+2)−1, then some
+k in [m,m+2m/d] satisfies
+  (R(3,d+1)−1)/d ≤ R(3,k+1)−R(3,k) ≤ k/d.
+The left bound grows faster than d^x for every fixed 0 ≤ x < 1.
+We also give a finite lower count for the number of simultaneous
+witnesses on arbitrary intervals. No density-one claim is made
+for the set carrying both limits.
 
 For #544(ii), let d(k) = R(3,k+1) − R(3,k). The average
 of d(k) (log(k+2) − 1)/k for k = 2,...,N is at most two.
@@ -4911,4 +4929,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds544.estimate
 #print axioms Bounds544.erdos_544_ii_density
 #print axioms Bounds544.erdos_544_ii_rate
+#print axioms Bounds544.lower_sum
+#print axioms Bounds544.window
+#print axioms Bounds544.benchmark_power
+#print axioms Bounds544.unbounded
+#print axioms Bounds544.cover
+#print axioms Bounds544.simultaneous
+#print axioms Bounds544.abundance
+#print axioms Bounds544.exists_good
+#print axioms Bounds544.nearby
+#print axioms Bounds544.depth_grows
+#print axioms Bounds544.locate
+#print axioms Bounds544.increasing_gaps
+#print axioms Bounds544.sublinear
+#print axioms Bounds544.frequent
+#print axioms Bounds544.erdos_544_joint
 #print axioms Bounds562.Star.Graph.Model.count
