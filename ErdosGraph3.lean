@@ -724,9 +724,26 @@ import ErdosGraph3.ThreeEdgesRoots
 import ErdosGraph3.ThreeEdgesPair
 import ErdosGraph3.ThreeEdgesReduce
 import ErdosGraph3.ThreeEdgesObstruction
+import ErdosGraph3.ShortCriticalPair
+import ErdosGraph3.ShortCriticalTwo
+import ErdosGraph3.ShortCriticalFive
+import ErdosGraph3.ShortCriticalCurve
+import ErdosGraph3.ShortCriticalClique
+import ErdosGraph3.ShortCriticalDeficit
+import ErdosGraph3.ShortCriticalPrice
+import ErdosGraph3.ShortCriticalColex
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 87, chromatic number at least n ≥ 6 and fewer than
+binom(n,2)+2n−4 edges imply R(G) ≥ R(n,n). More generally,
+let 3(r+2) ≤ 2(n−1). If G has fewer than
+binom(n,2)+(r+2)(2n−r−5)/2 edges and chromatic number at
+least n, then R(G) ≥ R(n−r,n−r) ≥ (23/576)^r R(n,n).
+For 545 with n ≥ 6, chromatic number at least n implies
+a clique of order n under the original edge budget.
+The three-edge reduction applies with this hypothesis.
 
 For 545 with n ≥ 192 and t ≤ 3, suppose G contains K_n.
 The comparison holds with additive error at most one. Failure of
@@ -4650,4 +4667,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Three.obstruction
 #print axioms Bounds545.Three.erdos_545_three
 #print axioms Bounds545.Three.erdos_545_three_add_one
+#print axioms Bounds87.Short.short
+#print axioms Bounds87.Short.five
+#print axioms Bounds87.Short.lower
+#print axioms Bounds87.Short.clique
+#print axioms Bounds87.Short.almost
+#print axioms Bounds87.Short.erdos_87_exact_bound
+#print axioms Bounds87.Short.deficit_one
+#print axioms Bounds87.Short.gap_cost
+#print axioms Bounds87.Short.exact_shift
+#print axioms Bounds87.Short.erdos_87_edge_threshold
+#print axioms Bounds87.Short.main_clique
+#print axioms Bounds87.Short.erdos_545_chromatic
+#print axioms Bounds87.Short.erdos_545_reduction
 #print axioms Bounds562.Star.Graph.Model.count
