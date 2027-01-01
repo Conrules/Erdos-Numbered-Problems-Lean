@@ -519,9 +519,30 @@ import ErdosGraph3.StarCopiesExact
 import ErdosGraph3.StarCopiesRectangles
 import ErdosGraph3.StarCopiesSharp
 import ErdosGraph3.StarCopiesExtension
+import ErdosGraph3.SplitGameTree
+import ErdosGraph3.SplitGameMove
+import ErdosGraph3.SplitGameLink
+import ErdosGraph3.SplitGameRight
+import ErdosGraph3.SplitGameProject
+import ErdosGraph3.SplitGameGraft
+import ErdosGraph3.SplitGameStep
+import ErdosGraph3.SplitGameClosure
+import ErdosGraph3.SplitGameTermination
+import ErdosGraph3.SplitGamePruning
+import ErdosGraph3.SplitGameCompose
+import ErdosGraph3.SplitGameSimulate
+import ErdosGraph3.SplitGamePlay
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 the abstract copying game in Lemma 12.1
+of Hexagon 2612.02598v2 terminates. The proof uses only Std
+and permits arbitrary finite replacement sizes and arbitrary
+finite fresh edge budgets. Pruning, decreasing labels, and
+permuting siblings are allowed before and after each step.
+This addresses the termination argument, without asserting
+the analytic moves exist for the proposed splitting lemma.
 
 For #562 and #564 we verify the whole-list alternative of Lemma
 2.2 in Hexagon 2612.02598v2 for n leaves, with n+1 positions
@@ -4098,4 +4119,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Copies.pair_bound
 #print axioms Bounds562.Star.Copies.by_lists
 #print axioms Bounds562.Star.Copies.by_pairs
+#print axioms Bounds562.Game.project_spend
+#print axioms Bounds562.Game.closed
+#print axioms Bounds562.Game.graft
+#print axioms Bounds562.Game.move_wf
+#print axioms Bounds562.Game.simulate
+#print axioms Bounds562.Game.termination
+#print axioms Bounds562.Game.no_infinite_play
 #print axioms Bounds562.Star.Graph.Model.count
