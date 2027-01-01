@@ -395,9 +395,30 @@ import ErdosGraph3.RamseyOrbitNine
 import ErdosGraph3.RamseyOrbitTen
 import ErdosGraph3.RamseyOrbitTwelve
 import ErdosGraph3.RamseyOrbitSharp
+import ErdosGraph3.RamseyObstructionMinor
+import ErdosGraph3.RamseyObstructionClause
+import ErdosGraph3.RamseyObstructionSmall
+import ErdosGraph3.RamseyObstructionArms
+import ErdosGraph3.RamseyObstructionOne
+import ErdosGraph3.RamseyObstructionEmbed
+import ErdosGraph3.RamseyObstructionNecessity
+import ErdosGraph3.RamseyObstructionInput
+import ErdosGraph3.RamseyObstructionEquivalence
+import ErdosGraph3.RamseyObstructionNegative
+import ErdosGraph3.RamseyObstructionPositive
+import ErdosGraph3.RamseyObstructionExact
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For the ordered shape model, RamseyObstructionExact gives the
+exact (+1,+2) range for 3 ≤ r ≤ k with k ≥ 4, namely r ≥ 5 and
+k ≥ max(8,r+1). Each colour copies the input on caterpillars and
+the other edges use a Boolean function of the ordered shape.
+Even a function chosen after seeing the input satisfies the
+same obstruction. RamseyObstructionNegative excludes (+1,+1)
+in this model at every r ≥ 3 and k ≥ r. The unrestricted
+stepping questions and Erdős 562 are distinct from this model.
 
 RamseyOrbitSharp completes the (+1,+2) transfer at the first
 possible common floor r+1 for every r ≥ 7. We reduce the four
@@ -3767,3 +3788,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Orbit.sharp
 #print axioms Bounds562.Step.Orbit.bound
 #print axioms Bounds562.Step.Orbit.diagonal_bound
+#print axioms Bounds562.Step.Barrier.barrier6
+#print axioms Bounds562.Step.Barrier.barrier5
+#print axioms Bounds562.Step.Barrier.equivalence
+#print axioms Bounds562.Step.Barrier.not_both_one
+#print axioms Bounds562.Step.Barrier.not_low
+#print axioms Bounds562.Step.Barrier.uniform
+#print axioms Bounds562.Step.Barrier.classify
