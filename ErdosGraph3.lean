@@ -732,9 +732,24 @@ import ErdosGraph3.ShortCriticalClique
 import ErdosGraph3.ShortCriticalDeficit
 import ErdosGraph3.ShortCriticalPrice
 import ErdosGraph3.ShortCriticalColex
+import ErdosGraph3.ChromaLocalPatterns
+import ErdosGraph3.ChromaLocalCopies
+import ErdosGraph3.ChromaLocalCost
+import ErdosGraph3.ChromaLocalBudget
+import ErdosGraph3.ChromaLocalFinite
+import ErdosGraph3.ChromaLocalUniform
+import ErdosGraph3.ChromaLocalClose
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87, an n-vertex target missing at most d edges has
+  R(G) > 2 + (√2/e) 2^(n/2) (n − correction(n)) exp(−2d log n/(n−2))
+for n ≥ 6, where correction(n) = 3/2 log n + 3 − log 2 − log(2π)/2.
+For any c < √2/e this implies R(G) > c n 2^(n/2) for all
+large n if d log n ≤ ε n for a sufficiently small ε > 0.
+The latter lower bound holds also when n is the order of a
+critical core with logarithmic excess over its chromatic number.
 
 For 87, chromatic number at least n ≥ 6 and fewer than
 binom(n,2)+2n−4 edges imply R(G) ≥ R(n,n). More generally,
@@ -4680,4 +4695,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.Short.main_clique
 #print axioms Bounds87.Short.erdos_545_chromatic
 #print axioms Bounds87.Short.erdos_545_reduction
+#print axioms Bounds87.Dense.small_card
+#print axioms Bounds87.Dense.count_bad
+#print axioms Bounds87.Dense.trace
+#print axioms Bounds87.Dense.avoids
+#print axioms Bounds87.Dense.local_bound
+#print axioms Bounds87.Dense.compensate
+#print axioms Bounds87.Dense.criterion
+#print axioms Bounds87.Dense.finite_bound
+#print axioms Bounds87.Dense.linear
+#print axioms Bounds87.Dense.almost_complete
+#print axioms Bounds87.Dense.missing
+#print axioms Bounds87.Dense.close
 #print axioms Bounds562.Star.Graph.Model.count
