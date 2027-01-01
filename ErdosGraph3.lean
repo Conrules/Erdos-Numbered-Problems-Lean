@@ -717,9 +717,23 @@ import ErdosGraph3.CliqueEarPressure
 import ErdosGraph3.CliqueEarOpposite
 import ErdosGraph3.CliqueEarAlternative
 import ErdosGraph3.CliqueEarBound
+import ErdosGraph3.ThreeEdgesSingle
+import ErdosGraph3.ThreeEdgesHandle
+import ErdosGraph3.ThreeEdgesOuter
+import ErdosGraph3.ThreeEdgesRoots
+import ErdosGraph3.ThreeEdgesPair
+import ErdosGraph3.ThreeEdgesReduce
+import ErdosGraph3.ThreeEdgesObstruction
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 545 with n ≥ 192 and t ≤ 3, suppose G contains K_n.
+The comparison holds with additive error at most one. Failure of
+the exact inequality would force t = 3 and G to be K_n with
+a triangle sharing just one vertex. Moreover R(n,n)−R(n,n−1)
+would have to be 2n−2 and R(H(n,3)) would have to equal R(n,n).
+The comparison is exact for every other graph in this class.
 
 For 545, add a path of three edges between distinct vertices
 of an n-vertex core, then at most n−4 further vertices each
@@ -4625,4 +4639,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Ear.exact_ear
 #print axioms Bounds545.Ear.triangle
 #print axioms Bounds545.Ear.erdos_545_ear
+#print axioms Bounds545.Three.shape_one
+#print axioms Bounds545.Three.single
+#print axioms Bounds545.Three.high
+#print axioms Bounds545.Three.count_high
+#print axioms Bounds545.Three.outer
+#print axioms Bounds545.Three.remain
+#print axioms Bounds545.Three.reduce
+#print axioms Bounds545.Three.three
+#print axioms Bounds545.Three.obstruction
+#print axioms Bounds545.Three.erdos_545_three
+#print axioms Bounds545.Three.erdos_545_three_add_one
 #print axioms Bounds562.Star.Graph.Model.count
