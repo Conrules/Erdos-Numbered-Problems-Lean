@@ -428,9 +428,23 @@ import ErdosGraph3.RamseySquarePaint
 import ErdosGraph3.RamseySquareProduct
 import ErdosGraph3.RamseySquareJump
 import ErdosGraph3.RamseySquareScale
+import ErdosGraph3.RamseyEquivalentFour
+import ErdosGraph3.RamseyEquivalentDirected
+import ErdosGraph3.RamseyEquivalentThree
+import ErdosGraph3.RamseyEquivalentJump
+import ErdosGraph3.RamseyEquivalentCompare
+import ErdosGraph3.RamseyEquivalentAll
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+RamseyEquivalentAll proves the equivalence between Erdős 562 and
+Erdős 564. In fact each fixed r >= 3 is equivalent to the triple
+question. If L(r,k) is the (r-1)-fold natural logarithm of R(r,k),
+then for r >= 4, with j = floor((k+1-2(r-4))/2), eventually
+L(3,j)-eps <= L(r,k) <= L(3,k)+log 3+eps for every eps > 0.
+The first jump uses directed caterpillars and targets 2k-1.
+The common truth value remains undecided by these results.
 
 RamseySquareProduct gives a fixed-uniformity product for
 Erdős 562. If r ≥ 5, k ≥ r and m > (r−2)², then R_r(k+1,m)−1
@@ -3851,3 +3865,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Square.amplify
 #print axioms Bounds562.Step.Square.both
 #print axioms Bounds562.Step.Square.either
+#print axioms Bounds562.Step.Spine.four_step
+#print axioms Bounds562.Step.Spine.triple_step
+#print axioms Bounds562.Step.Spine.triple
+#print axioms Bounds562.Rado.chain
+#print axioms Bounds562.Rado.sandwich
+#print axioms Bounds562.Rado.scale
+#print axioms Bounds562.Rado.sufficient
+#print axioms Bounds562.Rado.fixed_iff
+#print axioms Bounds562.Rado.all_iff
+#print axioms Bounds562.Rado.one_iff_all
+#print axioms Bounds562.Rado.exceptional
