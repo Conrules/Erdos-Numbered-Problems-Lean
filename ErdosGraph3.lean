@@ -407,9 +407,31 @@ import ErdosGraph3.RamseyObstructionEquivalence
 import ErdosGraph3.RamseyObstructionNegative
 import ErdosGraph3.RamseyObstructionPositive
 import ErdosGraph3.RamseyObstructionExact
+import ErdosGraph3.RamseyDoubleMix
+import ErdosGraph3.RamseyDoubleRecursion
+import ErdosGraph3.RamseyDoubleBounds
+import ErdosGraph3.RamseyDoubleHalf
+import ErdosGraph3.RamseyLevelRead
+import ErdosGraph3.RamseyLevelHost
+import ErdosGraph3.RamseyLevelPair
+import ErdosGraph3.RamseyLevelForced
+import ErdosGraph3.RamseyLevelDigits
+import ErdosGraph3.RamseyLevelOrder
+import ErdosGraph3.RamseyLevelConsistent
+import ErdosGraph3.RamseyLevelPack
+import ErdosGraph3.RamseyLevelLimit
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+RamseyDoubleHalf shows that every strict majority in an extremal
+two-colouring for R_r(k) contains a monochromatic (k−1)-set of
+each colour, for k > r ≥ 3. RamseyLevelLimit gives a stronger
+barrier for a (+1,+1) step. Even allowing all other edges to be
+coloured freely, the increasing difference sequence and the
+single order pattern (2,3,…,r,1) impose a dimension bound under
+the stated consistency conditions. These are partial results
+related to Erdős 562 and 564.
 
 For the ordered shape model, RamseyObstructionExact gives the
 exact (+1,+2) range for 3 ≤ r ≤ k with k ≥ 4, namely r ≥ 5 and
@@ -3795,3 +3817,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Barrier.not_low
 #print axioms Bounds562.Step.Barrier.uniform
 #print axioms Bounds562.Step.Barrier.classify
+#print axioms Bounds562.Step.Two.odd
+#print axioms Bounds562.Step.Two.even
+#print axioms Bounds562.Step.Two.double
+#print axioms Bounds562.Step.Two.half
+#print axioms Bounds562.Step.Two.transversal
+#print axioms Bounds562.Step.Pattern.unavoidable
+#print axioms Bounds562.Step.Pattern.pack
+#print axioms Bounds562.Step.Pattern.extremal
+#print axioms Bounds562.Step.Pattern.ceiling
+#print axioms Bounds562.Step.Pattern.obstruction
