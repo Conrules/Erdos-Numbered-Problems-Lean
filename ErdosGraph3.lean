@@ -318,9 +318,32 @@ import ErdosGraph3.TreeBushGrowth
 import ErdosGraph3.TreeBushCover
 import ErdosGraph3.TreeBushEntropy
 import ErdosGraph3.TreeBushSubsets
+import ErdosGraph3.TreeEditsAlter
+import ErdosGraph3.TreeEditsAverage
+import ErdosGraph3.TreeEditsRatio
+import ErdosGraph3.TreeEditsCubic
+import ErdosGraph3.TreeEditsExponent
+import ErdosGraph3.TreeEditsScale
+import ErdosGraph3.TreeEditsArity
+import ErdosGraph3.TreeEditsBlock
+import ErdosGraph3.TreeEditsDistance
+import ErdosGraph3.TreeEditsPacking
+import ErdosGraph3.TreeEditsMany
+import ErdosGraph3.TreeEditsSeparation
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564, the obstruction to colourings determined by two branching
+nodes persists under edits. At depth at least αk², take any induced
+set of N leaves with log N at least β times the depth. For α, β, ε
+positive and k sufficiently large, reaching a colouring with no
+monochromatic k-set requires changing at least N^(3-ε) triples.
+There are at least N^((1-ε)r) monochromatic (k+1)-sets pairwise
+intersecting in fewer than r vertices, simultaneously in the sense
+that a packing exists for each r from 1 to k+1. The cube of height
+floor(k²/6) witnesses both the distance bound and the existence
+of unrestricted colourings avoiding a monochromatic k-set.
 
 For #564, allow arbitrary nonuniform binary trees. A path projects
 to a graph colouring. Together with the complete subtree bound this gives
@@ -3586,3 +3609,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds564.small_volume
 #print axioms Bounds564.sparse_bound
 #print axioms Bounds564.large_subset
+#print axioms Bounds564.Edits.sample
+#print axioms Bounds564.Edits.polynomial
+#print axioms Bounds564.Edits.cubic
+#print axioms Bounds564.Edits.blocking
+#print axioms Bounds564.Edits.all_blockers
+#print axioms Bounds564.Edits.far
+#print axioms Bounds564.Edits.distance
+#print axioms Bounds564.Edits.pack_block
+#print axioms Bounds564.Edits.many
+#print axioms Bounds564.Edits.triple_disjoint
+#print axioms Bounds564.Edits.separation
