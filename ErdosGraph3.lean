@@ -566,9 +566,22 @@ import ErdosGraph3.SplitTrialBoundary
 import ErdosGraph3.SplitTrialTarget
 import ErdosGraph3.SplitTrialBound
 import ErdosGraph3.SplitTrialCriterion
+import ErdosGraph3.SplitTrialPlain
+import ErdosGraph3.SplitTrialDensity
+import ErdosGraph3.SplitTrialResist
+import ErdosGraph3.SplitTrialTransition
+import ErdosGraph3.SplitTrialPositive
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 a positive answer at even one fixed
+uniformity would force examples with a specific change of
+ordinary clique densities. They have robust pair coverage and
+small densities at the larger size. Under every allowed law
+shift some class still forces a dense child at half that size,
+even after the specified deletions and any n-way refinement.
+No nonconstant pair weights occur in the conclusion.
 
 For #562 and #564 we connect the insertion, activity and copying
 arguments to the short-prefix bound. At a nonempty level only
@@ -4217,4 +4230,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Trial.against_each
 #print axioms Bounds562.Trial.against_triples
 #print axioms Bounds562.Trial.barriers
+#print axioms Bounds562.Trial.fits_products
+#print axioms Bounds562.Trial.ordinary_upper
+#print axioms Bounds562.Trial.ordinary_lower
+#print axioms Bounds562.Trial.resist
+#print axioms Bounds562.Trial.transition
+#print axioms Bounds562.Trial.from_double
+#print axioms Bounds562.Trial.from_fixed
 #print axioms Bounds562.Star.Graph.Model.count
