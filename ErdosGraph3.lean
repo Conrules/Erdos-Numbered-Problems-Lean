@@ -878,9 +878,36 @@ import ErdosGraph3.LocalDensityExtremal
 import ErdosGraph3.LocalDensityPower
 import ErdosGraph3.LocalDensityJumps
 import ErdosGraph3.LocalDensityFour
+import ErdosGraph3.SquareThinWalk
+import ErdosGraph3.SquareThinSparse
+import ErdosGraph3.SquareThinContain
+import ErdosGraph3.SquareThinTag
+import ErdosGraph3.SquareThinMixed
+import ErdosGraph3.SquareThinTrace
+import ErdosGraph3.SquareThinCount
+import ErdosGraph3.SquareThinSelection
+import ErdosGraph3.SquareThinProduce
+import ErdosGraph3.SquareThinTransfer
+import ErdosGraph3.SquareThinImproved
+import ErdosGraph3.SquareThinPower
+import ErdosGraph3.SquareThinForward
+import ErdosGraph3.SquareThinInverse
+import ErdosGraph3.SquareThinEquivalent
+import ErdosGraph3.SquareThinExponent
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+SquareThinExponent proves that #667 at p = 4 is equivalent
+to #159. In fact the infimum of the positive exponents u for
+which R(C₄,Kₖ) = O(k^u) equals 1/c(4,3). For the harder
+direction, select edges of a C₄-free graph with one bit per
+triangle. Both colours meet every original triangle. When S
+becomes independent, each original edge in S fixes a distinct
+bit. Counting assignments and applying the bounded-book
+estimate gives H(4,3,n) log((b+1)/2) ≤ (2b−2) k whenever
+n < R(C₄,Kₖ₊₁), n ≤ 2^b and b ≥ 1. The equivalence leaves
+the common power-saving question open.
 
 For #667, LocalDensityJumps proves strict increases at
 q = choose(p−2,2) and q = choose(p−1,2) for every p ≥ 4.
@@ -5108,4 +5135,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.three
 #print axioms Bounds667.four_bounds
 #print axioms Bounds667.four_iff
+#print axioms Bounds667.Square.local_cap
+#print axioms Bounds667.Square.ramsey_lower
+#print axioms Bounds667.Square.count
+#print axioms Bounds667.Square.selection
+#print axioms Bounds667.Square.thinning
+#print axioms Bounds667.Square.ramsey_transfer
+#print axioms Bounds667.Square.improved
+#print axioms Bounds667.Square.estimate
+#print axioms Bounds667.Square.Upper.lower
+#print axioms Bounds667.Square.upper_of_gap
+#print axioms Bounds667.Square.four_equivalent
+#print axioms Bounds667.Square.necessary
+#print axioms Bounds667.Square.exponent
+#print axioms Bounds667.Square.erdos667_four_iff_erdos159
 #print axioms Bounds562.Star.Graph.Model.count
