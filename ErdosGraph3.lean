@@ -753,9 +753,30 @@ import ErdosGraph3.ChromaInterpolateCenter
 import ErdosGraph3.ChromaInterpolateLog
 import ErdosGraph3.ChromaInterpolateNineteen
 import ErdosGraph3.ChromaInterpolateFraction
+import ErdosGraph3.RigidTriangleGap
+import ErdosGraph3.RigidTrianglePair
+import ErdosGraph3.RigidTriangleState
+import ErdosGraph3.RigidTriangleSupport
+import ErdosGraph3.RigidTriangleUnique
+import ErdosGraph3.RigidTriangleOutside
+import ErdosGraph3.RigidTriangleCritical
+import ErdosGraph3.RigidTriangleCover
+import ErdosGraph3.RigidTriangleBlocks
+import ErdosGraph3.RigidTriangleHall
+import ErdosGraph3.RigidTriangleExceptional
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545, suppose a colouring of R(n,n) vertices avoids
+a clique with an attached triangle, where n is sufficiently
+large. It has exactly one monochromatic n-clique X, say
+red. Deleting any x in X leaves an (n,n)-critical colouring.
+Its blue neighbourhood is (n,n−1)-critical. Its red neighbours
+outside X form a blue (n−1)-clique and a minimum transversal
+of all blue (n−1)-cliques outside X. Between the two set
+differences of any two such transversals each colour has
+a perfect matching. These are necessary conditions.
 
 For #87, write L = c K 2^(K/2) with 0 < c < √2/e fixed.
 All K-chromatic graphs for sufficiently large K satisfy
@@ -4762,4 +4783,22 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.Dense.nineteen
 #print axioms Bounds87.Dense.nine_tenths
 #print axioms Bounds87.Dense.erdos_87_nineteen
+#print axioms Bounds545.Rigid.eventually_wide
+#print axioms Bounds545.Rigid.high
+#print axioms Bounds545.Rigid.joint
+#print axioms Bounds545.Rigid.orient
+#print axioms Bounds545.Rigid.State.lock
+#print axioms Bounds545.Rigid.State.unique
+#print axioms Bounds545.Rigid.State.only
+#print axioms Bounds545.Rigid.State.few
+#print axioms Bounds545.Rigid.State.external
+#print axioms Bounds545.Rigid.State.off_diagonal
+#print axioms Bounds545.Rigid.State.transversal
+#print axioms Bounds545.Rigid.State.minimum
+#print axioms Bounds545.Rigid.State.rectangle
+#print axioms Bounds545.Rigid.State.matchings
+#print axioms Bounds545.Rigid.classify
+#print axioms Bounds545.Rigid.alone
+#print axioms Bounds545.Rigid.exceptional
+#print axioms Bounds545.Rigid.erdos_545_exceptional
 #print axioms Bounds562.Star.Graph.Model.count
