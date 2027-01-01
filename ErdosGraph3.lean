@@ -532,9 +532,20 @@ import ErdosGraph3.SplitGamePruning
 import ErdosGraph3.SplitGameCompose
 import ErdosGraph3.SplitGameSimulate
 import ErdosGraph3.SplitGamePlay
+import ErdosGraph3.SplitGameBank
+import ErdosGraph3.SplitGameFunding
+import ErdosGraph3.SplitGameCopy
+import ErdosGraph3.SplitGameAction
+import ErdosGraph3.SplitGameCredit
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 the tree game also terminates with vertex
+credits alone if every crossing immediately pays at the new
+root. Edge labels of the credit-only actions no longer enter
+the copying rule. The sum of endpoint credits funds each edge,
+including the branch back to the previous active site.
 
 For #562 and #564 the abstract copying game in Lemma 12.1
 of Hexagon 2612.02598v2 terminates. The proof uses only Std
@@ -4126,4 +4137,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Game.simulate
 #print axioms Bounds562.Game.termination
 #print axioms Bounds562.Game.no_infinite_play
+#print axioms Bounds562.Game.lift_copy
+#print axioms Bounds562.Game.Paid.funded
+#print axioms Bounds562.Game.paid_wf
+#print axioms Bounds562.Game.no_paid_run
 #print axioms Bounds562.Star.Graph.Model.count
