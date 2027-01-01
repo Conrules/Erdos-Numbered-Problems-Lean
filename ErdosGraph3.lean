@@ -739,9 +739,26 @@ import ErdosGraph3.ChromaLocalBudget
 import ErdosGraph3.ChromaLocalFinite
 import ErdosGraph3.ChromaLocalUniform
 import ErdosGraph3.ChromaLocalClose
+import ErdosGraph3.ChromaLocalMiddle
+import ErdosGraph3.ChromaLocalSurplus
+import ErdosGraph3.ChromaLocalWindow
+import ErdosGraph3.ChromaLocalRange
+import ErdosGraph3.ChromaLocalShift
+import ErdosGraph3.ChromaLocalTwice
+import ErdosGraph3.ChromaLocalConverse
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87, fix 0 < c < √2/e. A graph of chromatic number
+at least K has R(G) > c K 2^(K/2) for all large K if
+  |V| ≤ 2(K−1) − 36 log(2K), or
+  |E| ≤ (K−1)(K−1 − 18 log(2K)).
+The constant doubles if G contains no K-clique. With
+36 replaced by 40 and 18 by 20, a fixed upper bound
+on R(G)/(K 2^(K/2)) implies a bounded clique deficit.
+This gives a positive fraction of R(K,K) under these
+hypotheses. Cases of #87 outside them remain open.
 
 For #87, an n-vertex target missing at most d edges has
   R(G) > 2 + (√2/e) 2^(n/2) (n − correction(n)) exp(−2d log n/(n−2))
@@ -4707,4 +4724,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.Dense.almost_complete
 #print axioms Bounds87.Dense.missing
 #print axioms Bounds87.Dense.close
+#print axioms Bounds87.Dense.gain
+#print axioms Bounds87.Dense.surplus
+#print axioms Bounds87.Dense.window
+#print axioms Bounds87.Dense.core_for
+#print axioms Bounds87.Dense.size_gain
+#print axioms Bounds87.Dense.shift
+#print axioms Bounds87.Dense.twice
+#print axioms Bounds87.Dense.erdos_87_alternative
+#print axioms Bounds87.Dense.bounded_gap
+#print axioms Bounds87.Dense.erdos_87_relative
 #print axioms Bounds562.Star.Graph.Model.count
