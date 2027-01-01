@@ -617,9 +617,34 @@ import ErdosGraph3.ChromaRamseyWeight
 import ErdosGraph3.ChromaRamseyLinear
 import ErdosGraph3.ChromaRamseyQuadratic
 import ErdosGraph3.ChromaRamseyPolynomial
+import ErdosGraph3.ColexBase
+import ErdosGraph3.ColexEmbed
+import ErdosGraph3.ColexCommon
+import ErdosGraph3.ColexSparse
+import ErdosGraph3.ColexLight
+import ErdosGraph3.ColexPack
+import ErdosGraph3.ColexTrim
+import ErdosGraph3.ColexQuarter
+import ErdosGraph3.ColexRemoval
+import ErdosGraph3.ColexFinite
+import ErdosGraph3.ColexBinomial
+import ErdosGraph3.ColexThird
+import ErdosGraph3.ColexOutside
+import ErdosGraph3.ColexBoundary
+import ErdosGraph3.ColexTarget
+import ErdosGraph3.ColexStability
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545, let G have no isolated vertices and binom(n,2)+t
+edges. Suppose n ≥ 180 and some n vertices span at least
+binom(n,2)−d edges, where t+d ≤ n/128. Then
+  R(G) ≤ R(n) + 2^(n/3) ≤ R(H(n,t)) + 2^(n/3).
+This includes arbitrary extensions of a clique with up to
+n/128 more edges. Both Ramsey numbers in that special case
+are between R(n) and R(n) + 2^(n/3). This is an additive
+estimate. The full extremal comparison remains open.
 
 For #87 and every fixed positive integer C, there is a
 θ > 0 such that every k-chromatic graph G with at most
@@ -4350,4 +4375,20 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.linear_core
 #print axioms Bounds87.erdos_87_interpolation
 #print axioms Bounds87.erdos_87_polynomial
+#print axioms Bounds545.target_lower
+#print axioms Bounds545.Shape.embed
+#print axioms Bounds545.Shape.common
+#print axioms Bounds545.Shape.sparse
+#print axioms Bounds545.Light.pack
+#print axioms Bounds545.Packed.trim
+#print axioms Bounds545.Packed.quarter
+#print axioms Bounds545.two_blocks
+#print axioms Bounds545.Shape.finite
+#print axioms Bounds545.Shape.third
+#print axioms Bounds545.shape_of_cost
+#print axioms Bounds545.shape_of_clique
+#print axioms Bounds545.target_range
+#print axioms Bounds545.near_clique
+#print axioms Bounds545.erdos_545_additive
+#print axioms Bounds545.clique_range
 #print axioms Bounds562.Star.Graph.Model.count
