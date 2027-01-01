@@ -386,9 +386,24 @@ import ErdosGraph3.RamseyOptimalRows
 import ErdosGraph3.RamseyOptimalLift
 import ErdosGraph3.RamseyOptimalCertify
 import ErdosGraph3.RamseyOptimalSharp
+import ErdosGraph3.RamseyOrbitAlign
+import ErdosGraph3.RamseyOrbitList
+import ErdosGraph3.RamseyOrbitRules
+import ErdosGraph3.RamseyOrbitCheck
+import ErdosGraph3.RamseyOrbitEight
+import ErdosGraph3.RamseyOrbitNine
+import ErdosGraph3.RamseyOrbitTen
+import ErdosGraph3.RamseyOrbitTwelve
+import ErdosGraph3.RamseyOrbitSharp
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+RamseyOrbitSharp completes the (+1,+2) transfer at the first
+possible common floor r+1 for every r ≥ 7. We reduce the four
+outstanding finite cases by a symmetry argument for minors of
+split trees. This settles the threshold question in that range.
+The full growth question of Erdős 562 remains open.
 
 For Erdős 562, RamseyOptimalSharp determines the least common
 threshold r+1 for the asymmetric (+1,+2) step whenever r ≥ 13
@@ -3748,3 +3763,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Optimal.sharp
 #print axioms Bounds562.Step.Optimal.bound
 #print axioms Bounds562.Step.Optimal.diagonal_bound
+#print axioms Bounds562.Step.Orbit.transfer
+#print axioms Bounds562.Step.Orbit.sharp
+#print axioms Bounds562.Step.Orbit.bound
+#print axioms Bounds562.Step.Orbit.diagonal_bound
