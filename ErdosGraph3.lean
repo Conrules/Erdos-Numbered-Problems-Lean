@@ -746,9 +746,26 @@ import ErdosGraph3.ChromaLocalRange
 import ErdosGraph3.ChromaLocalShift
 import ErdosGraph3.ChromaLocalTwice
 import ErdosGraph3.ChromaLocalConverse
+import ErdosGraph3.ChromaInterpolateEdge
+import ErdosGraph3.ChromaInterpolateSquare
+import ErdosGraph3.ChromaInterpolateShort
+import ErdosGraph3.ChromaInterpolateCenter
+import ErdosGraph3.ChromaInterpolateLog
+import ErdosGraph3.ChromaInterpolateNineteen
+import ErdosGraph3.ChromaInterpolateFraction
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87, write L = c K 2^(K/2) with 0 < c < √2/e fixed.
+All K-chromatic graphs for sufficiently large K satisfy
+  R(G)^19 > R(K,K) L^18
+if 10 |E| ≤ 9 (K−1)² or if a K-chromatic subgraph has
+at most 14(K−1)/9 vertices. For the wider edge range
+  |E| ≤ (K−1)² − 666 log²(2K)
+we prove R(G) > L, strengthened to R(G) > 2L when
+the clique number is below K. These hypotheses and
+estimates still leave both general questions open.
 
 For #87, fix 0 < c < √2/e. A graph of chromatic number
 at least K has R(G) > c K 2^(K/2) for all large K if
@@ -4734,4 +4751,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.Dense.erdos_87_alternative
 #print axioms Bounds87.Dense.bounded_gap
 #print axioms Bounds87.Dense.erdos_87_relative
+#print axioms Bounds87.Dense.parabola
+#print axioms Bounds87.Dense.save
+#print axioms Bounds87.Dense.edge_range
+#print axioms Bounds87.Dense.erdos_87_near_square
+#print axioms Bounds87.Dense.bounded_gap_square
+#print axioms Bounds87.Dense.short_gain
+#print axioms Bounds87.Dense.center_bound
+#print axioms Bounds87.Dense.cap
+#print axioms Bounds87.Dense.nineteen
+#print axioms Bounds87.Dense.nine_tenths
+#print axioms Bounds87.Dense.erdos_87_nineteen
 #print axioms Bounds562.Star.Graph.Model.count
