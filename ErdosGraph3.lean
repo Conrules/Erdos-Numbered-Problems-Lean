@@ -452,9 +452,27 @@ import ErdosGraph3.SplitRamseyTargets
 import ErdosGraph3.SplitRamseySize
 import ErdosGraph3.SplitRamseyCubic
 import ErdosGraph3.SplitRamseyConclusion
+import ErdosGraph3.EarlyRamseyMass
+import ErdosGraph3.EarlyRamseyForward
+import ErdosGraph3.EarlyRamseyPotential
+import ErdosGraph3.EarlyRamseyLabels
+import ErdosGraph3.EarlyRamseyPrice
+import ErdosGraph3.EarlyRamseySelection
+import ErdosGraph3.EarlyRamseyTerminal
+import ErdosGraph3.EarlyRamseyArrange
+import ErdosGraph3.EarlyRamseyInitial
+import ErdosGraph3.EarlyRamseyStop
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+EarlyRamseyStop proves a weighted Erdős–Rado lemma independently
+of the splitting hypothesis. At most q graphs carry labels on pairs.
+If they cover probability at least 1/2 after every density change
+of log cost r, and blue n-sets are absent, there is a lower bound
+on the weighted number of red a-sets in a single label. Both log
+budgets can be taken equal to (8+q+a+q*choose(a+n,a))^3. The proof
+combines ordered selection with a potential on forbidden sets.
 
 SplitRamseyConclusion is a conditional negative result for Erdős
 562 and 564. From an explicit dyadic fragment of the proposed
@@ -3921,3 +3939,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Split.negative_each
 #print axioms Bounds562.Split.negative_564
 #print axioms Bounds562.Split.negative_562
+#print axioms Bounds562.Early.forward
+#print axioms Bounds562.Early.candidates
+#print axioms Bounds562.Early.charged
+#print axioms Bounds562.Early.pick
+#print axioms Bounds562.Early.choose_label
+#print axioms Bounds562.Early.selection
+#print axioms Bounds562.Early.finish
+#print axioms Bounds562.Early.arrange
+#print axioms Bounds562.Early.initial
+#print axioms Bounds562.Early.abundant
+#print axioms Bounds562.Early.stop
