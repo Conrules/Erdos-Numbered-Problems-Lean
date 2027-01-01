@@ -571,9 +571,26 @@ import ErdosGraph3.SplitTrialDensity
 import ErdosGraph3.SplitTrialResist
 import ErdosGraph3.SplitTrialTransition
 import ErdosGraph3.SplitTrialPositive
+import ErdosGraph3.ChromaRamseyBase
+import ErdosGraph3.ChromaRamseyMono
+import ErdosGraph3.ChromaRamseyClique
+import ErdosGraph3.ChromaRamseyPairs
+import ErdosGraph3.ChromaRamseyCore
+import ErdosGraph3.ChromaRamseyEdges
+import ErdosGraph3.ChromaRamseyShort
+import ErdosGraph3.ChromaRamseyProportion
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87 write R(G) for the diagonal graph Ramsey number.
+If G is k-chromatic and k ≥ 2, we prove R(G) ≥ (23/576)^d R(k)
+whenever G has a clique of order at least k−d, has at most
+(k+d)(k−1)/2 edges, or contains a k-chromatic subgraph on
+at most k+d vertices. This proves the constant comparison
+for every bounded d. Given ε in (0,1), even a sufficiently
+small positive fraction of k for d gives R(G) > (1−ε)^k R(k).
+The questions for general k-chromatic graphs remain open.
 
 For #562 and #564 a positive answer at even one fixed
 uniformity would force examples with a specific change of
@@ -4237,4 +4254,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Trial.transition
 #print axioms Bounds562.Trial.from_double
 #print axioms Bounds562.Trial.from_fixed
+#print axioms Bounds87.finite_short
+#print axioms Bounds87.erdos_87_bounded
+#print axioms Bounds87.erdos_87_proportional
 #print axioms Bounds562.Star.Graph.Model.count
