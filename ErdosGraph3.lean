@@ -292,9 +292,33 @@ import ErdosGraph3.TreeTripleBit
 import ErdosGraph3.TreeTripleCell
 import ErdosGraph3.TreeTripleNode
 import ErdosGraph3.TreeTripleOrdered
+import ErdosGraph3.TreePriceEta
+import ErdosGraph3.TreePriceModulus
+import ErdosGraph3.TreePriceSlope
+import ErdosGraph3.TreePriceComplement
+import ErdosGraph3.TreePriceCross
+import ErdosGraph3.TreePriceSmall
+import ErdosGraph3.TreePriceBranches
+import ErdosGraph3.TreePriceCurve
+import ErdosGraph3.TreePriceCost
+import ErdosGraph3.TreePriceChange
+import ErdosGraph3.TreePriceWeight
+import ErdosGraph3.TreePriceEnvelope
+import ErdosGraph3.TreePriceHeight
+import ErdosGraph3.TreePriceLimit
+import ErdosGraph3.TreePriceUnrestricted
+import ErdosGraph3.TreePriceSeparation
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Strengthen the #564 tree obstruction to a subquadratic bound.
+If neither colour admits k+1 leaves, the height plus one is at most
+k² divided by (1+2 log k)^(1/100000). In particular at height floor(k²/6)
+every such tree colouring forces a monochromatic k-set for sufficiently
+large k, even though an unrestricted colouring on the same vertices
+can avoid one. The proof treats arbitrary functions of the two branching
+nodes, with an independent rule at each side of every fork.
 
 For #564, obstruct a class of binary-tree constructions. A crossing
 triple can depend on its two branching nodes and on the side containing
@@ -3519,3 +3543,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds564.Cube.LocalRule.product
 #print axioms Bounds564.Cube.OrderedRule.local_rule
 #print axioms Bounds564.Cube.OrderedRule.witness
+#print axioms Bounds564.Profile.cross
+#print axioms Bounds564.Profile.branches
+#print axioms Bounds564.Profile.change_bound
+#print axioms Bounds564.Profile.ratio
+#print axioms Bounds564.Profile.envelope
+#print axioms Bounds564.Profile.formula
+#print axioms Bounds564.Profile.height
+#print axioms Bounds564.Profile.rate
+#print axioms Bounds564.Profile.subquadratic
+#print axioms Bounds564.Profile.cube_limit
+#print axioms Bounds564.Profile.unrestricted
+#print axioms Bounds564.Profile.separate_range
+#print axioms Bounds564.Profile.separate
+#print axioms Bounds564.Profile.ordered_separation
