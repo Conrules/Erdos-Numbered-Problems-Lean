@@ -642,9 +642,21 @@ import ErdosGraph3.ColexObstruction
 import ErdosGraph3.ColexRoom
 import ErdosGraph3.ColexSeparate
 import ErdosGraph3.ColexComparison
+import ErdosGraph3.GapCloneParts
+import ErdosGraph3.GapCloneRed
+import ErdosGraph3.GapCloneBlue
+import ErdosGraph3.GapCloneGraph
+import ErdosGraph3.GapCloneCheck
+import ErdosGraph3.GapCloneRoot
+import ErdosGraph3.GapCloneIncrease
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545 and #812(ii) the one-step inequality of Xu,
+Shao and Radziszowski (2011) is formalized. For k ≥ 5,
+m ≥ 2 we have R(k,m+1) ≥ R(k,m)+2k−2, and hence
+R(k+1) ≥ R(k)+4k−2. The latter remains a linear bound.
 
 For #545 in the same near-clique range, write q = t+d.
 If n R(n,n-1) + q R(n) ≤ n R(n), the comparison holds
@@ -4433,4 +4445,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.target_exact
 #print axioms Bounds545.erdos_545_gap
 #print axioms Bounds545.clique_exact
+#print axioms RamseyGaps.Clone.expand_safe
+#print axioms RamseyGaps.Clone.increment
+#print axioms RamseyGaps.Clone.root
+#print axioms RamseyGaps.Clone.increase
+#print axioms RamseyGaps.Clone.step
+#print axioms RamseyGaps.Clone.diagonal
 #print axioms Bounds562.Star.Graph.Model.count
