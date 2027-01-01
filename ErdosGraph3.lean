@@ -434,9 +434,36 @@ import ErdosGraph3.RamseyEquivalentThree
 import ErdosGraph3.RamseyEquivalentJump
 import ErdosGraph3.RamseyEquivalentCompare
 import ErdosGraph3.RamseyEquivalentAll
+import ErdosGraph3.SplitRamseyLaw
+import ErdosGraph3.SplitRamseyIntegrate
+import ErdosGraph3.SplitRamseyBlock
+import ErdosGraph3.SplitRamseyCross
+import ErdosGraph3.SplitRamseyWeights
+import ErdosGraph3.SplitRamseyRare
+import ErdosGraph3.SplitRamseyPair
+import ErdosGraph3.SplitRamseyCover
+import ErdosGraph3.SplitRamseyPlan
+import ErdosGraph3.SplitRamseyRefine
+import ErdosGraph3.SplitRamseyHypothesis
+import ErdosGraph3.SplitRamseyDepth
+import ErdosGraph3.SplitRamseyRadius
+import ErdosGraph3.SplitRamseyBudget
+import ErdosGraph3.SplitRamseyTargets
+import ErdosGraph3.SplitRamseySize
+import ErdosGraph3.SplitRamseyCubic
+import ErdosGraph3.SplitRamseyConclusion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+SplitRamseyConclusion is a conditional negative result for Erdős
+562 and 564. From an explicit dyadic fragment of the proposed
+splitting lemma in Hexagon 2612.02598v2 it deduces an upper bound
+of order (log k)^3 for the (r-1)-fold logarithm at every fixed
+r >= 3. SplitRamseyHypothesis defines Splitting C. Its existence
+remains unproved. The deduction includes the pair weights, the
+exceptional event under the independent law, the simultaneous
+refinements and explicit parameter choices.
 
 RamseyEquivalentAll proves the equivalence between Erdős 562 and
 Erdős 564. In fact each fixed r >= 3 is equivalent to the triple
@@ -3876,3 +3903,21 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Rado.all_iff
 #print axioms Bounds562.Rado.one_iff_all
 #print axioms Bounds562.Rado.exceptional
+#print axioms Bounds562.Split.integrate
+#print axioms Bounds562.Split.Fresh.append
+#print axioms Bounds562.Split.Bundle.bounds
+#print axioms Bounds562.Split.descend
+#print axioms Bounds562.Split.Rare.pair
+#print axioms Bounds562.Split.next_level
+#print axioms Bounds562.Split.refine_all
+#print axioms Bounds562.Split.contradiction_at
+#print axioms Bounds562.Split.Schedule.forces
+#print axioms Bounds562.Split.Ready.schedule
+#print axioms Bounds562.Split.Ready.bound
+#print axioms Bounds562.Split.cubic
+#print axioms Bounds562.Split.compare
+#print axioms Bounds562.Split.polylog
+#print axioms Bounds562.Split.subpower
+#print axioms Bounds562.Split.negative_each
+#print axioms Bounds562.Split.negative_564
+#print axioms Bounds562.Split.negative_562
