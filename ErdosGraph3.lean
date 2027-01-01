@@ -828,9 +828,31 @@ import ErdosGraph3.TriangleInterfaceTriple
 import ErdosGraph3.TriangleInterfaceFour
 import ErdosGraph3.TriangleInterfaceBudget
 import ErdosGraph3.TriangleInterfaceGain
+import ErdosGraph3.TriangleUniversalGlue
+import ErdosGraph3.TriangleUniversalCompatible
+import ErdosGraph3.TriangleUniversalConverse
+import ErdosGraph3.TriangleUniversalWorks
+import ErdosGraph3.TriangleUniversalTests
+import ErdosGraph3.TriangleUniversalContacts
+import ErdosGraph3.TriangleUniversalProject
+import ErdosGraph3.TriangleUniversalResult
+import ErdosGraph3.TriangleUniversalTable
+import ErdosGraph3.TriangleUniversalConditions
+import ErdosGraph3.TriangleUniversalSharp
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #544(i), the gain of four is optimal for any fixed
+local replacement that works for every triangle-free input
+with at most two contacts per outside vertex. No projection
+hypothesis is necessary. Two exterior graphs suffice as tests,
+a single edge and an independent set as large as the old piece.
+The first tests preservation of triangle-freeness, the second
+tests whether the independence number increases by at most
+one. We verify attainment via the four-cycle substitution
+of Cinna Davis (December 2026). This does not rule out
+constructions exploiting properties of the ambient graph.
 
 For #544(i) there is an obstruction to local substitution.
 Consider any finite triangle-free piece and a replacement.
@@ -4987,4 +5009,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds544.Interface.Rule.at_most_four
 #print axioms Bounds544.Interface.Rule.cost
 #print axioms Bounds544.Interface.Rule.gain
+#print axioms Bounds544.Interface.Compatible.triangle_free
+#print axioms Bounds544.Interface.compatible
+#print axioms Bounds544.Interface.Rule.universal
+#print axioms Bounds544.Interface.Universal.tests
+#print axioms Bounds544.Interface.Tests.contacts
+#print axioms Bounds544.Interface.Tests.project
+#print axioms Bounds544.Interface.test_iff
+#print axioms Bounds544.Interface.universal_iff
+#print axioms Bounds544.Interface.Universal.gain
+#print axioms Bounds544.Interface.obstruction
+#print axioms Bounds544.Interface.davis
+#print axioms Bounds544.Interface.sharp
 #print axioms Bounds562.Star.Graph.Model.count
