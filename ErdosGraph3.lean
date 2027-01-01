@@ -584,9 +584,30 @@ import ErdosGraph3.ChromaRamseyImages
 import ErdosGraph3.ChromaRamseyLog
 import ErdosGraph3.ChromaRamseyDensity
 import ErdosGraph3.ChromaRamseyAll
+import ErdosGraph3.ChromaTuttePairs
+import ErdosGraph3.ChromaTutteParity
+import ErdosGraph3.ChromaTuttePad
+import ErdosGraph3.ChromaTutteLabel
+import ErdosGraph3.ChromaTutteLinks
+import ErdosGraph3.ChromaTuttePart
+import ErdosGraph3.ChromaTutteMissing
+import ErdosGraph3.ChromaTutteCritical
+import ErdosGraph3.ChromaRamseyBlend
+import ErdosGraph3.ChromaRamseyCoreGain
+import ErdosGraph3.ChromaRamseyTwentyNine
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87, if a (k+1)-chromatic graph G has a critical
+core of order at most 3k/2, or at most 3k²/4 edges for
+G itself and k positive, then
+  R(G)^29 ≥ R(k+1) 2^(14k−28/(k+1)).
+We obtain a positive weight on log R(k+1) throughout
+the range of core orders at most (2−δ)k for fixed δ
+in (0,1). A cut from Tutte's theorem shows that the
+critical core on k+1+t vertices misses at most t(t+1)
+edges. The interpolation uses the #812 ratio estimate.
 
 For #87 we verify the first moment lower bound
 R(G) ≥ 2^((k−1)/2−1/k) on every finite k-chromatic graph,
@@ -4274,4 +4295,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.uniform
 #print axioms Bounds87.beats
 #print axioms Bounds87.erdos_87_epsilon
+#print axioms Bounds87.Separator.near_complete
+#print axioms Bounds87.interpolate_clique
+#print axioms Bounds87.core_gain
+#print axioms Bounds87.erdos_87_half_more
 #print axioms Bounds562.Star.Graph.Model.count
