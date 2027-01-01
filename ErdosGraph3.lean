@@ -537,9 +537,22 @@ import ErdosGraph3.SplitGameFunding
 import ErdosGraph3.SplitGameCopy
 import ErdosGraph3.SplitGameAction
 import ErdosGraph3.SplitGameCredit
+import ErdosGraph3.SplitCreditPotential
+import ErdosGraph3.SplitCreditChange
+import ErdosGraph3.SplitCreditLocal
+import ErdosGraph3.SplitCreditBudget
+import ErdosGraph3.SplitCreditMotion
+import ErdosGraph3.SplitCreditCount
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564, a local potential handles all five numerical
+updates of Section 12.5 in Hexagon 2612.02598v2. Under the
+stated energy hypotheses the per-site history length is at most
+floor(D/(100σ)). The proof allows deferred promotion charges
+and gives global well-foundedness for these updates. Deriving
+the analytic trials from arbitrary inputs remains separate.
 
 For #562 and #564 the tree game also terminates with vertex
 credits alone if every crossing immediately pays at the new
@@ -4141,4 +4154,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Game.Paid.funded
 #print axioms Bounds562.Game.paid_wf
 #print axioms Bounds562.Game.no_paid_run
+#print axioms Bounds562.Game.Site.Change.decrease
+#print axioms Bounds562.Game.Site.local_bound
+#print axioms Bounds562.Game.Site.energy_bound
+#print axioms Bounds562.Game.Site.motion_wf
+#print axioms Bounds562.Game.Site.stop
+#print axioms Bounds562.Game.Site.history_bound
+#print axioms Bounds562.Game.Site.deferred
 #print axioms Bounds562.Star.Graph.Model.count
