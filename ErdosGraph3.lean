@@ -937,9 +937,23 @@ import ErdosGraph3.LocalMooreCopy
 import ErdosGraph3.LocalMooreRotate
 import ErdosGraph3.LocalMoorePath
 import ErdosGraph3.LocalMooreBoundary
+import ErdosGraph3.LocalMooreAverage
+import ErdosGraph3.LocalMooreChain
+import ErdosGraph3.LocalMooreToggle
+import ErdosGraph3.LocalMooreCodegree
+import ErdosGraph3.LocalMooreCube
+import ErdosGraph3.LocalMooreFive
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #667 we have 1/2 ≤ c(7,12) ≤ c(6,8) ≤ c(5,5) ≤ c(4,3).
+Strictness at any one of orders five, six and seven implies
+a power saving for the Ramsey number R(K₂,₃,Kₖ).
+The local cap of five edges on five vertices forces the
+corresponding cap 2n−5 precisely through order seven.
+An alternating extension of the cube rules out that direct
+argument at every larger order, leaving strictness open.
 
 For Erdős 667 the direct implication between the finite
 edge caps holds exactly through order 14, starting at 4.
@@ -5271,4 +5285,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Moore.obstruction
 #print axioms Bounds667.Moore.exact_range
 #print axioms Bounds667.Moore.minimum_cap_15
+#print axioms Bounds667.Moore.limit_sum
+#print axioms Bounds667.Moore.limit_next
+#print axioms Bounds667.Moore.upper_next
+#print axioms Bounds667.Moore.ordered
+#print axioms Bounds667.Moore.implies_biclique
+#print axioms Bounds667.Moore.six_seven_flat
+#print axioms Bounds667.Moore.Toggle.cap
+#print axioms Bounds667.Moore.extend_cube
+#print axioms Bounds667.Moore.cube_obstruction
+#print axioms Bounds667.Moore.exact_five
 #print axioms Bounds562.Star.Graph.Model.count
