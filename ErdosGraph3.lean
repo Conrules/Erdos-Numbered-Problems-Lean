@@ -420,9 +420,24 @@ import ErdosGraph3.RamseyLevelOrder
 import ErdosGraph3.RamseyLevelConsistent
 import ErdosGraph3.RamseyLevelPack
 import ErdosGraph3.RamseyLevelLimit
+import ErdosGraph3.RamseySquareRepresent
+import ErdosGraph3.RamseySquareFiber
+import ErdosGraph3.RamseySquareBoundary
+import ErdosGraph3.RamseySquareMono
+import ErdosGraph3.RamseySquarePaint
+import ErdosGraph3.RamseySquareProduct
+import ErdosGraph3.RamseySquareJump
+import ErdosGraph3.RamseySquareScale
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+RamseySquareProduct gives a fixed-uniformity product for
+Erdős 562. If r ≥ 5, k ≥ r and m > (r−2)², then R_r(k+1,m)−1
+is at least the square of R_r(k,m)−1. Hence R_r(k+1)−1 is at
+least (R_r(k)−1)^4 when k > (r−2)². RamseySquareScale gives
+quantitative consequences for subsets of extremal colourings.
+The full iterated-logarithm question remains open.
 
 RamseyDoubleHalf shows that every strict majority in an extremal
 two-colouring for R_r(k) contains a monochromatic (k−1)-set of
@@ -3827,3 +3842,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Pattern.extremal
 #print axioms Bounds562.Step.Pattern.ceiling
 #print axioms Bounds562.Step.Pattern.obstruction
+#print axioms Bounds562.Step.Square.multiply
+#print axioms Bounds562.Step.Square.square
+#print axioms Bounds562.Step.Square.fourth
+#print axioms Bounds562.Step.Square.diagonal_jump
+#print axioms Bounds562.Step.Square.iterate
+#print axioms Bounds562.Step.Square.concentrated
+#print axioms Bounds562.Step.Square.amplify
+#print axioms Bounds562.Step.Square.both
+#print axioms Bounds562.Step.Square.either
