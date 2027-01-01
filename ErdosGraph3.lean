@@ -369,9 +369,33 @@ import ErdosGraph3.RamseyFloorOpposite
 import ErdosGraph3.RamseyFloorHigh
 import ErdosGraph3.RamseyFloorNecessary
 import ErdosGraph3.RamseyFloorConstant
+import ErdosGraph3.RamseyOptimalGrade
+import ErdosGraph3.RamseyOptimalView
+import ErdosGraph3.RamseyOptimalCuts
+import ErdosGraph3.RamseyOptimalRealize
+import ErdosGraph3.RamseyOptimalPromote
+import ErdosGraph3.RamseyOptimalMasks
+import ErdosGraph3.RamseyOptimalObserve
+import ErdosGraph3.RamseyOptimalEscape
+import ErdosGraph3.RamseyOptimalParity
+import ErdosGraph3.RamseyOptimalSimilar
+import ErdosGraph3.RamseyOptimalTransfer
+import ErdosGraph3.RamseyOptimalNormalize
+import ErdosGraph3.RamseyOptimalChecklist
+import ErdosGraph3.RamseyOptimalRows
+import ErdosGraph3.RamseyOptimalLift
+import ErdosGraph3.RamseyOptimalCertify
+import ErdosGraph3.RamseyOptimalSharp
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 562, RamseyOptimalSharp determines the least common
+threshold r+1 for the asymmetric (+1,+2) step whenever r ≥ 13
+or r is 7 or 11 (arXiv:2612.00040, Section 9, Question 4). The
+two targets may differ. The proof compresses split trees to a
+finite set of records and verifies three pairs of lookup tables
+by kernel reduction. This concerns the local step only.
 
 For 562, the (+1,+2) step has an absolute additive threshold.
 For every r ≥ 5 and s,t ≥ r+3, we prove
@@ -3719,3 +3743,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.Low.exact_seven
 #print axioms Bounds562.Step.Low.odd
 #print axioms Bounds562.Step.Low.diagonal_step
+#print axioms Bounds562.Step.Optimal.tested
+#print axioms Bounds562.Step.Optimal.transfer
+#print axioms Bounds562.Step.Optimal.sharp
+#print axioms Bounds562.Step.Optimal.bound
+#print axioms Bounds562.Step.Optimal.diagonal_bound
