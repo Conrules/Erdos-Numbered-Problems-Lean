@@ -637,9 +637,22 @@ import ErdosGraph3.SplitTrialAudit
 import ErdosGraph3.SplitTrialFloor
 import ErdosGraph3.SplitTrialPersistent
 import ErdosGraph3.SplitTrialExact
+import ErdosGraph3.ColexPivot
+import ErdosGraph3.ColexObstruction
+import ErdosGraph3.ColexRoom
+import ErdosGraph3.ColexSeparate
+import ErdosGraph3.ColexComparison
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545 in the same near-clique range, write q = t+d.
+If n R(n,n-1) + q R(n) ≤ n R(n), the comparison holds
+with no additive error. When G contains K_n and d = 0,
+both Ramsey numbers equal R(n) under this hypothesis.
+For an arbitrary core of order at most n and a disjoint
+graph on at most n/64 vertices, the upper bound R(n)
+uses no hypothesis on the Ramsey gaps.
 
 For #562 and #564 we check the exact strength of the
 selected-input condition. At one prescribed order it is
@@ -4413,4 +4426,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Trial.often_iff
 #print axioms Bounds562.Trial.targets_iff
 #print axioms Bounds562.Trial.targets_iff_failure
+#print axioms Bounds545.Shape.link_bound
+#print axioms Bounds545.Shape.obstruction
+#print axioms Bounds545.Shape.separate
+#print axioms Bounds545.Shape.gap
+#print axioms Bounds545.target_exact
+#print axioms Bounds545.erdos_545_gap
+#print axioms Bounds545.clique_exact
 #print axioms Bounds562.Star.Graph.Model.count
