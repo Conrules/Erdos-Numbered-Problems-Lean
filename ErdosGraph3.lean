@@ -808,9 +808,40 @@ import ErdosGraph3.TriangleWindowsNear
 import ErdosGraph3.TriangleWindowsProfile
 import ErdosGraph3.TriangleWindowsJoint
 import ErdosGraph3.TriangleWindowsResult
+import ErdosGraph3.TriangleInterfaceBase
+import ErdosGraph3.TriangleInterfaceCells
+import ErdosGraph3.TriangleInterfaceConfined
+import ErdosGraph3.TriangleInterfaceCount
+import ErdosGraph3.TriangleInterfaceHidden
+import ErdosGraph3.TriangleInterfaceCross
+import ErdosGraph3.TriangleInterfaceEdge
+import ErdosGraph3.TriangleInterfaceSaturated
+import ErdosGraph3.TriangleInterfaceMatching
+import ErdosGraph3.TriangleInterfaceOutside
+import ErdosGraph3.TriangleInterfaceOrientation
+import ErdosGraph3.TriangleInterfaceCommon
+import ErdosGraph3.TriangleInterfaceOut
+import ErdosGraph3.TriangleInterfaceLow
+import ErdosGraph3.TriangleInterfaceDegree
+import ErdosGraph3.TriangleInterfaceRim
+import ErdosGraph3.TriangleInterfaceTriple
+import ErdosGraph3.TriangleInterfaceFour
+import ErdosGraph3.TriangleInterfaceBudget
+import ErdosGraph3.TriangleInterfaceGain
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #544(i) there is an obstruction to local substitution.
+Consider any finite triangle-free piece and a replacement.
+An outside vertex may see any independent set of at most two
+old labels. Its new contacts depend only on that set. Suppose
+each independent set in the replacement can be projected
+onto protected old labels losing at most one vertex, and
+the triangle constraints on contacts hold (see Rule).
+Then the replacement gains at most four vertices, regardless
+of the size of the original piece. This does not bound the
+actual Ramsey gap from above.
 
 Both limits in #544 hold on one set S meeting [n,(1+ε)n]
 for every sufficiently large n and each ε > 0. More precisely,
@@ -4944,4 +4975,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds544.sublinear
 #print axioms Bounds544.frequent
 #print axioms Bounds544.erdos_544_joint
+#print axioms Bounds544.Interface.Rule.fibre
+#print axioms Bounds544.Interface.Rule.free_size
+#print axioms Bounds544.Interface.Rule.account
+#print axioms Bounds544.Interface.Rule.hidden_pair
+#print axioms Bounds544.Interface.Rule.saturated
+#print axioms Bounds544.Interface.Rule.matching
+#print axioms Bounds544.Interface.Rule.paired
+#print axioms Bounds544.Interface.Rule.directions
+#print axioms Bounds544.Interface.Directions.degree
+#print axioms Bounds544.Interface.Rule.at_most_four
+#print axioms Bounds544.Interface.Rule.cost
+#print axioms Bounds544.Interface.Rule.gain
 #print axioms Bounds562.Star.Graph.Model.count
