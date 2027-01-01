@@ -543,9 +543,31 @@ import ErdosGraph3.SplitCreditLocal
 import ErdosGraph3.SplitCreditBudget
 import ErdosGraph3.SplitCreditMotion
 import ErdosGraph3.SplitCreditCount
+import ErdosGraph3.SplitScreenLaws
+import ErdosGraph3.SplitScreenClip
+import ErdosGraph3.SplitScreenLoss
+import ErdosGraph3.SplitScreenAccept
+import ErdosGraph3.SplitScreenResponse
+import ErdosGraph3.SplitScreenTest
+import ErdosGraph3.SplitScreenPairs
+import ErdosGraph3.SplitScreenBlock
+import ErdosGraph3.SplitScreenWeight
+import ErdosGraph3.SplitScreenWitness
+import ErdosGraph3.SplitScreenShift
+import ErdosGraph3.SplitScreenPacket
+import ErdosGraph3.SplitScreenIntersection
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564, in the dyadic setting a failed sparse
+child test gives the two numerical insertion inequalities
+(8.10) and (8.11) of Hexagon 2612.02598v2 under explicit
+pair hypotheses. A common part of the two kernels gives
+response at most the original response plus 8η, with the
+exception controlled under each changed law. This proves
+the transfer step. Producing the low-energy trial and the
+underlying pair estimates remains open in this development.
 
 For #562 and #564, a local potential handles all five numerical
 updates of Section 12.5 in Hexagon 2612.02598v2. Under the
@@ -4161,4 +4183,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Game.Site.stop
 #print axioms Bounds562.Game.Site.history_bound
 #print axioms Bounds562.Game.Site.deferred
+#print axioms Bounds562.Star.Screen.Pair.mean_loss
+#print axioms Bounds562.Star.Screen.Pair.screen_loss
+#print axioms Bounds562.Star.Screen.Pair.response_le
+#print axioms Bounds562.Star.Screen.transport
+#print axioms Bounds562.Star.Screen.shifted
+#print axioms Bounds562.Star.Screen.packet_of_not_rare
+#print axioms Bounds562.Star.Screen.select
 #print axioms Bounds562.Star.Graph.Model.count
