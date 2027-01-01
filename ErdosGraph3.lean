@@ -839,9 +839,38 @@ import ErdosGraph3.TriangleUniversalResult
 import ErdosGraph3.TriangleUniversalTable
 import ErdosGraph3.TriangleUniversalConditions
 import ErdosGraph3.TriangleUniversalSharp
+import ErdosGraph3.BookDegreeBase
+import ErdosGraph3.BookDegreeBounds
+import ErdosGraph3.BookDegreeConvex
+import ErdosGraph3.BookDegreeTangent
+import ErdosGraph3.BookDegreeLog
+import ErdosGraph3.BookDegreeLoss
+import ErdosGraph3.BookDegreeSum
+import ErdosGraph3.BookDegreeAverage
+import ErdosGraph3.BookDegreeIndependence
+import ErdosGraph3.BookDegreePair
+import ErdosGraph3.BookDegreeMoment
+import ErdosGraph3.BookDegreeScale
+import ErdosGraph3.BookDegreeCutoff
+import ErdosGraph3.BookDegreeEmbed
+import ErdosGraph3.BookDegreeFinite
+import ErdosGraph3.BookDegreeCeiling
+import ErdosGraph3.BookDegreeLimit
+import ErdosGraph3.BookDegreeIndex
+import ErdosGraph3.BookDegreeResult
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 87, 112, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #159, BookDegreeResult proves R(C₄,Kₖ) ≤ (1+ε)(k/log k)²
+for large k. For K₂,ₜ₊₁ instead of C₄ multiply the right side
+by t, with a threshold on k independent of t ≥ 1. An effective
+version gives t m² − m + 1 whenever 1 ≤ k ≤ m log((m+2)/4).
+A discrete recurrence also gives rational bounds. It adapts
+Shearer's degree sequence method to graphs in which each edge
+lies in at most t triangles, then uses the second moment from
+#558. These are logarithmic bounds in a known range (see e.g.
+arXiv:1201.2123). The polynomial saving remains open.
 
 For #544(i), the gain of four is optimal for any fixed
 local replacement that works for every triangle-free input
@@ -5021,4 +5050,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds544.Interface.obstruction
 #print axioms Bounds544.Interface.davis
 #print axioms Bounds544.Interface.sharp
+#print axioms Bounds159.Weight.balance
+#print axioms Bounds159.Weight.convex
+#print axioms Bounds159.Weight.shifted
+#print axioms Bounds159.Weight.exchange
+#print axioms Bounds159.Weight.bound
+#print axioms Bounds159.Weight.order
+#print axioms Bounds159.Weight.Pair.size
+#print axioms Bounds159.Weight.cutoff
+#print axioms Bounds159.Weight.bipartite
+#print axioms Bounds159.Weight.cycle
+#print axioms Bounds159.Weight.uniform_clique
+#print axioms Bounds159.Weight.four_cycle
+#print axioms Bounds159.Weight.all_bicliques
+#print axioms Bounds159.Weight.erdos159_log
 #print axioms Bounds562.Star.Graph.Model.count
