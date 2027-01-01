@@ -764,9 +764,28 @@ import ErdosGraph3.RigidTriangleCover
 import ErdosGraph3.RigidTriangleBlocks
 import ErdosGraph3.RigidTriangleHall
 import ErdosGraph3.RigidTriangleExceptional
+import ErdosGraph3.RigidForkBase
+import ErdosGraph3.RigidForkKeep
+import ErdosGraph3.RigidForkJoin
+import ErdosGraph3.RigidForkRefill
+import ErdosGraph3.RigidForkSplit
+import ErdosGraph3.RigidForkFolkman
+import ErdosGraph3.RigidForkOpen
+import ErdosGraph3.RigidForkCount
+import ErdosGraph3.RigidForkMany
+import ErdosGraph3.RigidForkCritical
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #545 a hypothetical exceptional colouring with the
+unique red n-clique X must satisfy further vertex Ramsey
+conditions. For each x in X, partition its blue neighbourhood
+into three sets. One of the first two sets contains a red
+(n−2)-clique or the third contains a blue (n−2)-clique.
+Outside X there are at least (n−1) 2^(n−3) red cliques
+of order n−1. The proof replaces two carefully chosen roots
+by a blue pair and counts the resulting clique constraints.
 
 For #545, suppose a colouring of R(n,n) vertices avoids
 a clique with an attached triangle, where n is sufficiently
@@ -4801,4 +4820,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Rigid.alone
 #print axioms Bounds545.Rigid.exceptional
 #print axioms Bounds545.Rigid.erdos_545_exceptional
+#print axioms Bounds545.Rigid.red_limit
+#print axioms Bounds545.Rigid.blue_limit
+#print axioms Bounds545.Rigid.State.retain
+#print axioms Bounds545.Rigid.State.refill
+#print axioms Bounds545.Rigid.State.common
+#print axioms Bounds545.Rigid.State.partition
+#print axioms Bounds545.Rigid.State.two_covers
+#print axioms Bounds545.Rigid.State.closed
+#print axioms Bounds545.Rigid.State.open_neighbours
+#print axioms Bounds545.Rigid.VertexRamsey.count
+#print axioms Bounds545.Rigid.State.through
+#print axioms Bounds545.Rigid.State.many
+#print axioms Bounds545.Rigid.State.three
+#print axioms Bounds545.Rigid.State.critical_partition
 #print axioms Bounds562.Star.Graph.Model.count
