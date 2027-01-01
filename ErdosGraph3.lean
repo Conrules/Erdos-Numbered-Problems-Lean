@@ -579,9 +579,22 @@ import ErdosGraph3.ChromaRamseyCore
 import ErdosGraph3.ChromaRamseyEdges
 import ErdosGraph3.ChromaRamseyShort
 import ErdosGraph3.ChromaRamseyProportion
+import ErdosGraph3.ChromaRamseyCover
+import ErdosGraph3.ChromaRamseyImages
+import ErdosGraph3.ChromaRamseyLog
+import ErdosGraph3.ChromaRamseyDensity
+import ErdosGraph3.ChromaRamseyAll
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87 we verify the first moment lower bound
+R(G) ≥ 2^((k−1)/2−1/k) on every finite k-chromatic graph,
+k ≥ 1. With the binomial Ramsey upper bound this verifies
+the first comparison for all ε ≥ 1−√2/4 in (0,1), including
+the endpoint, at every positive k. We also give a sufficient
+condition for the full comparison R(G) > R(k) from any
+dense induced subgraph.
 
 For #87 write R(G) for the diagonal graph Ramsey number.
 If G is k-chromatic and k ≥ 2, we prove R(G) ≥ (23/576)^d R(k)
@@ -4257,4 +4270,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.finite_short
 #print axioms Bounds87.erdos_87_bounded
 #print axioms Bounds87.erdos_87_proportional
+#print axioms Bounds87.log_set
+#print axioms Bounds87.uniform
+#print axioms Bounds87.beats
+#print axioms Bounds87.erdos_87_epsilon
 #print axioms Bounds562.Star.Graph.Model.count
