@@ -929,9 +929,27 @@ import ErdosGraph3.LocalMooreMatching
 import ErdosGraph3.LocalMooreFourteen
 import ErdosGraph3.LocalMooreTransfer
 import ErdosGraph3.LocalMooreNecessary
+import ErdosGraph3.LocalMooreExample
+import ErdosGraph3.LocalMooreWitness
+import ErdosGraph3.LocalMooreFifteen
+import ErdosGraph3.LocalMooreAttach
+import ErdosGraph3.LocalMooreCopy
+import ErdosGraph3.LocalMooreRotate
+import ErdosGraph3.LocalMoorePath
+import ErdosGraph3.LocalMooreBoundary
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667 the direct implication between the finite
+edge caps holds exactly through order 14, starting at 4.
+The best caps at orders 13, 14, 15 are 21, 23, 26. A
+15-vertex graph together with a rotating extension gives
+a counterexample to the proposed cap 2n−5 for every n ≥ 15.
+These examples leave the comparison of exponents open.
+The small extremal counts agree with the tabulation for
+graphs of girth at least 5 at
+https://users.cecs.anu.edu.au/~bdm/data/extremal.html .
 
 For each p from 4 through 14, Erdős 667 at that single p
 implies Erdős 159. If the power saving is false, all eleven
@@ -5242,4 +5260,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Moore.upper_four
 #print axioms Bounds667.Moore.implies159
 #print axioms Bounds667.Moore.simultaneous_failure
+#print axioms Bounds667.Moore.Order15.thirteen_size
+#print axioms Bounds667.Moore.Order15.fourteen_size
+#print axioms Bounds667.Moore.Order15.boundary
+#print axioms Bounds667.Moore.fifteen
+#print axioms Bounds667.Moore.triangle_add
+#print axioms Bounds667.Moore.square_add
+#print axioms Bounds667.Moore.add_size
+#print axioms Bounds667.Moore.Turn.rotate
+#print axioms Bounds667.Moore.obstruction
+#print axioms Bounds667.Moore.exact_range
+#print axioms Bounds667.Moore.minimum_cap_15
 #print axioms Bounds562.Star.Graph.Model.count
