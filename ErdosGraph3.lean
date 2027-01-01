@@ -337,9 +337,36 @@ import ErdosGraph3.TreeStablePacks
 import ErdosGraph3.TreeStableIndependence
 import ErdosGraph3.TreeStablePlant
 import ErdosGraph3.TreeStableSharp
+import ErdosGraph3.RamseyShapeTree
+import ErdosGraph3.RamseyShapeTrim
+import ErdosGraph3.RamseyShapeSplit
+import ErdosGraph3.RamseyShapeLevels
+import ErdosGraph3.RamseyShapeForm
+import ErdosGraph3.RamseyShapeTracing
+import ErdosGraph3.RamseyShapeLift
+import ErdosGraph3.RamseyShapeRoute
+import ErdosGraph3.RamseyShapeCertificate
+import ErdosGraph3.RamseyShapeCatalogue
+import ErdosGraph3.RamseyShapeCheck
+import ErdosGraph3.RamseyShapeSix
+import ErdosGraph3.RamseyBinsCounts
+import ErdosGraph3.RamseyBinsTable
+import ErdosGraph3.RamseyBinsThirtyTwo
+import ErdosGraph3.RamseyBinsSmall
+import ErdosGraph3.RamseyShapeOff
+import ErdosGraph3.RamseyShapeRamsey
+import ErdosGraph3.RamseyShapeTwo
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 562, for every s,t ≥ 6 the two-colour off-diagonal numbers
+satisfy R₇(s+2,t+2) > 2^(R₆(s,t)-1). This gives a positive answer
+at uniformity six to the two-colour question in Section 9, item 2
+of Lysenstøen, arXiv:2612.00040. The proof lifts caterpillar levels
+and verifies two small ordered-tree tests in the kernel. A bin
+colouring on 32 points handles the case s=t=6. The paper's open
+question is a stepping-up problem within the study of 562.
 
 For 564, on the same N-point cube of depth floor(k²/6), allow
 strictly fewer than N^(3γ) arbitrary edits to a two-node colouring,
@@ -3642,3 +3669,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds564.Edits.any_exception
 #print axioms Bounds564.Edits.near_cover
 #print axioms Bounds564.Edits.sharp
+#print axioms Bounds562.Step.trim_gap
+#print axioms Bounds562.Step.Form.lift_levels
+#print axioms Bounds562.Step.Cert.step
+#print axioms Bounds562.Step.certificate
+#print axioms Bounds562.Step.red_six
+#print axioms Bounds562.Step.blue_six
+#print axioms Bounds562.Step.Bins.checked32
+#print axioms Bounds562.Step.Bins.small
+#print axioms Bounds562.Step.six_to_seven
+#print axioms Bounds562.Step.threshold
+#print axioms Bounds562.Step.fixed_palette
+#print axioms Bounds562.Step.six_step
+#print axioms Bounds562.Step.six_diagonal
+#print axioms Bounds562.Step.concrete
