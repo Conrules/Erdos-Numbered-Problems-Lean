@@ -356,9 +356,31 @@ import ErdosGraph3.RamseyBinsSmall
 import ErdosGraph3.RamseyShapeOff
 import ErdosGraph3.RamseyShapeRamsey
 import ErdosGraph3.RamseyShapeTwo
+import ErdosGraph3.RamseyShiftBits
+import ErdosGraph3.RamseyShiftSeven
+import ErdosGraph3.RamseyShiftSmall
+import ErdosGraph3.RamseyFloorCore
+import ErdosGraph3.RamseyFloorPreserve
+import ErdosGraph3.RamseyFloorRule
+import ErdosGraph3.RamseyFloorTrunk
+import ErdosGraph3.RamseyFloorEdge
+import ErdosGraph3.RamseyFloorInterior
+import ErdosGraph3.RamseyFloorOpposite
+import ErdosGraph3.RamseyFloorHigh
+import ErdosGraph3.RamseyFloorNecessary
+import ErdosGraph3.RamseyFloorConstant
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 562, the (+1,+2) step has an absolute additive threshold.
+For every r ≥ 5 and s,t ≥ r+3, we prove
+R_{r+1}(s+1,t+2) > 2^(R_r(s,t)-1) with two colours.
+This answers the constant-threshold question in Section 9, item 4
+of Lysenstøen, arXiv:2612.00040. At r=7 the least common input
+threshold is eight. For all r ≥ 8 the proof uses a single rule:
+trim off initial singleton splits, inspect the two sides of the
+remaining core, and adjust the core size or its split parity.
 
 For 562, for every s,t ≥ 6 the two-colour off-diagonal numbers
 satisfy R₇(s+2,t+2) > 2^(R₆(s,t)-1). This gives a positive answer
@@ -3683,3 +3705,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Step.six_step
 #print axioms Bounds562.Step.six_diagonal
 #print axioms Bounds562.Step.concrete
+#print axioms Bounds562.Step.shift7
+#print axioms Bounds562.Step.transfer5
+#print axioms Bounds562.Step.transfer6
+#print axioms Bounds562.Step.Low.blue
+#print axioms Bounds562.Step.Low.red
+#print axioms Bounds562.Step.Low.large
+#print axioms Bounds562.Step.Low.big_bound
+#print axioms Bounds562.Step.Low.necessary
+#print axioms Bounds562.Step.Low.uniform_step
+#print axioms Bounds562.Step.Low.uniform_bound
+#print axioms Bounds562.Step.Low.constant
+#print axioms Bounds562.Step.Low.exact_seven
+#print axioms Bounds562.Step.Low.odd
+#print axioms Bounds562.Step.Low.diagonal_step
