@@ -943,9 +943,32 @@ import ErdosGraph3.LocalMooreToggle
 import ErdosGraph3.LocalMooreCodegree
 import ErdosGraph3.LocalMooreCube
 import ErdosGraph3.LocalMooreFive
+import ErdosGraph3.LocalGirthForest
+import ErdosGraph3.LocalGirthJoin
+import ErdosGraph3.LocalGirthUnique
+import ErdosGraph3.LocalGirthBranch
+import ErdosGraph3.LocalGirthSeparate
+import ErdosGraph3.LocalGirthWalk
+import ErdosGraph3.LocalGirthPack
+import ErdosGraph3.LocalGirthConvex
+import ErdosGraph3.LocalGirthMean
+import ErdosGraph3.LocalGirthLog
+import ErdosGraph3.LocalGirthFan
+import ErdosGraph3.LocalGirthTotal
+import ErdosGraph3.LocalGirthVolume
+import ErdosGraph3.LocalGirthMoore
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For the penultimate parameter of #667, a minimum-degree
+condition turns the complementary edge cap into a local
+forest condition. LocalGirthMoore formalizes both parities
+of the Alon–Hoory–Linial Moore bound for average degree
+using this condition on finite vertex sets. The proof uses
+sums of logs of continuation counts for non-returning walks.
+See https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf
+and https://arxiv.org/abs/1011.1058 .
 
 For #667 we have 1/2 ≤ c(7,12) ≤ c(6,8) ≤ c(5,5) ≤ c(4,3).
 Strictness at any one of orders five, six and seven implies
@@ -5295,4 +5318,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Moore.extend_cube
 #print axioms Bounds667.Moore.cube_obstruction
 #print axioms Bounds667.Moore.exact_five
+#print axioms Bounds667.Growth.sparse
+#print axioms Bounds667.Growth.siblings
+#print axioms Bounds667.Growth.opposite
+#print axioms Bounds667.Growth.branch_bound
+#print axioms Bounds667.Growth.at_vertex
+#print axioms Bounds667.Growth.at_edge
+#print axioms Bounds667.Growth.entropy_convex
+#print axioms Bounds667.Growth.entropy_mean
+#print axioms Bounds667.Growth.walks_ratio
+#print axioms Bounds667.Growth.log_estimate
+#print axioms Bounds667.Growth.total_bound
+#print axioms Bounds667.Growth.odd_girth
+#print axioms Bounds667.Growth.even_girth
+#print axioms Bounds667.Growth.power
+#print axioms Bounds667.Growth.twice_power
 #print axioms Bounds562.Star.Graph.Model.count
