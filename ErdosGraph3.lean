@@ -491,9 +491,22 @@ import ErdosGraph3.PairStarIndependent
 import ErdosGraph3.PairStarImage
 import ErdosGraph3.PairStarPadding
 import ErdosGraph3.PairStarGeneral
+import ErdosGraph3.PairStarExcursion
+import ErdosGraph3.PairStarSigned
+import ErdosGraph3.PairStarSublist
+import ErdosGraph3.PairStarOffset
+import ErdosGraph3.PairStarMarked
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 a signed pair-star estimate allows a mark on
+the centre and every old leaf. Both blocks fit in k = 2^m each
+and may be empty. The joint event of meeting all individual
+lower degree gates and a signed change exceeding (8k² + 3)b
+has probability at most exp(-R). The hypotheses
+are explicit upper rectangle tests and caps. This strengthens a
+local estimate in the proposed approach, without proving a split.
 
 PairStarGeneral treats an arbitrary finite nonempty leaf list.
 It obtains tolerance 8n²b from indicator rectangle tests, with
@@ -4032,3 +4045,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.star_pad
 #print axioms Bounds562.Star.embedded
 #print axioms Bounds562.Star.pair_stars
+#print axioms Bounds562.Star.signed
+#print axioms Bounds562.Star.sublist
+#print axioms Bounds562.Star.Checked.increment
+#print axioms Bounds562.Star.marked
