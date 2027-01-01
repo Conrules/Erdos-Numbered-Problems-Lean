@@ -504,9 +504,33 @@ import ErdosGraph3.GraphStarMasked
 import ErdosGraph3.GraphStarDepth
 import ErdosGraph3.GraphStarConcentrate
 import ErdosGraph3.GraphStarExtension
+import ErdosGraph3.StarCopiesMask
+import ErdosGraph3.StarCopiesBlock
+import ErdosGraph3.StarCopiesJoin
+import ErdosGraph3.StarCopiesRadius
+import ErdosGraph3.StarCopiesPrice
+import ErdosGraph3.StarCopiesCharge
+import ErdosGraph3.StarCopiesMix
+import ErdosGraph3.StarCopiesBalance
+import ErdosGraph3.StarCopiesCubic
+import ErdosGraph3.StarCopiesQuadratic
+import ErdosGraph3.StarCopiesTransfer
+import ErdosGraph3.StarCopiesExact
+import ErdosGraph3.StarCopiesRectangles
+import ErdosGraph3.StarCopiesSharp
+import ErdosGraph3.StarCopiesExtension
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #562 and #564 we verify the whole-list alternative of Lemma
+2.2 in Hexagon 2612.02598v2 for n leaves, with n+1 positions
+including repetitions sufficient. With m = R + log(4n) the
+log precision (6m+4)(2nL+1-log b)+m gives tolerance 16n³b.
+Paying a further logarithmic factor in the odd moment gives
+tolerance 12n²b. Both bounds are unconditional implications
+from the given tests. They also yield graph extensions. This
+still leaves the existence of the splitting data unresolved.
 
 For #562 and #564 the pair tests give an explicit graph extension
 bound for any rooted graph. At one-sided leaf degrees at least
@@ -4068,4 +4092,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Graph.masked
 #print axioms Bounds562.Star.Graph.root_test
 #print axioms Bounds562.Star.Graph.Model.extension
+#print axioms Bounds562.Star.Copies.Suite.sharp_bound
+#print axioms Bounds562.Star.Copies.Suite.quadratic_bound
+#print axioms Bounds562.Star.Copies.exact_kernel
+#print axioms Bounds562.Star.Copies.pair_bound
+#print axioms Bounds562.Star.Copies.by_lists
+#print axioms Bounds562.Star.Copies.by_pairs
 #print axioms Bounds562.Star.Graph.Model.count
