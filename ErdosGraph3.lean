@@ -783,9 +783,35 @@ import ErdosGraph3.RigidSystemsLabel
 import ErdosGraph3.RigidSystemsPair
 import ErdosGraph3.RigidSystemsSize
 import ErdosGraph3.RigidSystemsTest
+import ErdosGraph3.TrianglePotentialBase
+import ErdosGraph3.TrianglePotentialConvex
+import ErdosGraph3.TrianglePotentialSlope
+import ErdosGraph3.TrianglePotentialLocal
+import ErdosGraph3.TrianglePotentialLoss
+import ErdosGraph3.TrianglePotentialSum
+import ErdosGraph3.TrianglePotentialCompare
+import ErdosGraph3.TrianglePotentialAverage
+import ErdosGraph3.TrianglePotentialIndependence
+import ErdosGraph3.TrianglePotentialIncrement
+import ErdosGraph3.TrianglePotentialLog
+import ErdosGraph3.TriangleGapsBase
+import ErdosGraph3.TriangleGapsAverage
+import ErdosGraph3.TriangleGapsCount
+import ErdosGraph3.TriangleGapsDensity
+import ErdosGraph3.TriangleGapsSublinear
+import ErdosGraph3.TriangleGapsRate
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 87, 112, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #544(ii), let d(k) = R(3,k+1) − R(3,k). The average
+of d(k) (log(k+2) − 1)/k for k = 2,...,N is at most two.
+On one explicit set of natural density one, d(k) = o(k).
+For every g(k) tending to infinity, on a density-one set
+depending on g, d(k) = o(k g(k) / (log(k+2) − 1)).
+We include a proof of Shearer's 1991 degree sequence bound
+for triangle-free graphs and its consequence for R(3,k).
+The exceptional indices are not controlled pointwise.
 
 For #545 and all sufficiently large n, the Ramsey number
 of K_n with a triangle sharing one vertex equals R(n,n)+1
@@ -4870,4 +4896,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds545.Rigid.Family.support
 #print axioms Bounds545.Rigid.failure_iff
 #print axioms Bounds545.Rigid.erdos_545_family
+#print axioms Bounds544.Shearer.convex
+#print axioms Bounds544.Shearer.loss_sum
+#print axioms Bounds544.Shearer.compare
+#print axioms Bounds544.Shearer.average
+#print axioms Bounds544.Shearer.bound
+#print axioms Bounds544.Shearer.ramsey
+#print axioms Bounds544.Shearer.upper
+#print axioms Bounds544.gap_nonneg
+#print axioms Bounds544.weighted
+#print axioms Bounds544.count_le
+#print axioms Bounds544.exceptional
+#print axioms Bounds544.negligible
+#print axioms Bounds544.estimate
+#print axioms Bounds544.erdos_544_ii_density
+#print axioms Bounds544.erdos_544_ii_rate
 #print axioms Bounds562.Star.Graph.Model.count
