@@ -595,9 +595,36 @@ import ErdosGraph3.ChromaTutteCritical
 import ErdosGraph3.ChromaRamseyBlend
 import ErdosGraph3.ChromaRamseyCoreGain
 import ErdosGraph3.ChromaRamseyTwentyNine
+import ErdosGraph3.ChromaStableBase
+import ErdosGraph3.ChromaStableCover
+import ErdosGraph3.ChromaStableClique
+import ErdosGraph3.ChromaStableCross
+import ErdosGraph3.ChromaStableHall
+import ErdosGraph3.ChromaStableStrip
+import ErdosGraph3.ChromaStablePaint
+import ErdosGraph3.ChromaStableColour
+import ErdosGraph3.ChromaStableExtract
+import ErdosGraph3.ChromaStableRestore
+import ErdosGraph3.ChromaStableSurplus
+import ErdosGraph3.ChromaStableDrop
+import ErdosGraph3.ChromaStableRound
+import ErdosGraph3.ChromaStableOne
+import ErdosGraph3.ChromaStableBudget
+import ErdosGraph3.ChromaStableDescent
+import ErdosGraph3.ChromaStableLinear
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For #87, our density lemma applies at any fixed linear
+order. Suppose S is not k-colourable, 4|S| ≤ Mk with
+M ≥ 64, and every induced subgraph on S has average
+degree at most k+a, where a is a positive integer. Then
+  k < ω(G) + F(M)a,   F(M) = 4 M³ (M⁶)^(M⁴).
+In particular, bounded surplus implies bounded clique
+deficit at linear order. The proof uses Hall's theorem
+near equality in the greedy independence estimate, and
+several rounds of deletion on nested critical sets.
 
 For #87, if a (k+1)-chromatic graph G has a critical
 core of order at most 3k/2, or at most 3k²/4 edges for
@@ -4299,4 +4326,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds87.interpolate_clique
 #print axioms Bounds87.core_gain
 #print axioms Bounds87.erdos_87_half_more
+#print axioms Bounds87.Stable.colour
+#print axioms Bounds87.Stable.step
+#print axioms Bounds87.Stable.descent
+#print axioms Bounds87.Stable.linear
+#print axioms Bounds87.Stable.alternative
 #print axioms Bounds562.Star.Graph.Model.count
