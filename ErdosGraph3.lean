@@ -1003,9 +1003,24 @@ import ErdosGraph3.StarCubicIntegral
 import ErdosGraph3.StarCubicTrace
 import ErdosGraph3.StarCubicSmall
 import ErdosGraph3.StarCubicEstimate
+import ErdosGraph3.StarCubicThird
+import ErdosGraph3.StarCubicPolynomial
+import ErdosGraph3.StarCubicSpectrum
+import ErdosGraph3.StarCubicTest
+import ErdosGraph3.StarCubicInterval
+import ErdosGraph3.StarCubicEven
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For every even m ≥ 2²⁰ we prove the upper bound
+  R(C₄,K_{1,m²+3}) ≤ m² + m + 4
+and the corresponding degree threshold upper bound for 85.
+The second mixed trace bound below, combined with a cubic
+approximation to the sign count, excludes every remaining
+even m in this range. This is a one-unit improvement on
+the general Parsons upper bound on this family. It does
+not determine all exact values in 552.
 
 At offset three in 552(i) with even m≥4, consider any
 hypothetical counterexample to R(C₄,K_{1,m²+3}) ≤ m²+m+4.
@@ -5507,4 +5522,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.Frame.small
 #print axioms Bounds552.Cubic.Frame.solids_bound
 #print axioms Bounds552.Cubic.Frame.sharp_second
+#print axioms Bounds552.Cubic.third_bound
+#print axioms Bounds552.Cubic.sign_bound
+#print axioms Bounds552.Cubic.count
+#print axioms Bounds552.Cubic.obstruction
+#print axioms Bounds552.Cubic.coarse
+#print axioms Bounds552.Cubic.sharp
+#print axioms Bounds552.Cubic.nonsquare
+#print axioms Bounds552.Cubic.no_frame
+#print axioms Bounds552.Cubic.no_graph
+#print axioms Bounds552.Cubic.star_upper
+#print axioms Bounds552.Cubic.degree_upper
 #print axioms Bounds562.Star.Graph.Model.count
