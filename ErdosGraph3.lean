@@ -1470,9 +1470,20 @@ import ErdosGraph3.InducedCoverBranches
 import ErdosGraph3.InducedCoverOuter
 import ErdosGraph3.InducedCoverTree
 import ErdosGraph3.InducedCoverSixth
+import ErdosGraph3.InducedPetersenPaths
+import ErdosGraph3.InducedPetersenBits
+import ErdosGraph3.InducedPetersenTest
+import ErdosGraph3.InducedPetersenFormula
+import ErdosGraph3.InducedPetersenSavings
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 the sixth jump is exactly at 4k − 4. We use a
+subdivision of the Petersen graph with total length 3k and
+all pentagons of length k. The explicit formula now holds for
+k ≥ 3000 and 17n+85 < 71k. The criterion for savings up to six
+is valid for arbitrary n when k ≥ 3000.
 
 For Erdős 614 we prove the sixth length bound by splitting
 vertices of large degree and classifying cubic graphs of order ten
@@ -6839,4 +6850,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Packing.seventh
 #print axioms Bounds614.Packing.sixth_barrier
 #print axioms Bounds614.Packing.seventh_barrier
+#print axioms Bounds614.Petersen.length_all
+#print axioms Bounds614.Petersen.recurrence
+#print axioms Bounds614.Petersen.code
+#print axioms Bounds614.Petersen.pentagon
+#print axioms Bounds614.Petersen.safe
+#print axioms Bounds614.Petersen.petersen_witness
+#print axioms Bounds614.Petersen.fifth
+#print axioms Bounds614.Petersen.sixth
+#print axioms Bounds614.Petersen.through_sixth
+#print axioms Bounds614.Petersen.erdos614_range
+#print axioms Bounds614.Petersen.attainable
+#print axioms Bounds614.Petersen.savings_iff
+#print axioms Bounds614.Petersen.sixth_iff
 #print axioms Bounds562.Star.Graph.Model.count
