@@ -1053,9 +1053,21 @@ import ErdosGraph3.StarCubicBinary
 import ErdosGraph3.StarCubicConsecutive
 import ErdosGraph3.StarCubicScaling
 import ErdosGraph3.StarCubicRecurrent
+import ErdosGraph3.StarCubicArithmetic
+import ErdosGraph3.StarCubicTwenty
+import ErdosGraph3.StarCubicForced
+import ErdosGraph3.StarCubicNewton
+import ErdosGraph3.StarCubicPositive
+import ErdosGraph3.StarCubicResidual
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i) and 85. Minimum degree 18 forces a four-cycle
+on 310 vertices. At order 384 a minimum-degree 20 counterexample
+would have every edge in a triangle, with shifted sign sum −4.
+A nonnegative inverse-square-root iteration gives an explicit
+upper bound tending to zero for its mixed traces.
 
 Erdős 552(i) and 85. For q=2^k, k ≥ 4 with even integer
 square root, we obtain four consecutive exact star Ramsey
@@ -5678,4 +5690,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.EvenDegree.nonsquare_example
 #print axioms Bounds552.Cubic.EvenDegree.find_even
 #print axioms Bounds552.Cubic.EvenDegree.recurrent
+#print axioms Bounds552.Cubic.EvenDegree.degree18
+#print axioms Bounds552.Cubic.EvenDegree.degree20
+#print axioms Bounds552.Cubic.EvenDegree.upper_292
+#print axioms Bounds552.Cubic.EvenDegree.threshold_310
+#print axioms Bounds552.Cubic.EvenDegree.every_edge
+#print axioms Bounds552.Cubic.Lift.sum_sign
+#print axioms Bounds552.Cubic.Lift.realize
+#print axioms Bounds552.Cubic.Lift.trace_upper
 #print axioms Bounds562.Star.Graph.Model.count
