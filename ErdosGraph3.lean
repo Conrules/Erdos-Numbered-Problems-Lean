@@ -1488,9 +1488,25 @@ import ErdosGraph3.InducedBallAdjust
 import ErdosGraph3.InducedBallOrders
 import ErdosGraph3.InducedBallPeel
 import ErdosGraph3.InducedBallBounds
+import ErdosGraph3.InducedPairsBranch
+import ErdosGraph3.InducedPairsExpand
+import ErdosGraph3.InducedPairsSupport
+import ErdosGraph3.InducedPairsEligible
+import ErdosGraph3.InducedPairsPick
+import ErdosGraph3.InducedPairsOmit
+import ErdosGraph3.InducedPairsExtend
+import ErdosGraph3.InducedPairsStart
+import ErdosGraph3.InducedPairsAdjust
+import ErdosGraph3.InducedPairsCut
+import ErdosGraph3.InducedPairsPeel
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614, if vertices of degree two are independent then
+the induced subgraph argument needs only minimum degree two.
+Removing one or two vertices at a time reduces the bound per
+extra vertex from two to three halves with a larger threshold.
 
 For Erdős 614, graphs of minimum degree three contain induced
 subgraphs of minimum degree two at every order from an explicit
@@ -6901,4 +6917,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Balls.bounds
 #print axioms Bounds614.Balls.bounds_four
 #print axioms Bounds614.Balls.erdos614_bounds
+#print axioms Bounds614.Series.support
+#print axioms Bounds614.Series.eligible_many
+#print axioms Bounds614.Series.available
+#print axioms Bounds614.Series.pick
+#print axioms Bounds614.Series.after_removal
+#print axioms Bounds614.Series.extend
+#print axioms Bounds614.Series.start
+#print axioms Bounds614.Series.adjust
+#print axioms Bounds614.Series.exact_order
+#print axioms Bounds614.Series.order
+#print axioms Bounds614.Series.cut
+#print axioms Bounds614.Series.remainder
+#print axioms Bounds614.Series.three_halves
+#print axioms Bounds614.Series.erdos614_upper
 #print axioms Bounds562.Star.Graph.Model.count
