@@ -1076,9 +1076,25 @@ import ErdosGraph3.SplitRoleRepeated
 import ErdosGraph3.SplitRoleEntropy
 import ErdosGraph3.SplitRoleComparison
 import ErdosGraph3.SplitRoleAlternative
+import ErdosGraph3.SplitAttachMasks
+import ErdosGraph3.SplitAttachLower
+import ErdosGraph3.SplitAttachWeight
+import ErdosGraph3.SplitAttachIntegral
+import ErdosGraph3.SplitAttachBlock
+import ErdosGraph3.SplitAttachResponse
+import ErdosGraph3.SplitAttachTilt
+import ErdosGraph3.SplitAttachCentre
+import ErdosGraph3.SplitAttachInstall
+import ErdosGraph3.SplitAttachReceiver
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, a failed rarity test now yields a joint law with
+the retained clique and all marked exclusions, provided a receiving
+centre passes the specified tests. The entropy price above its log
+factors is strictly below d + log 8. An aggregate marked test suffices
+and no inverse multiplier tolerance enters the integral error.
 
 For 564 and 562, independent duplication and a finite entropy
 estimate convert a large failed test into a low-cost probability.
@@ -5742,4 +5758,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Role.cheap
 #print axioms Bounds562.Role.Trial.move
 #print axioms Bounds562.Role.alternative
+#print axioms Bounds562.Star.Attach.combine
+#print axioms Bounds562.Star.Attach.lists
+#print axioms Bounds562.Star.Attach.integral
+#print axioms Bounds562.Star.Attach.joint_eq
+#print axioms Bounds562.Star.Attach.marked_bundle
+#print axioms Bounds562.Star.Attach.tilt
+#print axioms Bounds562.Star.Attach.Centre.retained
+#print axioms Bounds562.Star.Attach.Installed.adjust
+#print axioms Bounds562.Star.Attach.receive
+#print axioms Bounds562.Star.Attach.child
 #print axioms Bounds562.Star.Graph.Model.count
