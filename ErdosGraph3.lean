@@ -1349,9 +1349,26 @@ import ErdosGraph3.InducedCyclesExterior
 import ErdosGraph3.InducedCyclesAnchors
 import ErdosGraph3.InducedCyclesLong
 import ErdosGraph3.InducedCyclesReduction
+import ErdosGraph3.InducedCyclesParity
+import ErdosGraph3.InducedCyclesTwo
+import ErdosGraph3.InducedCyclesSignature
+import ErdosGraph3.InducedCyclesLow
+import ErdosGraph3.InducedCyclesHigh
+import ErdosGraph3.InducedCyclesThree
+import ErdosGraph3.InducedCyclesCross
+import ErdosGraph3.InducedCyclesSeven
+import ErdosGraph3.InducedCyclesThird
+import ErdosGraph3.InducedCyclesShrink
+import ErdosGraph3.InducedCyclesBranches
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+The complementary upper bound for Erdős 614, k ≥ 3000 and n ≤ 3k,
+is choose(k+1,2) + (n−(k+1)) plus 0, 1, 2 or 3. The jumps occur at
+2k+1, ceil(5k/2) and 3k−1. The third jump uses a cycle-space count
+that would require seven distinct nonzero signatures when at most
+six fit. The fourth obstruction follows by removing a large class.
 
 For Erdős 614 we reduce an excess of r+1 edges to an edge system
 of minimum degree two with r more edges than vertices. Every
@@ -6469,4 +6486,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Cycles.long_contracted
 #print axioms Bounds614.Cycles.reduce
 #print axioms Bounds614.Cycles.first
+#print axioms Bounds614.Cycles.Euler.xor
+#print axioms Bounds614.Cycles.two_rows
+#print axioms Bounds614.Cycles.second
+#print axioms Bounds614.Cycles.miss_part
+#print axioms Bounds614.Cycles.few
+#print axioms Bounds614.Cycles.three_rows
+#print axioms Bounds614.Cycles.intersect_of_small
+#print axioms Bounds614.Cycles.seven
+#print axioms Bounds614.Cycles.cover_bound
+#print axioms Bounds614.Cycles.third
+#print axioms Bounds614.Cycles.shrink
+#print axioms Bounds614.Cycles.rank_four
+#print axioms Bounds614.Cycles.rank_five
+#print axioms Bounds614.Cycles.rank_six
+#print axioms Bounds614.Cycles.bounds
 #print axioms Bounds562.Star.Graph.Model.count
