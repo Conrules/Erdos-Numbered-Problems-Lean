@@ -1289,9 +1289,23 @@ import ErdosGraph3.BipartiteMomentTest
 import ErdosGraph3.BipartiteMomentComparison
 import ErdosGraph3.BipartiteMomentSharp
 import ErdosGraph3.BipartiteMomentNumber
+import ErdosGraph3.BipartitePaletteWindow
+import ErdosGraph3.BipartitePaletteFit
+import ErdosGraph3.BipartitePaletteLimit
+import ErdosGraph3.BipartitePaletteRecursive
+import ErdosGraph3.BipartitePaletteError
+import ErdosGraph3.BipartitePaletteAsymptotic
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558, fix t ≥ 1. We prove the classical
+R_k(K_{2,t+1}) / k² → t for all k tending to infinity.
+For every c > 2√t, infinitely many k also satisfy
+t k² − c k √k < R_k(K_{2,t+1}) ≤ t k²+k.
+The proof of the lower estimate feeds smaller symmetric
+arrays back into the projective construction. The error
+estimate is only asserted along an unbounded sequence.
 
 For Erdős 558, k ≥ 2 and s ≥ 3, the factorial moment test gives
 R_k(K_{s,t+1}) ≤ t k^s + (k−1) choose(s,2) + s.
@@ -6277,4 +6291,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Moment.pair
 #print axioms Bounds558.Moment.triple
 #print axioms Bounds558.Moment.four
+#print axioms Bounds558.Palette.field_window
+#print axioms Bounds558.Palette.reserve
+#print axioms Bounds558.Palette.fit
+#print axioms Bounds558.Palette.arrays
+#print axioms Bounds558.Palette.lower
+#print axioms Bounds558.Palette.limit
+#print axioms Bounds558.Palette.small
+#print axioms Bounds558.Palette.recursive
+#print axioms Bounds558.Palette.unbounded
+#print axioms Bounds558.Palette.difference
+#print axioms Bounds558.Palette.frequent
+#print axioms Bounds558.Palette.error_interval
+#print axioms Bounds558.Palette.erdos558_two
 #print axioms Bounds562.Star.Graph.Model.count
