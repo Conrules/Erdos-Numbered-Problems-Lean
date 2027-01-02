@@ -980,9 +980,28 @@ import ErdosGraph3.StarPlaneHub
 import ErdosGraph3.StarPlanePolar
 import ErdosGraph3.StarDefectSmall
 import ErdosGraph3.StarDefectParsons
+import ErdosGraph3.StarRowsPairs
+import ErdosGraph3.StarRowsPick
+import ErdosGraph3.StarRowsDegree
+import ErdosGraph3.StarRowsRange
+import ErdosGraph3.StarRowsParity
+import ErdosGraph3.StarRowsBinary
+import ErdosGraph3.StarRowsPoles
+import ErdosGraph3.StarRowsBand
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 552(i), if q is a prime power, d<q and n≤q² then
+  R(C₄,K_{1,n}) ≥ n+d+1 provided 2n≥d(2q−1).
+In characteristic two the threshold improves to n≥d(q−1).
+Pairing the nonzero columns x,−x lets a single extra point
+replace their lost loops. Exact values are obtained at
+  n=m²+r with m+1 an odd prime power, m/2≤r<m and r even,
+  and throughout q²−q<n≤q² when q is a power of two.
+See the known exact families surveyed by Chen et al.,
+Star-quadrilateral Ramsey Number and Beyond, Section 2.
+There are corresponding degree bounds for 85.
 
 For 552(i) the known Parsons square-plus-one formula
   R(C₄,K_{1,q²+1}) = q² + q + 2
@@ -5422,4 +5441,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Defect.parsons_prime_power_sq_succ
 #print axioms Bounds552.Defect.value_26
 #print axioms Bounds552.Defect.exact_threshold
+#print axioms Bounds552.Rows.pairs
+#print axioms Bounds552.Rows.choose_columns
+#print axioms Bounds552.Rows.construct
+#print axioms Bounds552.Rows.witness
+#print axioms Bounds552.Rows.lower
+#print axioms Bounds552.Rows.floor_bound
+#print axioms Bounds552.Rows.threshold
+#print axioms Bounds552.Rows.exact_degree
+#print axioms Bounds552.Rows.exact_star
+#print axioms Bounds552.Rows.binary_witness
+#print axioms Bounds552.Rows.binary
+#print axioms Bounds552.Rows.binary_floor
+#print axioms Bounds552.Rows.pole_order
+#print axioms Bounds552.Rows.top_band
+#print axioms Bounds552.Rows.top_degree
 #print axioms Bounds562.Star.Graph.Model.count
