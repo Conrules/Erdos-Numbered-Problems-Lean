@@ -1201,9 +1201,27 @@ import ErdosGraph3.StarCubicTable
 import ErdosGraph3.StarCubicExcess
 import ErdosGraph3.StarCubicFifty
 import ErdosGraph3.StarCubicChoices
+import ErdosGraph3.LocalGirthAverage
+import ErdosGraph3.LocalGirthIsolate
+import ErdosGraph3.LocalGirthSplit
+import ErdosGraph3.LocalGirthPeel
+import ErdosGraph3.LocalGirthClique
+import ErdosGraph3.LocalGirthScale
+import ErdosGraph3.LocalGirthGain
+import ErdosGraph3.LocalGirthExplicit
+import ErdosGraph3.LocalGirthExponent
+import ErdosGraph3.LocalGirthCoefficient
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667, at q = choose(p−1,2), k = floor(p/2) and
+p ≥ 4 we obtain an explicit lower bound with leading term
+m^(1/k) n^(1−1/k) log n / k, where m = 1 for even p
+and m = 2 for odd p. Hence c(p,q) ≥ 1−1/k, in particular
+at least two thirds for every p ≥ 6. This addresses the
+incorrect uniform upper bound discussed in the notes to
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/667.lean .
 
 Erdős 552(i) and 85, order 384. A four-cycle-free graph
 of minimum degree at least twenty would be regular. Its
@@ -6005,4 +6023,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.Lift.no50
 #print axioms Bounds552.Cubic.Lift.constraints
 #print axioms Bounds552.Cubic.Lift.order384
+#print axioms Bounds667.Growth.degree_sum
+#print axioms Bounds667.Growth.guarantee
+#print axioms Bounds667.Growth.logarithmic
+#print axioms Bounds667.Growth.explicit
+#print axioms Bounds667.Growth.penultimate
+#print axioms Bounds667.Growth.two_thirds
+#print axioms Bounds667.Growth.counterexample
+#print axioms Bounds667.Growth.coefficient
+#print axioms Bounds667.Growth.odd_coefficient
+#print axioms Bounds667.Growth.even_coefficient
 #print axioms Bounds562.Star.Graph.Model.count
