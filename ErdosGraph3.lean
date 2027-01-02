@@ -1254,9 +1254,29 @@ import ErdosGraph3.LocalFlagPeel
 import ErdosGraph3.LocalFlagLower
 import ErdosGraph3.LocalFlagLimit
 import ErdosGraph3.LocalFlagFirst
+import ErdosGraph3.LocalPropagationTrace
+import ErdosGraph3.LocalPropagationScale
+import ErdosGraph3.LocalPropagationEstimate
+import ErdosGraph3.LocalPropagationExtend
+import ErdosGraph3.LocalPropagationReciprocal
+import ErdosGraph3.LocalPropagationSecond
+import ErdosGraph3.LocalPropagationFive
+import ErdosGraph3.LocalPropagationBounds
+import ErdosGraph3.LocalPropagationSigma
+import ErdosGraph3.LocalPropagationExpansion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 667 at order five is equivalent to a power saving for
+K₂,₃ versus a clique. Also, the second comparisons at all
+orders p ≥ 4 together are equivalent to Erdős 159. Neither
+power saving is assumed in the equivalence proofs.
+For each fixed positive q there is a coefficient σ(q) with
+c(p,q) = 1/p + σ(q)/p² + o(1/p²) as p tends to infinity.
+This uses the neighbourhood recurrence (see the working
+report at https://erdosproblemaday.com/report/667) and the
+uniform bounds from LocalFlag. See LocalPropagationExpansion.
 
 For Erdős 667, c(p,1) = 1/(p−1) for p ≥ 2 and c(p,2) = 1/(p−2)
 for p ≥ 3. Both are limits. This gives the first strict
@@ -6125,4 +6145,24 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Flags.second
 #print axioms Bounds667.Flags.gap
 #print axioms Bounds667.Flags.first_step
+#print axioms Bounds667.Propagation.on_subset
+#print axioms Bounds667.Propagation.step
+#print axioms Bounds667.Propagation.obtain_estimate
+#print axioms Bounds667.Propagation.exponent
+#print axioms Bounds667.Propagation.strict
+#print axioms Bounds667.Propagation.reciprocal
+#print axioms Bounds667.Propagation.monotone
+#print axioms Bounds667.Propagation.inherits
+#print axioms Bounds667.Propagation.all_second
+#print axioms Bounds667.Propagation.later
+#print axioms Bounds667.Propagation.five_iff
+#print axioms Bounds667.Propagation.chain
+#print axioms Bounds667.Propagation.cap
+#print axioms Bounds667.Propagation.floor
+#print axioms Bounds667.Propagation.order
+#print axioms Bounds667.Propagation.converges
+#print axioms Bounds667.Propagation.interval
+#print axioms Bounds667.Propagation.diverges
+#print axioms Bounds667.Propagation.first_order
+#print axioms Bounds667.Propagation.second_order
 #print axioms Bounds562.Star.Graph.Model.count
