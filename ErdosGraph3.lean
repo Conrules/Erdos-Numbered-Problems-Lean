@@ -991,9 +991,32 @@ import ErdosGraph3.StarRowsBand
 import ErdosGraph3.StarRowsClosed
 import ErdosGraph3.StarRowsAdd
 import ErdosGraph3.StarRowsNear
+import ErdosGraph3.StarCubicFrame
+import ErdosGraph3.StarCubicPropagate
+import ErdosGraph3.StarCubicDiagonal
+import ErdosGraph3.StarCubicBlock
+import ErdosGraph3.StarCubicMass
+import ErdosGraph3.StarCubicCell
+import ErdosGraph3.StarCubicAverage
+import ErdosGraph3.StarCubicHarmonic
+import ErdosGraph3.StarCubicIntegral
+import ErdosGraph3.StarCubicTrace
+import ErdosGraph3.StarCubicSmall
+import ErdosGraph3.StarCubicEstimate
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+At offset three in 552(i) with even m≥4, consider any
+hypothetical counterexample to R(C₄,K_{1,m²+3}) ≤ m²+m+4.
+Let A be its red adjacency matrix, D the cubic defect matrix.
+Only complete four-vertex components of D can contribute to
+tr(AD²). If m−3 is nonsquare and m≥8192, this yields
+  2 tr(AD²) ≤ 5m.
+A rational projection bounds the number of components by m+1.
+Any vertex seeing two complete components must belong to
+a component of order at most 16. This is an intermediate
+estimate for the sign-count method of Kawane and Alcántara.
 
 The same construction with all column poles kept and
 a set of rows closed under negation yields an exact-value
@@ -5470,4 +5493,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Rows.order
 #print axioms Bounds552.Rows.star
 #print axioms Bounds552.Rows.binary_bottom
+#print axioms Bounds552.Cubic.frame
+#print axioms Bounds552.Cubic.Frame.step
+#print axioms Bounds552.Cubic.Frame.diagonal
+#print axioms Bounds552.Cubic.Frame.solid
+#print axioms Bounds552.Cubic.Frame.first_trace
+#print axioms Bounds552.Cubic.Frame.second_trace
+#print axioms Bounds552.Cubic.E_sq
+#print axioms Bounds552.Cubic.trace_zero
+#print axioms Bounds552.Cubic.hits_same
+#print axioms Bounds552.Cubic.component_trace
+#print axioms Bounds552.Cubic.components
+#print axioms Bounds552.Cubic.Frame.small
+#print axioms Bounds552.Cubic.Frame.solids_bound
+#print axioms Bounds552.Cubic.Frame.sharp_second
 #print axioms Bounds562.Star.Graph.Model.count
