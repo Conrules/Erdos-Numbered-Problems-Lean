@@ -1009,9 +1009,24 @@ import ErdosGraph3.StarCubicSpectrum
 import ErdosGraph3.StarCubicTest
 import ErdosGraph3.StarCubicInterval
 import ErdosGraph3.StarCubicEven
+import ErdosGraph3.StarCubicCross
+import ErdosGraph3.StarCubicFew
+import ErdosGraph3.StarCubicFine
+import ErdosGraph3.StarCubicRefined
+import ErdosGraph3.StarCubicInequalities
+import ErdosGraph3.StarCubicInteger
+import ErdosGraph3.StarCubicThirty
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+The threshold at offset three in 552(i) is reduced to 30:
+  R(C₄,K_{1,m²+3}) ≤ m²+m+4 for EVERY even m ≥ 30.
+The same proof gives force4(m²+m+4) ≤ m+1 in 85.
+The changes are an endpoint count across defect triples,
+a sharper estimate on repeated incidences into complete
+components, and a smaller spectral remainder.
+The earlier bound with the larger threshold is retained below.
 
 For every even m ≥ 2²⁰ we prove the upper bound
   R(C₄,K_{1,m²+3}) ≤ m² + m + 4
@@ -5533,4 +5548,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.no_graph
 #print axioms Bounds552.Cubic.star_upper
 #print axioms Bounds552.Cubic.degree_upper
+#print axioms Bounds552.Cubic.Frame.third_sharp
+#print axioms Bounds552.Cubic.Frame.few
+#print axioms Bounds552.Cubic.fine_sign
+#print axioms Bounds552.Cubic.fine_test
+#print axioms Bounds552.Cubic.rough
+#print axioms Bounds552.Cubic.improve
+#print axioms Bounds552.Cubic.best
+#print axioms Bounds552.Cubic.only_eight
+#print axioms Bounds552.Cubic.no_frame30
+#print axioms Bounds552.Cubic.star_upper30
+#print axioms Bounds552.Cubic.degree_upper30
 #print axioms Bounds562.Star.Graph.Model.count
