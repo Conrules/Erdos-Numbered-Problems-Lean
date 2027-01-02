@@ -1436,9 +1436,29 @@ import ErdosGraph3.InducedSquaresWagner
 import ErdosGraph3.InducedSquaresInteger
 import ErdosGraph3.InducedSquaresCost
 import ErdosGraph3.InducedSquaresNext
+import ErdosGraph3.InducedWidePass
+import ErdosGraph3.InducedWideCenter
+import ErdosGraph3.InducedWideExcess
+import ErdosGraph3.InducedWideStability
+import ErdosGraph3.InducedWideInterval
+import ErdosGraph3.InducedTwelveSelect
+import ErdosGraph3.InducedTwelveBits
+import ErdosGraph3.InducedTwelveOffsets
+import ErdosGraph3.InducedTwelveTable
+import ErdosGraph3.InducedTwelveNetwork
+import ErdosGraph3.InducedTwelveFifth
+import ErdosGraph3.InducedTwelveFormula
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we now have a single exact formula when k ≥ 3000
+and 7n+28 < 27k. The fifth jump occurs at n = k + 16q + c − 3
+for k = 6q+r and c = (0,4,6,9,11,14)[r]. It is realized using
+a subdivided Wagner graph. For two residue classes the graph
+shares one vertex with the clique. The central set argument
+applies in a wider range, up to n = 5k. See InducedTwelveFormula
+for the explicit function and original degree formulation.
 
 For Erdős 614 we prove the two possible reduced graphs are the
 cube and the Wagner graph. The short cycles give a lower bound
@@ -6738,4 +6758,28 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Squares.sixth
 #print axioms Bounds614.Squares.sixth_tight
 #print axioms Bounds614.Squares.residue
+#print axioms Bounds614.Wide.three_pass
+#print axioms Bounds614.Wide.guarantee
+#print axioms Bounds614.Wide.excess_all
+#print axioms Bounds614.Wide.stabilize
+#print axioms Bounds614.Wide.structure_large
+#print axioms Bounds614.Wide.threshold
+#print axioms Bounds614.Wide.fifth_barrier
+#print axioms Bounds614.Wide.sixth_barrier
+#print axioms Bounds614.Wide.extended
+#print axioms Bounds614.Twelve.select
+#print axioms Bounds614.Twelve.parity
+#print axioms Bounds614.Twelve.code
+#print axioms Bounds614.Twelve.toll_eq
+#print axioms Bounds614.Twelve.offsets
+#print axioms Bounds614.Twelve.table
+#print axioms Bounds614.Twelve.even_test
+#print axioms Bounds614.Twelve.length_all
+#print axioms Bounds614.Twelve.sizes
+#print axioms Bounds614.Twelve.safe
+#print axioms Bounds614.Twelve.marked
+#print axioms Bounds614.Twelve.twelve_witness
+#print axioms Bounds614.Twelve.twelve_exact
+#print axioms Bounds614.Twelve.through_fifth
+#print axioms Bounds614.Twelve.erdos614_range
 #print axioms Bounds562.Star.Graph.Model.count
