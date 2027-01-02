@@ -1264,9 +1264,25 @@ import ErdosGraph3.LocalPropagationFive
 import ErdosGraph3.LocalPropagationBounds
 import ErdosGraph3.LocalPropagationSigma
 import ErdosGraph3.LocalPropagationExpansion
+import ErdosGraph3.LocalIncrementsAverage
+import ErdosGraph3.LocalIncrementsUnit
+import ErdosGraph3.LocalIncrementsCount
+import ErdosGraph3.LocalIncrementsRegions
+import ErdosGraph3.LocalIncrementsPersistence
+import ErdosGraph3.LocalIncrementsInfinite
+import ErdosGraph3.LocalIncrementsCombined
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667, every order p ≥ 4 has at least
+p−4 + τ(p−1) strict adjacent comparisons, where τ is
+the divisor count. At least t−1 of the indices from 1
+through choose(t,2) work for every sufficiently large p.
+Thus infinitely many fixed edge counts give eventual strict
+comparisons. See LocalIncrementsCombined, LocalIncrementsInfinite
+and LocalIncrementsPersistence. This leaves open whether
+every admissible index always works.
 
 Erdős 667 at order five is equivalent to a power saving for
 K₂,₃ versus a clique. Also, the second comparisons at all
@@ -6165,4 +6181,23 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Propagation.diverges
 #print axioms Bounds667.Propagation.first_order
 #print axioms Bounds667.Propagation.second_order
+#print axioms Bounds667.Increments.average
+#print axioms Bounds667.Increments.diagonal
+#print axioms Bounds667.Increments.distance
+#print axioms Bounds667.Increments.unit_step
+#print axioms Bounds667.Increments.limit_step
+#print axioms Bounds667.Increments.telescope
+#print axioms Bounds667.Increments.at_order
+#print axioms Bounds667.Increments.at_limit
+#print axioms Bounds667.Increments.regional
+#print axioms Bounds667.Increments.limiting
+#print axioms Bounds667.Increments.linear
+#print axioms Bounds667.Increments.triangular
+#print axioms Bounds667.Increments.gap_limit
+#print axioms Bounds667.Increments.persists
+#print axioms Bounds667.Increments.permanent
+#print axioms Bounds667.Increments.simultaneous
+#print axioms Bounds667.Increments.many
+#print axioms Bounds667.Increments.infinite
+#print axioms Bounds667.Increments.combined
 #print axioms Bounds562.Star.Graph.Model.count
