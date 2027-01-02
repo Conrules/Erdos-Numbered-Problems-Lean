@@ -1333,9 +1333,25 @@ import ErdosGraph3.InducedCorePeel
 import ErdosGraph3.InducedCoreLarge
 import ErdosGraph3.InducedCorePadding
 import ErdosGraph3.InducedCoreBlock
+import ErdosGraph3.InducedCoreContract
+import ErdosGraph3.InducedCoreProjection
+import ErdosGraph3.InducedCoreForest
+import ErdosGraph3.InducedCoreVolume
+import ErdosGraph3.InducedCoreExcess
+import ErdosGraph3.InducedCoreUniversal
+import ErdosGraph3.InducedCoreShape
+import ErdosGraph3.InducedCoreFill
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 with k ≥ 3000 and n ≤ 3k we improve this to a set A
+of exactly k+1 vertices with at most 649 missing pairs whenever
+the complement attains at least choose(k+1,2) + (n−k−1) edges.
+This quantity plus 649 is an upper bound. An exterior set
+supported by itself and at most two central contacts is either
+empty or has at least k vertices. See InducedCoreShape and
+InducedCoreFill for the precise statements.
 
 For Erdős 614 the complement avoids sets of exactly k+2
 vertices with minimum degree two. Suppose k ≥ 3000, n ≤ 3k
@@ -6423,4 +6439,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.large_core
 #print axioms Bounds614.pad
 #print axioms Bounds614.block
+#print axioms Bounds614.Remote.count
+#print axioms Bounds614.Remote.sparse
+#print axioms Bounds614.small_excess
+#print axioms Bounds614.Remote.outside
+#print axioms Bounds614.many_whole
+#print axioms Bounds614.structure_bound
+#print axioms Bounds614.Shape.long
 #print axioms Bounds562.Star.Graph.Model.count
