@@ -1514,9 +1514,15 @@ import ErdosGraph3.InducedTransitionDichotomy
 import ErdosGraph3.InducedTransitionSharp
 import ErdosGraph3.InducedTransitionUpper
 import ErdosGraph3.InducedTransitionFormula
+import ErdosGraph3.InducedTransitionRelative
+import ErdosGraph3.InducedTransitionLimit
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 the ratio of twice the maximum number of missing
+edges to 2n + max(k²,n) tends to one for every sequence satisfying
+the logarithm-squared threshold eventually.
 
 For Erdős 614 the two leading terms are now matched uniformly,
 including the transition near n=k². If k+2 reaches the explicit
@@ -6985,4 +6991,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Scale.main_formula
 #print axioms Bounds614.Scale.estimates
 #print axioms Bounds614.Scale.erdos614_transition
+#print axioms Bounds614.Scale.compare
+#print axioms Bounds614.Scale.budget
+#print axioms Bounds614.Scale.relative
+#print axioms Bounds614.Scale.accuracy
+#print axioms Bounds614.Scale.asymptotic
+#print axioms Bounds614.Scale.erdos614_asymptotic
 #print axioms Bounds562.Star.Graph.Model.count
