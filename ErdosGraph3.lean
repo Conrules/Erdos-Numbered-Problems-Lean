@@ -1100,9 +1100,32 @@ import ErdosGraph3.SplitAttachSchedule
 import ErdosGraph3.SplitAttachQuarter
 import ErdosGraph3.SplitAttachRed
 import ErdosGraph3.SplitAttachCommon
+import ErdosGraph3.SplitDeleteMask
+import ErdosGraph3.SplitDeleteLift
+import ErdosGraph3.SplitDeleteProduct
+import ErdosGraph3.SplitDeleteIteration
+import ErdosGraph3.SplitDeletePair
+import ErdosGraph3.SplitDeleteMiddle
+import ErdosGraph3.SplitDeleteHost
+import ErdosGraph3.SplitDeleteTriple
+import ErdosGraph3.SplitDeleteCombine
+import ErdosGraph3.SplitDeleteLosses
+import ErdosGraph3.SplitDeleteUnit
+import ErdosGraph3.SplitDeleteSeparate
+import ErdosGraph3.SplitDeleteRectangle
+import ErdosGraph3.SplitDeleteIndependent
+import ErdosGraph3.SplitDeleteLeaves
+import ErdosGraph3.SplitDeleteArms
+import ErdosGraph3.SplitDeleteResponse
+import ErdosGraph3.SplitDeleteMarked
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, upper deletion now handles products with arbitrary
+retained triples and their host pairs. Under one-sided local tests it
+gives both independent-leaf estimates, including the two-arm response
+with a marked old coordinate. Only the sharp error pays the pair cap.
 
 For 564 and 562, in the one-role model without outside tags we now
 construct the receiving centre. A single precise rectangle estimate
@@ -5800,4 +5823,10 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Attach.admission
 #print axioms Bounds562.Star.Attach.common
 #print axioms Bounds562.Star.Attach.red
+#print axioms Bounds562.Star.Delete.from_rectangle
+#print axioms Bounds562.Star.Delete.Triple.of_unit
+#print axioms Bounds562.Star.Delete.Pairs.remove
+#print axioms Bounds562.Star.Delete.Triples.upper
+#print axioms Bounds562.Star.Delete.Triples.leaves
+#print axioms Bounds562.Star.Delete.Triples.marked
 #print axioms Bounds562.Star.Graph.Model.count
