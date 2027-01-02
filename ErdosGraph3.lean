@@ -1182,9 +1182,16 @@ import ErdosGraph3.SplitMomentWiring
 import ErdosGraph3.SplitMomentInput
 import ErdosGraph3.SplitMomentEvent
 import ErdosGraph3.SplitMomentCancel
+import ErdosGraph3.SplitMomentDifferences
+import ErdosGraph3.SplitMomentProper
+import ErdosGraph3.SplitMomentExceptional
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, the even signed moment bounds give a tail
+estimate on tuples with controlled proper subproducts. The
+threshold and the remaining powers are explicit.
 
 For 564 and 562, local tests on encoded product layouts give the
 signed moments via upper deletion and duplication. An even moment
@@ -5960,4 +5967,7 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Cubic.three_from_local
 #print axioms Bounds562.Cubic.tail
 #print axioms Bounds562.Cubic.deviation
+#print axioms Bounds562.Cubic.expand_joint
+#print axioms Bounds562.Cubic.Good.error
+#print axioms Bounds562.Cubic.exceptional
 #print axioms Bounds562.Star.Graph.Model.count
