@@ -1046,9 +1046,23 @@ import ErdosGraph3.StarCubicCut
 import ErdosGraph3.StarCubicSixteen
 import ErdosGraph3.StarCubicOddTest
 import ErdosGraph3.StarCubicEndpoint
+import ErdosGraph3.StarCubicCaps
+import ErdosGraph3.StarCubicOddWindow
+import ErdosGraph3.StarCubicOddRange
+import ErdosGraph3.StarCubicBinary
+import ErdosGraph3.StarCubicConsecutive
+import ErdosGraph3.StarCubicScaling
+import ErdosGraph3.StarCubicRecurrent
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i) and 85. For q=2^k, k ≥ 4 with even integer
+square root, we obtain four consecutive exact star Ramsey
+values and a five-order plateau in force4. Such q include
+all 4^a for a ≥ 2 and a nonsquare 2^(2k+1) for some
+j < k ≤ 2j+2 for each positive j. See the source notes
+for the underlying family of Alcántara.
 
 Erdős 552(i) and 85. At the degree-sixteen endpoint we
 prove R(C₄,K_{1,228}) = 244 and force4(244) = 16. See
@@ -5653,4 +5667,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.EvenDegree.combined16
 #print axioms Bounds552.Cubic.EvenDegree.value_228
 #print axioms Bounds552.Cubic.EvenDegree.degree_244
+#print axioms Bounds552.Cubic.EvenDegree.no_odd
+#print axioms Bounds552.Cubic.EvenDegree.upper
+#print axioms Bounds552.Cubic.EvenDegree.exact_binary
+#print axioms Bounds552.Cubic.EvenDegree.binary
+#print axioms Bounds552.Cubic.EvenDegree.exact_four
+#print axioms Bounds552.Cubic.EvenDegree.consecutive
+#print axioms Bounds552.Cubic.EvenDegree.monotone_step
+#print axioms Bounds552.Cubic.EvenDegree.value_3972
+#print axioms Bounds552.Cubic.EvenDegree.nonsquare_example
+#print axioms Bounds552.Cubic.EvenDegree.find_even
+#print axioms Bounds552.Cubic.EvenDegree.recurrent
 #print axioms Bounds562.Star.Graph.Model.count
