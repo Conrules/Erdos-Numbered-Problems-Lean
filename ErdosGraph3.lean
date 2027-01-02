@@ -1131,9 +1131,32 @@ import ErdosGraph3.SplitModelSuite
 import ErdosGraph3.SplitModelRestrict
 import ErdosGraph3.SplitModelFlags
 import ErdosGraph3.SplitModelFrame
+import ErdosGraph3.SplitCubicRoot
+import ErdosGraph3.SplitCubicDilation
+import ErdosGraph3.SplitCubicPositive
+import ErdosGraph3.SplitCubicYoung
+import ErdosGraph3.SplitCubicForm
+import ErdosGraph3.SplitCubicTriangle
+import ErdosGraph3.SplitCubicTensor
+import ErdosGraph3.SplitCubicMass
+import ErdosGraph3.SplitCubicDoubling
+import ErdosGraph3.SplitCubicMeasures
+import ErdosGraph3.SplitCubicCycle
+import ErdosGraph3.SplitCubicStack
+import ErdosGraph3.SplitCubicMoments
+import ErdosGraph3.SplitCubicJensen
+import ErdosGraph3.SplitCubicOrtho
+import ErdosGraph3.SplitCubicBessel
+import ErdosGraph3.SplitCubicCoefficients
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, the cubic trace inequalities of Section 2.2
+are proved for finite real matrices, including singular rectangular
+matrices. The signed estimates allow incomplete orthogonal families.
+Both the triangle and one-side duplication estimates allow arbitrary
+finite nonnegative vertex weights.
 
 For 564 and 562, one local product model on two leaf lists suffices
 for the whole family of insertion tests with outside positions.
@@ -5854,4 +5877,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Model.Slots.suite
 #print axioms Bounds562.Star.Model.flags
 #print axioms Bounds562.Star.Model.insert_from_local
+#print axioms Bounds562.Cubic.triangle
+#print axioms Bounds562.Cubic.measured_triangle
+#print axioms Bounds562.Cubic.two_copies
+#print axioms Bounds562.Cubic.pool_bound
+#print axioms Bounds562.Cubic.coefficients
+#print axioms Bounds562.Cubic.repeated
+#print axioms Bounds562.Cubic.signed
 #print axioms Bounds562.Star.Graph.Model.count
