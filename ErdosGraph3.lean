@@ -1067,9 +1067,24 @@ import ErdosGraph3.SplitRoleAverage
 import ErdosGraph3.SplitRoleElementary
 import ErdosGraph3.SplitRoleWeighted
 import ErdosGraph3.SplitRoleReplicate
+import ErdosGraph3.SplitRoleMoment
+import ErdosGraph3.SplitRoleEvents
+import ErdosGraph3.SplitRoleTagTests
+import ErdosGraph3.SplitRoleClip
+import ErdosGraph3.SplitRoleSimultaneous
+import ErdosGraph3.SplitRoleRepeated
+import ErdosGraph3.SplitRoleEntropy
+import ErdosGraph3.SplitRoleComparison
+import ErdosGraph3.SplitRoleAlternative
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, independent duplication and a finite entropy
+estimate convert a large failed test into a low-cost probability.
+The alternative gives a simultaneous good event with at most
+(1+N)^3 tests for N tags. Projections, factorizations and clipped
+estimates are explicit hypotheses.
 
 For 564 and 562, comparisons involving at most three roles give a
 simultaneous score estimate for all choices of representatives. A
@@ -5719,4 +5734,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Role.elementary_bound
 #print axioms Bounds562.Role.OrderAtMost.weighted
 #print axioms Bounds562.Role.replicate
+#print axioms Bounds562.Role.duplicate
+#print axioms Bounds562.Role.total_tests
+#print axioms Bounds562.Role.success
+#print axioms Bounds562.Role.repeat_score
+#print axioms Bounds562.Role.Chain.propagate
+#print axioms Bounds562.Role.cheap
+#print axioms Bounds562.Role.Trial.move
+#print axioms Bounds562.Role.alternative
 #print axioms Bounds562.Star.Graph.Model.count
