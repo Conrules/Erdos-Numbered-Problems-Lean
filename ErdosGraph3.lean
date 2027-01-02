@@ -1380,9 +1380,21 @@ import ErdosGraph3.InducedSubdivisionFour
 import ErdosGraph3.InducedSubdivisionColors
 import ErdosGraph3.InducedSubdivisionTetrahedron
 import ErdosGraph3.InducedSubdivisionFormula
+import ErdosGraph3.InducedWindowPrice
+import ErdosGraph3.InducedWindowCenter
+import ErdosGraph3.InducedWindowProtection
+import ErdosGraph3.InducedWindowStructure
+import ErdosGraph3.InducedWindowThreshold
+import ErdosGraph3.InducedWindowBounds
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For k ≥ 3000 the same exact formula extends to 4n+8 < 13k.
+We use two passes to obtain two-neighbour domination already
+at minimum degree 101. Outside this interval the complementary
+correction is at most four if 11n+33 < 38k and at most five if
+2n ≤ 7k.
 
 The exact minimum for Erdős 614 is now proved for every n ≤ 3k
 with k ≥ 3000, in the original induced maximum degree formulation.
@@ -6569,4 +6581,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Subdivision.tetra_exact
 #print axioms Bounds614.Subdivision.through_three
 #print axioms Bounds614.Subdivision.erdos614_range
+#print axioms Bounds614.Window.improve
+#print axioms Bounds614.Window.two_pass
+#print axioms Bounds614.Window.gap_bound
+#print axioms Bounds614.Window.center
+#print axioms Bounds614.Window.protected_core
+#print axioms Bounds614.Window.guarantee
+#print axioms Bounds614.Window.structure_large
+#print axioms Bounds614.Window.threshold
+#print axioms Bounds614.Window.fourth_barrier
+#print axioms Bounds614.Window.fifth_barrier
+#print axioms Bounds614.Window.sixth_barrier
+#print axioms Bounds614.Window.extended
 #print axioms Bounds562.Star.Graph.Model.count
