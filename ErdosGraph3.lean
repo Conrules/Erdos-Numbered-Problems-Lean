@@ -1036,9 +1036,23 @@ import ErdosGraph3.StarCubicFourCount
 import ErdosGraph3.StarCubicThirdLower
 import ErdosGraph3.StarCubicFour
 import ErdosGraph3.StarCubicPetersen
+import ErdosGraph3.StarCubicHeavy
+import ErdosGraph3.StarCubicSparse
+import ErdosGraph3.StarCubicTriangle
+import ErdosGraph3.StarCubicCrossSum
+import ErdosGraph3.StarCubicMeeting
+import ErdosGraph3.StarCubicLayers
+import ErdosGraph3.StarCubicCut
+import ErdosGraph3.StarCubicSixteen
+import ErdosGraph3.StarCubicOddTest
+import ErdosGraph3.StarCubicEndpoint
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i) and 85. At the degree-sixteen endpoint we
+prove R(C₄,K_{1,228}) = 244 and force4(244) = 16. See
+StarCubicEndpoint for attribution and the modified proof.
 
 Erdős 552(i). For even m the upper bound R(C₄,K_{1,m²+3})
 ≤ m²+m+4 holds if and only if m ≥ 4. A polynomial sign
@@ -5629,4 +5643,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.value_3
 #print axioms Bounds552.Cubic.value_7
 #print axioms Bounds552.Cubic.even_iff
+#print axioms Bounds552.Cubic.EvenDegree.sparse
+#print axioms Bounds552.Cubic.EvenDegree.triangle
+#print axioms Bounds552.Cubic.EvenDegree.third_cap
+#print axioms Bounds552.Cubic.EvenDegree.meeting
+#print axioms Bounds552.Cubic.EvenDegree.layers
+#print axioms Bounds552.Cubic.EvenDegree.cut
+#print axioms Bounds552.Cubic.EvenDegree.test
+#print axioms Bounds552.Cubic.EvenDegree.combined16
+#print axioms Bounds552.Cubic.EvenDegree.value_228
+#print axioms Bounds552.Cubic.EvenDegree.degree_244
 #print axioms Bounds562.Star.Graph.Model.count
