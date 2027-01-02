@@ -1504,9 +1504,24 @@ import ErdosGraph3.InducedFansCount
 import ErdosGraph3.InducedFansParity
 import ErdosGraph3.InducedFansLower
 import ErdosGraph3.InducedFansRange
+import ErdosGraph3.InducedTransitionBlock
+import ErdosGraph3.InducedTransitionCost
+import ErdosGraph3.InducedTransitionRate
+import ErdosGraph3.InducedTransitionExpand
+import ErdosGraph3.InducedTransitionVolume
+import ErdosGraph3.InducedTransitionCluster
+import ErdosGraph3.InducedTransitionDichotomy
+import ErdosGraph3.InducedTransitionSharp
+import ErdosGraph3.InducedTransitionUpper
+import ErdosGraph3.InducedTransitionFormula
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 the two leading terms are now matched uniformly,
+including the transition near n=k². If k+2 reaches the explicit
+logarithm-squared threshold, the complementary edge count is
+n + max((k−2)(k+1),n)/2 up to additive O(k log n).
 
 For Erdős 614 use one or two hubs according to the parity of k.
 Above the logarithm-squared threshold, twice the maximum number
@@ -6952,4 +6967,22 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Fans.erdos614_lower
 #print axioms Bounds614.Fans.complement_range
 #print axioms Bounds614.Fans.relative
+#print axioms Bounds614.Scale.block
+#print axioms Bounds614.Scale.candidates
+#print axioms Bounds614.Scale.rate
+#print axioms Bounds614.Scale.expand
+#print axioms Bounds614.Scale.volume
+#print axioms Bounds614.Scale.coarse
+#print axioms Bounds614.Scale.size_control
+#print axioms Bounds614.Scale.cluster
+#print axioms Bounds614.Scale.alternative
+#print axioms Bounds614.Scale.remote
+#print axioms Bounds614.Scale.recover
+#print axioms Bounds614.Scale.full
+#print axioms Bounds614.Scale.steps
+#print axioms Bounds614.Scale.alternatives
+#print axioms Bounds614.Scale.upper
+#print axioms Bounds614.Scale.main_formula
+#print axioms Bounds614.Scale.estimates
+#print axioms Bounds614.Scale.erdos614_transition
 #print axioms Bounds562.Star.Graph.Model.count
