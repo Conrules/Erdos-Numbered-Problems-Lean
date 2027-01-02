@@ -1499,9 +1499,19 @@ import ErdosGraph3.InducedPairsStart
 import ErdosGraph3.InducedPairsAdjust
 import ErdosGraph3.InducedPairsCut
 import ErdosGraph3.InducedPairsPeel
+import ErdosGraph3.InducedFansPaths
+import ErdosGraph3.InducedFansCount
+import ErdosGraph3.InducedFansParity
+import ErdosGraph3.InducedFansLower
+import ErdosGraph3.InducedFansRange
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 use one or two hubs according to the parity of k.
+Above the logarithm-squared threshold, twice the maximum number
+of missing edges lies between 3n−5 and 3n+k²−2k−3. This fixes
+the leading coefficient when k² is small compared with n.
 
 For Erdős 614, if vertices of degree two are independent then
 the induced subgraph argument needs only minimum degree two.
@@ -6931,4 +6941,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Series.remainder
 #print axioms Bounds614.Series.three_halves
 #print axioms Bounds614.Series.erdos614_upper
+#print axioms Bounds614.Fans.left
+#print axioms Bounds614.Fans.right
+#print axioms Bounds614.Fans.count
+#print axioms Bounds614.Fans.forced
+#print axioms Bounds614.Fans.avoids
+#print axioms Bounds614.Fans.witness
+#print axioms Bounds614.Fans.even
+#print axioms Bounds614.Fans.odd
+#print axioms Bounds614.Fans.erdos614_lower
+#print axioms Bounds614.Fans.complement_range
+#print axioms Bounds614.Fans.relative
 #print axioms Bounds562.Star.Graph.Model.count
