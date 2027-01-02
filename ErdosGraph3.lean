@@ -1224,9 +1224,48 @@ import ErdosGraph3.LocalSphereStrict
 import ErdosGraph3.LocalSphereDivisor
 import ErdosGraph3.LocalSphereTail
 import ErdosGraph3.LocalSphereCount
+import ErdosGraph3.LocalFlagBoard
+import ErdosGraph3.LocalFlagMoment
+import ErdosGraph3.LocalFlagVariance
+import ErdosGraph3.LocalFlagState
+import ErdosGraph3.LocalFlagPopularity
+import ErdosGraph3.LocalFlagMark
+import ErdosGraph3.LocalFlagScore
+import ErdosGraph3.LocalFlagDecay
+import ErdosGraph3.LocalFlagWeight
+import ErdosGraph3.LocalFlagCharge
+import ErdosGraph3.LocalFlagPayment
+import ErdosGraph3.LocalFlagStrings
+import ErdosGraph3.LocalFlagBinomial
+import ErdosGraph3.LocalFlagSubsequence
+import ErdosGraph3.LocalFlagSample
+import ErdosGraph3.LocalFlagBudget
+import ErdosGraph3.LocalFlagHost
+import ErdosGraph3.LocalFlagPoint
+import ErdosGraph3.LocalFlagJoint
+import ErdosGraph3.LocalFlagTriangle
+import ErdosGraph3.LocalFlagGeometry
+import ErdosGraph3.LocalFlagPieces
+import ErdosGraph3.LocalFlagTuran
+import ErdosGraph3.LocalFlagScale
+import ErdosGraph3.LocalFlagLogs
+import ErdosGraph3.LocalFlagError
+import ErdosGraph3.LocalFlagPeel
+import ErdosGraph3.LocalFlagLower
+import ErdosGraph3.LocalFlagLimit
+import ErdosGraph3.LocalFlagFirst
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667, c(p,1) = 1/(p−1) for p ≥ 2 and c(p,2) = 1/(p−2)
+for p ≥ 3. Both are limits. This gives the first strict
+step for every p ≥ 3. LocalFlagBoard through LocalFlagGeometry
+adapt the flag construction of D. Bradač (arXiv:2605.28793)
+using a dyadic counting argument on a symmetric incidence
+system and the dot product one relation on nonzero vectors.
+LocalFlagTuran and LocalFlagLimit give more general bounds.
+These results do not settle all intermediate comparisons.
 
 For Erdős 667 set E = choose(p−1,2) + 1. For p ≥ 4 and
 every positive divisor t of p−1, c(p,E−t) < c(p,E−t+1).
@@ -6068,4 +6107,22 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Sphere.odd_jump
 #print axioms Bounds667.Sphere.count
 #print axioms Bounds667.Sphere.thirteen
+#print axioms Bounds667.Flags.Board.variance
+#print axioms Bounds667.Flags.Board.charge
+#print axioms Bounds667.Flags.Board.independent
+#print axioms Bounds667.Flags.joint
+#print axioms Bounds667.Flags.capacity
+#print axioms Bounds667.Flags.over_field
+#print axioms Bounds667.Flags.turan
+#print axioms Bounds667.Flags.finite
+#print axioms Bounds667.Flags.error
+#print axioms Bounds667.Flags.H_power
+#print axioms Bounds667.Flags.lower
+#print axioms Bounds667.Flags.upper
+#print axioms Bounds667.Flags.squeeze
+#print axioms Bounds667.Flags.first_two
+#print axioms Bounds667.Flags.ramsey
+#print axioms Bounds667.Flags.second
+#print axioms Bounds667.Flags.gap
+#print axioms Bounds667.Flags.first_step
 #print axioms Bounds562.Star.Graph.Model.count
