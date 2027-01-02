@@ -1376,9 +1376,19 @@ import ErdosGraph3.InducedSubdivisionSpread
 import ErdosGraph3.InducedSubdivisionCriterion
 import ErdosGraph3.InducedSubdivisionTheta
 import ErdosGraph3.InducedSubdivisionIntervals
+import ErdosGraph3.InducedSubdivisionFour
+import ErdosGraph3.InducedSubdivisionColors
+import ErdosGraph3.InducedSubdivisionTetrahedron
+import ErdosGraph3.InducedSubdivisionFormula
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+The exact minimum for Erdős 614 is now proved for every n ≤ 3k
+with k ≥ 3000, in the original induced maximum degree formulation.
+The third change, at 3k−1, is attained using a subdivision of K4
+with opposite edges of equal length. See InducedSubdivisionFormula
+for the piecewise formula and the theorem erdos614_range.
 
 For Erdős 614 we get the exact least edge count on the next two
 intervals. When k ≥ 3000 and 5k ≤ 2n with n ≤ 3k−2, the answer is
@@ -6550,4 +6560,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Subdivision.theta_safe
 #print axioms Bounds614.Subdivision.cycle_exact
 #print axioms Bounds614.Subdivision.theta_exact
+#print axioms Bounds614.Subdivision.opposite4
+#print axioms Bounds614.Subdivision.all_edges
+#print axioms Bounds614.Subdivision.many_paths
+#print axioms Bounds614.Subdivision.three_colors
+#print axioms Bounds614.Subdivision.tetra_safe
+#print axioms Bounds614.Subdivision.tetra_witness
+#print axioms Bounds614.Subdivision.tetra_exact
+#print axioms Bounds614.Subdivision.through_three
+#print axioms Bounds614.Subdivision.erdos614_range
 #print axioms Bounds562.Star.Graph.Model.count
