@@ -48,7 +48,7 @@ theorem anchors (h : F ⊆ edges (contract G A z) S) (d : Circuit F) :
     have u := ((pair_mem j).mp (h e)).2.2
     obtain ⟨a,t⟩ := card_pos.mp ((to_root G A j).mp u)
     exact ⟨a,mem_near.mp t⟩
-  letI : Nonempty V := ⟨z⟩
+  let : Nonempty V := ⟨z⟩
   choose! f w e using p
   refine ⟨(hits F z).image f,?_,card_image_le.trans ((hits_le F z).trans (d.le_two z)),?_,?_⟩
   · intro y t
