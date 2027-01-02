@@ -1283,9 +1283,24 @@ import ErdosGraph3.BipartitePalettePair
 import ErdosGraph3.BipartitePaletteSparse
 import ErdosGraph3.BipartitePaletteChoice
 import ErdosGraph3.BipartitePaletteRecursion
+import ErdosGraph3.BipartiteMomentAverage
+import ErdosGraph3.BipartiteMomentStars
+import ErdosGraph3.BipartiteMomentTest
+import ErdosGraph3.BipartiteMomentComparison
+import ErdosGraph3.BipartiteMomentSharp
+import ErdosGraph3.BipartiteMomentNumber
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558, k ≥ 2 and s ≥ 3, the factorial moment test gives
+R_k(K_{s,t+1}) ≤ t k^s + (k−1) choose(s,2) + s.
+The product test in BipartiteMomentTest retains more information
+than this explicit bound. BipartiteMomentNumber defines the
+threshold and proves it is attained for all positive parameters.
+This does not determine the general value. For the classical
+background see Chung and Graham (1975),
+https://fanchung.ucsd.edu/mypaps/fanpap/5multicolor.pdf
 
 For Erdős 558, let tr+1 be a prime power. A symmetric
 colouring, including the diagonal, on r positions with
@@ -6247,4 +6262,19 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Palette.grow
 #print axioms Bounds558.Palette.recurse
 #print axioms Bounds558.Palette.square
+#print axioms Bounds558.Moment.advance
+#print axioms Bounds558.Moment.average
+#print axioms Bounds558.Moment.contain
+#print axioms Bounds558.Moment.stars
+#print axioms Bounds558.Moment.test
+#print axioms Bounds558.Moment.force
+#print axioms Bounds558.Moment.account
+#print axioms Bounds558.Moment.comparison
+#print axioms Bounds558.Moment.strict
+#print axioms Bounds558.Moment.sharper
+#print axioms Bounds558.Moment.least
+#print axioms Bounds558.Moment.bound
+#print axioms Bounds558.Moment.pair
+#print axioms Bounds558.Moment.triple
+#print axioms Bounds558.Moment.four
 #print axioms Bounds562.Star.Graph.Model.count
