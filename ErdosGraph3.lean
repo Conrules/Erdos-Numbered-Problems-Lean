@@ -1324,9 +1324,27 @@ import ErdosGraph3.BipartiteRandomLog
 import ErdosGraph3.BipartiteRandomBounds
 import ErdosGraph3.BipartiteRandomParameter
 import ErdosGraph3.BipartiteRandomUniform
+import ErdosGraph3.InducedCoreBase
+import ErdosGraph3.InducedCoreCounts
+import ErdosGraph3.InducedCoreReserve
+import ErdosGraph3.InducedCoreCost
+import ErdosGraph3.InducedCoreDomination
+import ErdosGraph3.InducedCorePeel
+import ErdosGraph3.InducedCoreLarge
+import ErdosGraph3.InducedCorePadding
+import ErdosGraph3.InducedCoreBlock
 
 /-!
-Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 the complement avoids sets of exactly k+2
+vertices with minimum degree two. Suppose k ≥ 3000, n ≤ 3k
+and the complement has at least choose(k+1,2) edges. We find
+a set A of size between k−323 and k+1 such that no nonempty
+set X outside A of size at most 2 floor(k/16) has two neighbours
+per vertex in A ∪ X. The proof is deterministic.
+Related near-diagonal results and constructions are discussed at
+https://github.com/Caleshu/math-conjectures/tree/44d56a1e55e50735749e849c6f0e76cbb3b2880e/ResearchNotes/Erdos614
 
 Erdős 558 in a simultaneous growth regime. For all k,s,t ≥ 1,
 R_k(K_{s,t})/(t k^s) lies between
@@ -6395,4 +6413,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Sample.bound_cost
 #print axioms Bounds558.Sample.uniform
 #print axioms Bounds558.Sample.fixed
+#print axioms Bounds614.original
+#print axioms Bounds614.orders_iff
+#print axioms Bounds614.across
+#print axioms Bounds614.keep
+#print axioms Bounds614.select_core
+#print axioms Bounds614.dominate
+#print axioms Bounds614.small_core
+#print axioms Bounds614.large_core
+#print axioms Bounds614.pad
+#print axioms Bounds614.block
 #print axioms Bounds562.Star.Graph.Model.count
