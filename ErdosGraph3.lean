@@ -1424,9 +1424,28 @@ import ErdosGraph3.InducedMetricTransform
 import ErdosGraph3.InducedMetricExclude
 import ErdosGraph3.InducedMetricCubic
 import ErdosGraph3.InducedMetricNormalize
+import ErdosGraph3.InducedSquaresFind
+import ErdosGraph3.InducedSquaresPair
+import ErdosGraph3.InducedSquaresMatch
+import ErdosGraph3.InducedSquaresLists
+import ErdosGraph3.InducedSquaresLayout
+import ErdosGraph3.InducedSquaresModel
+import ErdosGraph3.InducedSquaresTransfer
+import ErdosGraph3.InducedSquaresCube
+import ErdosGraph3.InducedSquaresWagner
+import ErdosGraph3.InducedSquaresInteger
+import ErdosGraph3.InducedSquaresCost
+import ErdosGraph3.InducedSquaresNext
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we prove the two possible reduced graphs are the
+cube and the Wagner graph. The short cycles give a lower bound
+on the total length. Pairing the chords yields a stronger bound
+for odd thresholds. In the rooted setting the fifth transition
+requires at least ceil((8k + 2(k mod 2))/3) units of length.
+The same weighted argument gives a sixth obstruction.
 
 For the next transition we prove a reduction for weighted edge sets
 with four more edges than incident vertices. Under a strict total
@@ -6699,4 +6718,24 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Metric.cubic
 #print axioms Bounds614.Metric.normalize
 #print axioms Bounds614.Metric.parity_even
+#print axioms Bounds614.Squares.square
+#print axioms Bounds614.Squares.pair_faces
+#print axioms Bounds614.Squares.matching
+#print axioms Bounds614.Squares.lists
+#print axioms Bounds614.Squares.layout
+#print axioms Bounds614.Squares.ends_inj
+#print axioms Bounds614.Squares.classification
+#print axioms Bounds614.Squares.pullback
+#print axioms Bounds614.Squares.halve
+#print axioms Bounds614.Squares.cube
+#print axioms Bounds614.Squares.wagner
+#print axioms Bounds614.Squares.odd_cost
+#print axioms Bounds614.Squares.rank_five_cost
+#print axioms Bounds614.Squares.integral_cost
+#print axioms Bounds614.Squares.parity_cost
+#print axioms Bounds614.Squares.fifth
+#print axioms Bounds614.Squares.cover_five
+#print axioms Bounds614.Squares.sixth
+#print axioms Bounds614.Squares.sixth_tight
+#print axioms Bounds614.Squares.residue
 #print axioms Bounds562.Star.Graph.Model.count
