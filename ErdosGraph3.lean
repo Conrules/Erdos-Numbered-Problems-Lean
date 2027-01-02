@@ -1396,9 +1396,29 @@ import ErdosGraph3.InducedNineNetwork
 import ErdosGraph3.InducedNineRectangle
 import ErdosGraph3.InducedNineFourth
 import ErdosGraph3.InducedNineJump
+import ErdosGraph3.InducedBoundaryOdd
+import ErdosGraph3.InducedBoundaryExpand
+import ErdosGraph3.InducedBoundaryParity
+import ErdosGraph3.InducedBoundaryClasses
+import ErdosGraph3.InducedBoundarySelect
+import ErdosGraph3.InducedBoundaryDraw
+import ErdosGraph3.InducedBoundaryTriangle
+import ErdosGraph3.InducedBoundaryEquality
+import ErdosGraph3.InducedBoundarySquare
+import ErdosGraph3.InducedBoundaryCubic
+import ErdosGraph3.InducedBoundaryPair
+import ErdosGraph3.InducedBoundaryIntegral
+import ErdosGraph3.InducedBoundaryFormula
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we close the exceptional boundary 4n+8 = 13k+1.
+In a proposed counterexample all nine signature classes would be
+needed. The pairs of odd endpoints form the complete bipartite graph
+on two triples. The square inequalities and parity then contradict
+the degree bound at the root. The full formula, now valid throughout
+11n+33 < 38k for k ≥ 3000, is in InducedBoundaryFormula.
 
 For Erdős 614, k ≥ 3000, 13k ≤ 4n+8 and 11n+33 < 38k, the correction
 is four when 4n+8 ≠ 13k+1. The proof uses a subdivision of the complete
@@ -6622,4 +6642,23 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Nine.jump
 #print axioms Bounds614.Nine.above
 #print axioms Bounds614.Nine.boundary
+#print axioms Bounds614.Boundary.high_size
+#print axioms Bounds614.Boundary.at_capacity
+#print axioms Bounds614.Boundary.compressed_weight
+#print axioms Bounds614.Boundary.individual
+#print axioms Bounds614.Boundary.dense_weight
+#print axioms Bounds614.Boundary.represented
+#print axioms Bounds614.Boundary.free
+#print axioms Bounds614.Boundary.independent
+#print axioms Bounds614.Boundary.grid
+#print axioms Bounds614.Boundary.Grid.square
+#print axioms Bounds614.Boundary.max_three
+#print axioms Bounds614.Boundary.nine
+#print axioms Bounds614.Boundary.pair_bound
+#print axioms Bounds614.Boundary.minimum
+#print axioms Bounds614.Boundary.integral_bound
+#print axioms Bounds614.Boundary.boundary_upper
+#print axioms Bounds614.Boundary.exceptional
+#print axioms Bounds614.Boundary.through_fourth
+#print axioms Bounds614.Boundary.erdos614_range
 #print axioms Bounds562.Star.Graph.Model.count
