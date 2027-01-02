@@ -957,9 +957,27 @@ import ErdosGraph3.LocalGirthFan
 import ErdosGraph3.LocalGirthTotal
 import ErdosGraph3.LocalGirthVolume
 import ErdosGraph3.LocalGirthMoore
+import ErdosGraph3.StarPlaneBase
+import ErdosGraph3.StarPlaneChoice
+import ErdosGraph3.StarPlaneRectangle
+import ErdosGraph3.StarPlaneLower
+import ErdosGraph3.StarPlaneUpper
+import ErdosGraph3.StarPlaneError
+import ErdosGraph3.StarPlaneLimit
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 552(i), the ratio (R(C₄,K₁,ₙ)−n)/√n tends to 1
+over all integer n. A deterministic construction gives
+  n + ⌊n/q⌋ + 1 ≤ R(C₄,K₁,ₙ)
+for every prime power q with n ≤ q². In particular the
+shortfall from n+√n is less than q−√n. We also give the
+Parsons upper bound for every n ≥ 2 and equality at q².
+This formalizes a known two-term asymptotic. For stronger
+asymptotic errors in the literature see Section 2 of
+https://ccj.pku.edu.cn/Article/DownLoad?id=679227200979013&type=ArticleFile .
+The general exact values and part (ii) remain open.
 
 For the penultimate parameter of #667, a minimum-degree
 condition turns the complementary edge cap into a local
@@ -5333,4 +5351,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Growth.even_girth
 #print axioms Bounds667.Growth.power
 #print axioms Bounds667.Growth.twice_power
+#print axioms Bounds552.Plane.thin
+#print axioms Bounds552.Plane.choices
+#print axioms Bounds552.Plane.degree
+#print axioms Bounds552.Plane.witness
+#print axioms Bounds552.Plane.lower
+#print axioms Bounds552.Plane.prime_power
+#print axioms Bounds552.Plane.threshold
+#print axioms Bounds552.Plane.parsons
+#print axioms Bounds552.Plane.squares
+#print axioms Bounds552.Plane.lower_real
+#print axioms Bounds552.Plane.loss_identity
+#print axioms Bounds552.Plane.prime_error
+#print axioms Bounds552.Plane.upper_real
+#print axioms Bounds552.Plane.erdos552_asymptotic
 #print axioms Bounds562.Star.Graph.Model.count
