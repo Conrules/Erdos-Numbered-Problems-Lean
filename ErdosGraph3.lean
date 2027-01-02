@@ -1059,9 +1059,22 @@ import ErdosGraph3.StarCubicForced
 import ErdosGraph3.StarCubicNewton
 import ErdosGraph3.StarCubicPositive
 import ErdosGraph3.StarCubicResidual
+import ErdosGraph3.SplitRoleDifference
+import ErdosGraph3.SplitRoleCost
+import ErdosGraph3.SplitRoleChoice
+import ErdosGraph3.SplitRoleScope
+import ErdosGraph3.SplitRoleAverage
+import ErdosGraph3.SplitRoleElementary
+import ErdosGraph3.SplitRoleWeighted
+import ErdosGraph3.SplitRoleReplicate
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, comparisons involving at most three roles give a
+simultaneous score estimate for all choices of representatives. A
+weighted finite-difference bound costs at most (1+R+N)^3 for R roles
+and N tags. The lower comparisons and the full-score bound are inputs.
 
 Erdős 552(i) and 85. Minimum degree 18 forces a four-cycle
 on 310 vertices. At order 384 a minimum-degree 20 counterexample
@@ -5698,4 +5711,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.Lift.sum_sign
 #print axioms Bounds552.Cubic.Lift.realize
 #print axioms Bounds552.Cubic.Lift.trace_upper
+#print axioms Bounds562.Role.recover
+#print axioms Bounds562.Role.three
+#print axioms Bounds562.Role.expected
+#print axioms Bounds562.Role.selected
+#print axioms Bounds562.Role.lost
+#print axioms Bounds562.Role.elementary_bound
+#print axioms Bounds562.Role.OrderAtMost.weighted
+#print axioms Bounds562.Role.replicate
 #print axioms Bounds562.Star.Graph.Model.count
