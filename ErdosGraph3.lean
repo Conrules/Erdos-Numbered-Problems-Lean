@@ -988,9 +988,18 @@ import ErdosGraph3.StarRowsParity
 import ErdosGraph3.StarRowsBinary
 import ErdosGraph3.StarRowsPoles
 import ErdosGraph3.StarRowsBand
+import ErdosGraph3.StarRowsClosed
+import ErdosGraph3.StarRowsAdd
+import ErdosGraph3.StarRowsNear
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+The same construction with all column poles kept and
+a set of rows closed under negation yields an exact-value
+criterion at n+q+1=q²+r, where r is the number of these rows.
+This includes the additional Parsons value n=q²−q−1
+in characteristic two.
 
 For 552(i), if q is a prime power, d<q and n≤q² then
   R(C₄,K_{1,n}) ≥ n+d+1 provided 2n≥d(2q−1).
@@ -5456,4 +5465,9 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Rows.pole_order
 #print axioms Bounds552.Rows.top_band
 #print axioms Bounds552.Rows.top_degree
+#print axioms Bounds552.Rows.extra_closed
+#print axioms Bounds552.Rows.raised
+#print axioms Bounds552.Rows.order
+#print axioms Bounds552.Rows.star
+#print axioms Bounds552.Rows.binary_bottom
 #print axioms Bounds562.Star.Graph.Model.count
