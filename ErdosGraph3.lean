@@ -1275,9 +1275,28 @@ import ErdosGraph3.LocalSphereScale
 import ErdosGraph3.LocalSphereWeights
 import ErdosGraph3.LocalSphereCorrection
 import ErdosGraph3.LocalSphereRefined
+import ErdosGraph3.BipartitePaletteBase
+import ErdosGraph3.BipartitePaletteRamsey
+import ErdosGraph3.BipartitePaletteCoset
+import ErdosGraph3.BipartitePaletteDeterminant
+import ErdosGraph3.BipartitePalettePair
+import ErdosGraph3.BipartitePaletteSparse
+import ErdosGraph3.BipartitePaletteChoice
+import ErdosGraph3.BipartitePaletteRecursion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558, let tr+1 be a prime power. A symmetric
+colouring, including the diagonal, on r positions with
+s colours and at most t common columns in each colour
+lifts to r(tr+2) positions with r+s colours, with the same
+common-column bound. In particular a prime power s with
+s² ≥ r suffices. The first palette uses representatives
+of nonzero powers on the full projective line, in the
+spirit of Füredi's construction. See BipartitePaletteRecursion.
+For the classical asymptotic context see Axenovich, Füredi
+and Mubayi (2000), https://www.sciencedirect.com/science/article/pii/S0095895699919482
 
 For Erdős 667, p = t h + 1 and t ≥ 2, the target after
 the strict step at E−t has H bounded below by a positive
@@ -6217,4 +6236,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Sphere.enhanced
 #print axioms Bounds667.Sphere.divisor_bound
 #print axioms Bounds667.Sphere.odd_log
+#print axioms Bounds558.Palette.Admits.avoid
+#print axioms Bounds558.Palette.lift_table
+#print axioms Bounds558.Palette.representative
+#print axioms Bounds558.Palette.determinant
+#print axioms Bounds558.Palette.Main.unique
+#print axioms Bounds558.Palette.main_sparse
+#print axioms Bounds558.Palette.extra_sparse
+#print axioms Bounds558.Palette.colour
+#print axioms Bounds558.Palette.grow
+#print axioms Bounds558.Palette.recurse
+#print axioms Bounds558.Palette.square
 #print axioms Bounds562.Star.Graph.Model.count
