@@ -1086,9 +1086,30 @@ import ErdosGraph3.SplitAttachTilt
 import ErdosGraph3.SplitAttachCentre
 import ErdosGraph3.SplitAttachInstall
 import ErdosGraph3.SplitAttachReceiver
+import ErdosGraph3.SplitAttachRefresh
+import ErdosGraph3.SplitAttachFrozen
+import ErdosGraph3.SplitAttachTwo
+import ErdosGraph3.SplitAttachSingle
+import ErdosGraph3.SplitAttachRepeat
+import ErdosGraph3.SplitAttachFutures
+import ErdosGraph3.SplitAttachBatch
+import ErdosGraph3.SplitAttachChange
+import ErdosGraph3.SplitAttachDirect
+import ErdosGraph3.SplitAttachNumerical
+import ErdosGraph3.SplitAttachSchedule
+import ErdosGraph3.SplitAttachQuarter
+import ErdosGraph3.SplitAttachRed
+import ErdosGraph3.SplitAttachCommon
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, in the one-role model without outside tags we now
+construct the receiving centre. A single precise rectangle estimate
+suffices at the receiver for all permitted leaf laws. A packet can be
+used at m futures for entropy cost d + log 8 above log factors. With
+the collision and colour mask there is also an actual red clique
+admitting a set of future vertices of mass above exp(-2^k L)/4.
 
 For 564 and 562, a failed rarity test now yields a joint law with
 the retained clique and all marked exclusions, provided a receiving
@@ -5768,4 +5789,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Attach.Installed.adjust
 #print axioms Bounds562.Star.Attach.receive
 #print axioms Bounds562.Star.Attach.child
+#print axioms Bounds562.Star.Attach.complement_test
+#print axioms Bounds562.Star.Attach.two
+#print axioms Bounds562.Star.Attach.flags
+#print axioms Bounds562.Star.Attach.Budget.centre
+#print axioms Bounds562.Star.Attach.many_bound
+#print axioms Bounds562.Star.Attach.acquired
+#print axioms Bounds562.Star.Attach.direct
+#print axioms Bounds562.Star.Attach.schedule
+#print axioms Bounds562.Star.Attach.admission
+#print axioms Bounds562.Star.Attach.common
+#print axioms Bounds562.Star.Attach.red
 #print axioms Bounds562.Star.Graph.Model.count
