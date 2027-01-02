@@ -1031,9 +1031,19 @@ import ErdosGraph3.StarCubicQuarticCount
 import ErdosGraph3.StarCubicQuarticShift
 import ErdosGraph3.StarCubicQuarticRange
 import ErdosGraph3.StarCubicAllEven
+import ErdosGraph3.StarCubicApproxFour
+import ErdosGraph3.StarCubicFourCount
+import ErdosGraph3.StarCubicThirdLower
+import ErdosGraph3.StarCubicFour
+import ErdosGraph3.StarCubicPetersen
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i). For even m the upper bound R(C₄,K_{1,m²+3})
+≤ m²+m+4 holds if and only if m ≥ 4. A polynomial sign
+certificate gives the 24-vertex endpoint. The pentagon and
+Petersen graph certify the two smaller exceptions.
 
 Erdős 552(i) and 85, offset three. For every even m ≥ 6,
 R(C₄,K_{1,m²+3}) ≤ m²+m+4. In the last case m=28, local
@@ -5608,4 +5618,15 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.degree_even
 #print axioms Bounds552.Cubic.cycle_even
 #print axioms Bounds552.Cubic.no_816
+#print axioms Bounds552.Cubic.approx4_interval
+#print axioms Bounds552.Cubic.small_count
+#print axioms Bounds552.Cubic.Frame.third_lower
+#print axioms Bounds552.Cubic.no_frame_four
+#print axioms Bounds552.Cubic.star_all
+#print axioms Bounds552.Cubic.degree_all
+#print axioms Bounds552.Cubic.cycle_all
+#print axioms Bounds552.Cubic.value_19
+#print axioms Bounds552.Cubic.value_3
+#print axioms Bounds552.Cubic.value_7
+#print axioms Bounds552.Cubic.even_iff
 #print axioms Bounds562.Star.Graph.Model.count
