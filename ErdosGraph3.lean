@@ -1211,9 +1211,31 @@ import ErdosGraph3.LocalGirthGain
 import ErdosGraph3.LocalGirthExplicit
 import ErdosGraph3.LocalGirthExponent
 import ErdosGraph3.LocalGirthCoefficient
+import ErdosGraph3.LocalSphereDisk
+import ErdosGraph3.LocalSphereJoin
+import ErdosGraph3.LocalSphereFan
+import ErdosGraph3.LocalSphereCap
+import ErdosGraph3.LocalSphereInside
+import ErdosGraph3.LocalSphereGrowth
+import ErdosGraph3.LocalSphereCore
+import ErdosGraph3.LocalSpherePolynomial
+import ErdosGraph3.LocalSphereLog
+import ErdosGraph3.LocalSphereStrict
+import ErdosGraph3.LocalSphereDivisor
+import ErdosGraph3.LocalSphereTail
+import ErdosGraph3.LocalSphereCount
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667 set E = choose(p−1,2) + 1. For p ≥ 4 and
+every positive divisor t of p−1, c(p,E−t) < c(p,E−t+1).
+Consequently the number of strict steps is at least the
+divisor count of p−1. For each m there are infinitely many
+p with strict monotonicity on the full interval [E−m,E].
+LocalSphereStrict gives a quantitative gap by combining
+the distance-layer argument with the local lemma upper bound.
+These results leave other adjacent comparisons open.
 
 For Erdős 667, at q = choose(p−1,2), k = floor(p/2) and
 p ≥ 4 we obtain an explicit lower bound with leading term
@@ -6033,4 +6055,17 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Growth.coefficient
 #print axioms Bounds667.Growth.odd_coefficient
 #print axioms Bounds667.Growth.even_coefficient
+#print axioms Bounds667.Sphere.contacts
+#print axioms Bounds667.Sphere.inward
+#print axioms Bounds667.Sphere.inside
+#print axioms Bounds667.Sphere.alpha
+#print axioms Bounds667.Sphere.polynomial
+#print axioms Bounds667.Sphere.exponent
+#print axioms Bounds667.Sphere.separation
+#print axioms Bounds667.Sphere.jump
+#print axioms Bounds667.Sphere.divisor
+#print axioms Bounds667.Sphere.infinitely_many
+#print axioms Bounds667.Sphere.odd_jump
+#print axioms Bounds667.Sphere.count
+#print axioms Bounds667.Sphere.thirteen
 #print axioms Bounds562.Star.Graph.Model.count
