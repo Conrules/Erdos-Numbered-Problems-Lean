@@ -1448,9 +1448,38 @@ import ErdosGraph3.InducedTwelveTable
 import ErdosGraph3.InducedTwelveNetwork
 import ErdosGraph3.InducedTwelveFifth
 import ErdosGraph3.InducedTwelveFormula
+import ErdosGraph3.InducedSixMinimum
+import ErdosGraph3.InducedSixMove
+import ErdosGraph3.InducedSixCarry
+import ErdosGraph3.InducedSixContract
+import ErdosGraph3.InducedSixExpand
+import ErdosGraph3.InducedSixTwins
+import ErdosGraph3.InducedSixNormalize
+import ErdosGraph3.InducedCoverBound
+import ErdosGraph3.InducedCoverTable
+import ErdosGraph3.InducedCoverApply
+import ErdosGraph3.InducedCoverFace
+import ErdosGraph3.InducedCoverMatch
+import ErdosGraph3.InducedCoverRest
+import ErdosGraph3.InducedCoverSides
+import ErdosGraph3.InducedCoverAdjacent
+import ErdosGraph3.InducedCoverApart
+import ErdosGraph3.InducedCoverLabels
+import ErdosGraph3.InducedCoverSquare
+import ErdosGraph3.InducedCoverBranches
+import ErdosGraph3.InducedCoverOuter
+import ErdosGraph3.InducedCoverTree
+import ErdosGraph3.InducedCoverSixth
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we prove the sixth length bound by splitting
+vertices of large degree and classifying cubic graphs of order ten
+without triangles or repeated neighbourhoods. Seven finite families
+of dense edge sets certify the required inequality. The complement
+has at most five extra edges when n+4 < 4k, and at most six when
+17n+85 < 71k, for k ≥ 3000.
 
 For Erdős 614 we now have a single exact formula when k ≥ 3000
 and 7n+28 < 27k. The fifth jump occurs at n = k + 16q + c − 3
@@ -6782,4 +6811,32 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Twelve.twelve_exact
 #print axioms Bounds614.Twelve.through_fifth
 #print axioms Bounds614.Twelve.erdos614_range
+#print axioms Bounds614.Six.no_three
+#print axioms Bounds614.Six.minimum_three
+#print axioms Bounds614.Six.split_two
+#print axioms Bounds614.Six.new_mass
+#print axioms Bounds614.Six.move_lower
+#print axioms Bounds614.Six.regularize
+#print axioms Bounds614.Six.no_twins
+#print axioms Bounds614.Six.normalize
+#print axioms Bounds614.Packing.distribute
+#print axioms Bounds614.Packing.obstruction
+#print axioms Bounds614.Packing.sufficient
+#print axioms Bounds614.Packing.shared
+#print axioms Bounds614.Packing.at_most_one
+#print axioms Bounds614.Packing.rest
+#print axioms Bounds614.Packing.split_contact
+#print axioms Bounds614.Packing.front_adj
+#print axioms Bounds614.Packing.front_apart
+#print axioms Bounds614.Packing.last
+#print axioms Bounds614.Packing.square_case
+#print axioms Bounds614.Packing.three_pairs
+#print axioms Bounds614.Packing.branch_match
+#print axioms Bounds614.Packing.tree_case
+#print axioms Bounds614.Packing.classify
+#print axioms Bounds614.Packing.rank_six_cost
+#print axioms Bounds614.Packing.cover_six
+#print axioms Bounds614.Packing.seventh
+#print axioms Bounds614.Packing.sixth_barrier
+#print axioms Bounds614.Packing.seventh_barrier
 #print axioms Bounds562.Star.Graph.Model.count
