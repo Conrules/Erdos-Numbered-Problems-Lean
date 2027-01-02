@@ -967,9 +967,31 @@ import ErdosGraph3.StarPlaneLimit
 import ErdosGraph3.StarPlaneConsecutive
 import ErdosGraph3.StarPlaneShort
 import ErdosGraph3.StarPlaneBackward
+import ErdosGraph3.StarDefectMate
+import ErdosGraph3.StarDefectLink
+import ErdosGraph3.StarDefectAlternating
+import ErdosGraph3.StarDefectOpposite
+import ErdosGraph3.StarDefectPaths
+import ErdosGraph3.StarDefectEndpoints
+import ErdosGraph3.StarDefectForced
+import ErdosGraph3.StarDefectSquare
+import ErdosGraph3.StarDefectBound
+import ErdosGraph3.StarPlaneHub
+import ErdosGraph3.StarPlanePolar
+import ErdosGraph3.StarDefectSmall
+import ErdosGraph3.StarDefectParsons
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 552(i) the known Parsons square-plus-one formula
+  R(C₄,K_{1,q²+1}) = q² + q + 2
+holds for q=1 and all prime powers. In particular the
+upper bound at q=5 is supplied by a direct proof that no
+six-regular graph on 32 vertices avoids a four-cycle. Two
+alternating matchings on a neighbourhood force a four-cycle
+among the middle vertices of four two-edge paths. This also
+gives the exact degree threshold at q²+q+1 for 85.
 
 For 552(i), a prime power in [√n,√n+y] gives the strict bound
   n+√n−R(C₄,K₁,ₙ) < y √n / (√n + y).
@@ -978,7 +1000,7 @@ correction and y=n^(α/2). Separately, a prime in every large
 interval [x−x^α,x] for α<1 gives a shortfall below n^(α/2)
 with coefficient one. The prime interval results used in
 these quantitative implications are explicit hypotheses.
-The two-term limit above is unconditional.
+The two-term limit is unconditional.
 
 For Erdős 552(i), the ratio (R(C₄,K₁,ₙ)−n)/√n tends to 1
 over all integer n. A deterministic construction gives
@@ -5384,4 +5406,20 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Plane.power_transfer
 #print axioms Bounds552.Plane.backward
 #print axioms Bounds552.Plane.exponent_21_80
+#print axioms Bounds552.Defect.pairing
+#print axioms Bounds552.Defect.Pairing.no_square
+#print axioms Bounds552.Defect.Pairing.impossible
+#print axioms Bounds552.Defect.no_five
+#print axioms Bounds552.Defect.obstruction
+#print axioms Bounds552.Defect.no_graph
+#print axioms Bounds552.Defect.degree_bound
+#print axioms Bounds552.Defect.upper
+#print axioms Bounds552.Defect.case_five
+#print axioms Bounds552.Plane.full_thin
+#print axioms Bounds552.Plane.full_degree
+#print axioms Bounds552.Plane.succ_lower
+#print axioms Bounds552.Defect.two
+#print axioms Bounds552.Defect.parsons_prime_power_sq_succ
+#print axioms Bounds552.Defect.value_26
+#print axioms Bounds552.Defect.exact_threshold
 #print axioms Bounds562.Star.Graph.Model.count
