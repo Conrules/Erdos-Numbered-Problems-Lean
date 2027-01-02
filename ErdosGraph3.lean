@@ -1185,9 +1185,34 @@ import ErdosGraph3.SplitMomentCancel
 import ErdosGraph3.SplitMomentDifferences
 import ErdosGraph3.SplitMomentProper
 import ErdosGraph3.SplitMomentExceptional
+import ErdosGraph3.StarCubicIncreasing
+import ErdosGraph3.StarCubicSpread
+import ErdosGraph3.StarCubicDetection
+import ErdosGraph3.StarCubicProducts
+import ErdosGraph3.StarCubicShift
+import ErdosGraph3.StarCubicSix
+import ErdosGraph3.StarCubicProject
+import ErdosGraph3.StarCubicBalance
+import ErdosGraph3.StarCubicContact
+import ErdosGraph3.StarCubicFactors
+import ErdosGraph3.StarCubicPossible
+import ErdosGraph3.StarCubicTotals
+import ErdosGraph3.StarCubicTable
+import ErdosGraph3.StarCubicExcess
+import ErdosGraph3.StarCubicFifty
+import ErdosGraph3.StarCubicChoices
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i) and 85, order 384. A four-cycle-free graph
+of minimum degree at least twenty would be regular. Its
+cubic defect graph must have an even number of components
+between 6 and 96, each independent in the original graph.
+We restrict the orders to twenty possibilities, eliminating
+50 and 54 by the quotient equations. In the six-component
+case all have order 64 and all cross degrees are four.
+The existence question at this order remains open here.
 
 For 564 and 562, the even signed moment bounds give a tail
 estimate on tuples with controlled proper subproducts. The
@@ -5970,4 +5995,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Cubic.expand_joint
 #print axioms Bounds562.Cubic.Good.error
 #print axioms Bounds562.Cubic.exceptional
+#print axioms Bounds552.Cubic.Lift.separated
+#print axioms Bounds552.Cubic.Lift.loss
+#print axioms Bounds552.Cubic.Lift.six
+#print axioms Bounds552.Cubic.Lift.pair_bound
+#print axioms Bounds552.Cubic.Lift.local_bound
+#print axioms Bounds552.Cubic.Lift.factors
+#print axioms Bounds552.Cubic.Lift.no54
+#print axioms Bounds552.Cubic.Lift.no50
+#print axioms Bounds552.Cubic.Lift.constraints
+#print axioms Bounds552.Cubic.Lift.order384
 #print axioms Bounds562.Star.Graph.Model.count
