@@ -1366,9 +1366,27 @@ import ErdosGraph3.InducedAssemblyCount
 import ErdosGraph3.InducedAssemblyLeaves
 import ErdosGraph3.InducedAssemblySupport
 import ErdosGraph3.InducedAssemblyBridge
+import ErdosGraph3.InducedSubdivisionPath
+import ErdosGraph3.InducedSubdivisionArc
+import ErdosGraph3.InducedSubdivisionVertices
+import ErdosGraph3.InducedSubdivisionEdges
+import ErdosGraph3.InducedSubdivisionRetain
+import ErdosGraph3.InducedSubdivisionForce
+import ErdosGraph3.InducedSubdivisionSpread
+import ErdosGraph3.InducedSubdivisionCriterion
+import ErdosGraph3.InducedSubdivisionTheta
+import ErdosGraph3.InducedSubdivisionIntervals
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we get the exact least edge count on the next two
+intervals. When k ≥ 3000 and 5k ≤ 2n with n ≤ 3k−2, the answer is
+choose(n,2) − (choose(k+1,2) + n−(k+1) + 2). A subdivision of three
+parallel paths gives a matching construction. The interval preceding
+this starts at 2k+1 and uses a cycle instead. These constructions relate
+to the near-diagonal work at
+https://github.com/Caleshu/math-conjectures/tree/44d56a1e55e50735749e849c6f0e76cbb3b2880e/ResearchNotes/Erdos614
 
 We also have an exact least-value statement for Erdős 614
 when k ≥ 3000 and k+1 ≤ n ≤ 2k. A general construction
@@ -6520,4 +6538,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Assembly.bridge
 #print axioms Bounds614.Assembly.attach
 #print axioms Bounds614.Assembly.small_exact
+#print axioms Bounds614.Subdivision.distinct
+#print axioms Bounds614.Subdivision.arc_injective
+#print axioms Bounds614.Subdivision.size_vertices
+#print axioms Bounds614.Subdivision.size_arcs
+#print axioms Bounds614.Subdivision.retained
+#print axioms Bounds614.Subdivision.force
+#print axioms Bounds614.Subdivision.whole
+#print axioms Bounds614.Subdivision.recover
+#print axioms Bounds614.Subdivision.build
+#print axioms Bounds614.Subdivision.theta_safe
+#print axioms Bounds614.Subdivision.cycle_exact
+#print axioms Bounds614.Subdivision.theta_exact
 #print axioms Bounds562.Star.Graph.Model.count
