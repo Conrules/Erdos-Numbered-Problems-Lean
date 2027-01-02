@@ -1386,9 +1386,24 @@ import ErdosGraph3.InducedWindowProtection
 import ErdosGraph3.InducedWindowStructure
 import ErdosGraph3.InducedWindowThreshold
 import ErdosGraph3.InducedWindowBounds
+import ErdosGraph3.InducedJunctionVertex
+import ErdosGraph3.InducedJunctionRemove
+import ErdosGraph3.InducedJunctionGap
+import ErdosGraph3.InducedJunctionCount
+import ErdosGraph3.InducedJunctionShare
+import ErdosGraph3.InducedNineOffsets
+import ErdosGraph3.InducedNineNetwork
+import ErdosGraph3.InducedNineRectangle
+import ErdosGraph3.InducedNineFourth
+import ErdosGraph3.InducedNineJump
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614, k ≥ 3000, 13k ≤ 4n+8 and 11n+33 < 38k, the correction
+is four when 4n+8 ≠ 13k+1. The proof uses a subdivision of the complete
+bipartite graph on two triples with four integral length assignments.
+In one residue class sharing a vertex is essential to this construction.
 
 For k ≥ 3000 the same exact formula extends to 4n+8 < 13k.
 We use two passes to obtain two-neighbour domination already
@@ -6593,4 +6608,18 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Window.fifth_barrier
 #print axioms Bounds614.Window.sixth_barrier
 #print axioms Bounds614.Window.extended
+#print axioms Bounds614.Junction.exterior_size
+#print axioms Bounds614.Junction.avoid
+#print axioms Bounds614.Junction.assemble
+#print axioms Bounds614.Junction.share
+#print axioms Bounds614.Nine.offsets
+#print axioms Bounds614.Nine.rectangles
+#print axioms Bounds614.Nine.two_parts
+#print axioms Bounds614.Nine.sizes
+#print axioms Bounds614.Nine.marked
+#print axioms Bounds614.Nine.nine_witness
+#print axioms Bounds614.Nine.nine_exact
+#print axioms Bounds614.Nine.jump
+#print axioms Bounds614.Nine.above
+#print axioms Bounds614.Nine.boundary
 #print axioms Bounds562.Star.Graph.Model.count
