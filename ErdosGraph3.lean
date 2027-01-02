@@ -1302,9 +1302,21 @@ import ErdosGraph3.BipartiteStarEven
 import ErdosGraph3.BipartiteStarHandshake
 import ErdosGraph3.BipartiteStarOrientation
 import ErdosGraph3.BipartiteStarExact
+import ErdosGraph3.BipartiteCubicBase
+import ErdosGraph3.BipartiteCubicRamsey
+import ErdosGraph3.BipartiteCubicPaste
+import ErdosGraph3.BipartiteCubicShift
+import ErdosGraph3.BipartiteCubicCross
+import ErdosGraph3.BipartiteCubicRecursion
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558, a symmetric k-colour cover on n points with
+no monochromatic three-by-three rectangle certifies R_k(K_{3,3}) > n.
+If q = r+1 is a prime power, a cover on r points using s colours
+lifts to (q²+1)r points with r+s colours. The projective norm
+graphs from Erdős 714 cover pairs in distinct classes.
 
 For Erdős 558 with a part of size one, the classical exact
 Ramsey number for K_{1,t+1} is kt+1 when k is even and t
@@ -6326,4 +6338,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Star.one
 #print axioms Bounds558.Star.erdos558_star
 #print axioms Bounds558.Star.leastStar
+#print axioms Bounds558.Cubic.Admits.lower
+#print axioms Bounds558.Cubic.seed
+#print axioms Bounds558.Cubic.Cross.step
+#print axioms Bounds558.Cubic.tone_free
+#print axioms Bounds558.Cubic.tone_cross
+#print axioms Bounds558.Cubic.grow
+#print axioms Bounds558.Cubic.finite_lower
 #print axioms Bounds562.Star.Graph.Model.count
