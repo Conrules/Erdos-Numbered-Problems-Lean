@@ -1164,9 +1164,25 @@ import ErdosGraph3.SplitCubicTwoValue
 import ErdosGraph3.SplitCubicTwoMoment
 import ErdosGraph3.SplitCubicThreeValue
 import ErdosGraph3.SplitCubicThreeMoment
+import ErdosGraph3.SplitMomentFifth
+import ErdosGraph3.SplitMomentNet
+import ErdosGraph3.SplitMomentFrobenius
+import ErdosGraph3.SplitMomentCaps
+import ErdosGraph3.SplitMomentTerminal
+import ErdosGraph3.SplitMomentRecursion
+import ErdosGraph3.SplitMomentPath
+import ErdosGraph3.SplitMomentSeparated
+import ErdosGraph3.SplitMomentCounts
+import ErdosGraph3.SplitMomentStar
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, a finite duplication recursion bounds the cubic
+trace by ordinary nonnegative counts, including separate polynomial
+cutoffs for the two error scales. Both signed star moment estimates
+now follow from those counts. The required local counts still
+depend on the concrete input system.
 
 For 564 and 562, two- and three-factor signed star moments now
 obtain the full binomial gain from switched cubic trace bounds.
@@ -5915,4 +5931,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Cubic.expansion
 #print axioms Bounds562.Cubic.two_moment
 #print axioms Bounds562.Cubic.three_moment
+#print axioms Bounds562.Cubic.merge
+#print axioms Bounds562.Cubic.frobenius
+#print axioms Bounds562.Cubic.Net.descend
+#print axioms Bounds562.Cubic.Net.estimate
+#print axioms Bounds562.Cubic.Counted.total
+#print axioms Bounds562.Cubic.two_from_counts
+#print axioms Bounds562.Cubic.three_from_counts
 #print axioms Bounds562.Star.Graph.Model.count
