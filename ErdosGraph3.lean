@@ -1516,9 +1516,15 @@ import ErdosGraph3.InducedTransitionUpper
 import ErdosGraph3.InducedTransitionFormula
 import ErdosGraph3.InducedTransitionRelative
 import ErdosGraph3.InducedTransitionLimit
+import ErdosGraph3.CubeShortList
+import ErdosGraph3.ParityCounts
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 86, bounded lists of heavy masks give a shared cut by
+pigeonholing. For Erdős 1013, a restricted lift has exact recurrences
+for marked degrees and edges.
 
 For Erdős 614 the ratio of twice the maximum number of missing
 edges to 2n + max(k²,n) tends to one for every sequence satisfying
@@ -6997,4 +7003,8 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Scale.accuracy
 #print axioms Bounds614.Scale.asymptotic
 #print axioms Bounds614.Scale.erdos614_asymptotic
+#print axioms Bounds86.lists_card
+#print axioms Bounds86.repeat_cut
+#print axioms Bounds1013.Parity.Frame.inc_step
+#print axioms Bounds1013.Parity.Frame.count
 #print axioms Bounds562.Star.Graph.Model.count
