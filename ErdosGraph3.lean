@@ -1341,9 +1341,23 @@ import ErdosGraph3.InducedCoreExcess
 import ErdosGraph3.InducedCoreUniversal
 import ErdosGraph3.InducedCoreShape
 import ErdosGraph3.InducedCoreFill
+import ErdosGraph3.InducedCyclesBase
+import ErdosGraph3.InducedCyclesTight
+import ErdosGraph3.InducedCyclesCircuit
+import ErdosGraph3.InducedCyclesWeight
+import ErdosGraph3.InducedCyclesExterior
+import ErdosGraph3.InducedCyclesAnchors
+import ErdosGraph3.InducedCyclesLong
+import ErdosGraph3.InducedCyclesReduction
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614 we reduce an excess of r+1 edges to an edge system
+of minimum degree two with r more edges than vertices. Every
+nonempty even subfamily there has weight at least 2k. This
+already proves the complementary upper bound for k ≥ 3000
+and n ≤ 2k.
 
 For Erdős 614 with k ≥ 3000 and n ≤ 3k we improve this to a set A
 of exactly k+1 vertices with at most 649 missing pairs whenever
@@ -6446,4 +6460,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.many_whole
 #print axioms Bounds614.structure_bound
 #print axioms Bounds614.Shape.long
+#print axioms Bounds614.Cycles.count
+#print axioms Bounds614.Cycles.select_tight
+#print axioms Bounds614.Cycles.Circuit.euler
+#print axioms Bounds614.Cycles.Tight.cap
+#print axioms Bounds614.Cycles.exterior_degree
+#print axioms Bounds614.Cycles.anchors
+#print axioms Bounds614.Cycles.long_contracted
+#print axioms Bounds614.Cycles.reduce
+#print axioms Bounds614.Cycles.first
 #print axioms Bounds562.Star.Graph.Model.count
