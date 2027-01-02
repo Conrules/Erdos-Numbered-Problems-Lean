@@ -1315,9 +1315,26 @@ import ErdosGraph3.BipartiteCubicFit
 import ErdosGraph3.BipartiteCubicLimit
 import ErdosGraph3.BipartiteCubicSmall
 import ErdosGraph3.BipartiteCubicError
+import ErdosGraph3.BipartiteRandomEdges
+import ErdosGraph3.BipartiteRandomWeight
+import ErdosGraph3.BipartiteRandomUpper
+import ErdosGraph3.BipartiteRandomLower
+import ErdosGraph3.BipartiteRandomTest
+import ErdosGraph3.BipartiteRandomLog
+import ErdosGraph3.BipartiteRandomBounds
+import ErdosGraph3.BipartiteRandomParameter
+import ErdosGraph3.BipartiteRandomUniform
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 558 in a simultaneous growth regime. For all k,s,t ≥ 1,
+R_k(K_{s,t})/(t k^s) lies between
+1−√(2(log k+s log(t k^s))/t) and 1+s²/t.
+Hence R_k(K_{s,t}) ∼ t k^s whenever s²(1+log k) = o(t).
+The finite generating function test in BipartiteRandomTest
+also retains the binomial row count and the n−s column count.
+The general problem of determining R_k(K_{s,t}) remains open.
 
 For Erdős 558 we prove the classical asymptotic R_k(K_{3,3})/k³ → 1.
 For every k ≥ 12 we have R_k(K_{3,3}) ≤ k³+3k²−2k+13.
@@ -6366,4 +6383,16 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Cubic.recursive
 #print axioms Bounds558.Cubic.frequent
 #print axioms Bounds558.Cubic.error_interval
+#print axioms Bounds558.Sample.choices
+#print axioms Bounds558.Sample.piece
+#print axioms Bounds558.Sample.estimate
+#print axioms Bounds558.Sample.forced_score
+#print axioms Bounds558.Sample.test
+#print axioms Bounds558.Sample.lower
+#print axioms Bounds558.Sample.deficit
+#print axioms Bounds558.Sample.left
+#print axioms Bounds558.Sample.right
+#print axioms Bounds558.Sample.bound_cost
+#print axioms Bounds558.Sample.uniform
+#print axioms Bounds558.Sample.fixed
 #print axioms Bounds562.Star.Graph.Model.count
