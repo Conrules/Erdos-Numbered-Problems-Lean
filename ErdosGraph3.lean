@@ -1308,9 +1308,22 @@ import ErdosGraph3.BipartiteCubicPaste
 import ErdosGraph3.BipartiteCubicShift
 import ErdosGraph3.BipartiteCubicCross
 import ErdosGraph3.BipartiteCubicRecursion
+import ErdosGraph3.BipartiteCubicMatrix
+import ErdosGraph3.BipartiteCubicTangent
+import ErdosGraph3.BipartiteCubicUpper
+import ErdosGraph3.BipartiteCubicFit
+import ErdosGraph3.BipartiteCubicLimit
+import ErdosGraph3.BipartiteCubicSmall
+import ErdosGraph3.BipartiteCubicError
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558 we prove the classical asymptotic R_k(K_{3,3})/k³ → 1.
+For every k ≥ 12 we have R_k(K_{3,3}) ≤ k³+3k²−2k+13.
+For every c > 3 there are infinitely many k with R_k(K_{3,3}) > k³−c k^(7/3).
+Only the lower error estimate uses a subsequence. These results
+concern a single pair of part sizes in the general question.
 
 For Erdős 558, a symmetric k-colour cover on n points with
 no monochromatic three-by-three rectangle certifies R_k(K_{3,3}) > n.
@@ -6345,4 +6358,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Cubic.tone_cross
 #print axioms Bounds558.Cubic.grow
 #print axioms Bounds558.Cubic.finite_lower
+#print axioms Bounds558.Cubic.summed
+#print axioms Bounds558.Cubic.invert
+#print axioms Bounds558.Cubic.upper
+#print axioms Bounds558.Cubic.arrays
+#print axioms Bounds558.Cubic.erdos558_three
+#print axioms Bounds558.Cubic.recursive
+#print axioms Bounds558.Cubic.frequent
+#print axioms Bounds558.Cubic.error_interval
 #print axioms Bounds562.Star.Graph.Model.count
