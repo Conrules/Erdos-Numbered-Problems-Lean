@@ -1271,9 +1271,19 @@ import ErdosGraph3.LocalIncrementsRegions
 import ErdosGraph3.LocalIncrementsPersistence
 import ErdosGraph3.LocalIncrementsInfinite
 import ErdosGraph3.LocalIncrementsCombined
+import ErdosGraph3.LocalSphereScale
+import ErdosGraph3.LocalSphereWeights
+import ErdosGraph3.LocalSphereCorrection
+import ErdosGraph3.LocalSphereRefined
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 667, p = t h + 1 and t ≥ 2, the target after
+the strict step at E−t has H bounded below by a positive
+constant times (n log n)^(h/(h+1)). LocalSphereRefined
+gives a finite cutoff and an explicit constant using
+the triangle weights from the results on Erdős 159.
 
 For Erdős 667, every order p ≥ 4 has at least
 p−4 + τ(p−1) strict adjacent comparisons, where τ is
@@ -6200,4 +6210,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds667.Increments.many
 #print axioms Bounds667.Increments.infinite
 #print axioms Bounds667.Increments.combined
+#print axioms Bounds667.Sphere.scale_degree
+#print axioms Bounds667.Sphere.book_gain
+#print axioms Bounds667.Sphere.Fit.refine
+#print axioms Bounds667.Sphere.raise
+#print axioms Bounds667.Sphere.enhanced
+#print axioms Bounds667.Sphere.divisor_bound
+#print axioms Bounds667.Sphere.odd_log
 #print axioms Bounds562.Star.Graph.Model.count
