@@ -1295,9 +1295,22 @@ import ErdosGraph3.BipartitePaletteLimit
 import ErdosGraph3.BipartitePaletteRecursive
 import ErdosGraph3.BipartitePaletteError
 import ErdosGraph3.BipartitePaletteAsymptotic
+import ErdosGraph3.BipartiteStarCover
+import ErdosGraph3.BipartiteStarGrouping
+import ErdosGraph3.BipartiteStarOdd
+import ErdosGraph3.BipartiteStarEven
+import ErdosGraph3.BipartiteStarHandshake
+import ErdosGraph3.BipartiteStarOrientation
+import ErdosGraph3.BipartiteStarExact
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 558 with a part of size one, the classical exact
+Ramsey number for K_{1,t+1} is kt+1 when k is even and t
+is odd, and kt+2 otherwise. Both orientations are included.
+The single colour value for arbitrary positive part sizes
+is also proved. These are partial cases of the problem.
 
 For Erdős 558, fix t ≥ 1. We prove the classical
 R_k(K_{2,t+1}) / k² → t for all k tending to infinity.
@@ -6304,4 +6317,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds558.Palette.frequent
 #print axioms Bounds558.Palette.error_interval
 #print axioms Bounds558.Palette.erdos558_two
+#print axioms Bounds558.Star.Cover.lower
+#print axioms Bounds558.Star.basic
+#print axioms Bounds558.Star.oddProduct
+#print axioms Bounds558.Star.evenDegree
+#print axioms Bounds558.Star.parity
+#print axioms Bounds558.Star.swap
+#print axioms Bounds558.Star.one
+#print axioms Bounds558.Star.erdos558_star
+#print axioms Bounds558.Star.leastStar
 #print axioms Bounds562.Star.Graph.Model.count
