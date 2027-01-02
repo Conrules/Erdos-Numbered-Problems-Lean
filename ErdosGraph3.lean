@@ -1021,9 +1021,25 @@ import ErdosGraph3.StarCubicShort
 import ErdosGraph3.StarCubicRange
 import ErdosGraph3.StarCubicLow
 import ErdosGraph3.StarCubicExcept
+import ErdosGraph3.StarCubicUnique
+import ErdosGraph3.StarCubicDetour
+import ErdosGraph3.StarCubicExterior
+import ErdosGraph3.StarCubicDiscount
+import ErdosGraph3.StarCubicFourth
+import ErdosGraph3.StarCubicQuartic
+import ErdosGraph3.StarCubicQuarticCount
+import ErdosGraph3.StarCubicQuarticShift
+import ErdosGraph3.StarCubicQuarticRange
+import ErdosGraph3.StarCubicAllEven
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+Erdős 552(i) and 85, offset three. For every even m ≥ 6,
+R(C₄,K_{1,m²+3}) ≤ m²+m+4. In the last case m=28, local
+transport controls the number of complete defect components.
+The quartic sign estimate and the third and fourth mixed
+traces then rule out minimum degree 29 on 816 vertices.
 
 For 552(i) we prove R(C₄,K_{1,39}) = 46 without graph enumeration.
 The lower witness uses six nonzero columns over a field of order
@@ -5582,4 +5598,14 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Cubic.no_46
 #print axioms Bounds552.Cubic.value_39
 #print axioms Bounds552.Cubic.degree_46
+#print axioms Bounds552.Cubic.Frame.outside
+#print axioms Bounds552.Cubic.Frame.second_exact
+#print axioms Bounds552.Cubic.fourth_bound
+#print axioms Bounds552.Cubic.quart_sign
+#print axioms Bounds552.Cubic.test28
+#print axioms Bounds552.Cubic.no_frame28
+#print axioms Bounds552.Cubic.star_even
+#print axioms Bounds552.Cubic.degree_even
+#print axioms Bounds552.Cubic.cycle_even
+#print axioms Bounds552.Cubic.no_816
 #print axioms Bounds562.Star.Graph.Model.count
