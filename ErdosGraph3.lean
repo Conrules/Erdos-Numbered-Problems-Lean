@@ -1475,9 +1475,28 @@ import ErdosGraph3.InducedPetersenBits
 import ErdosGraph3.InducedPetersenTest
 import ErdosGraph3.InducedPetersenFormula
 import ErdosGraph3.InducedPetersenSavings
+import ErdosGraph3.InducedBallRegion
+import ErdosGraph3.InducedBallRoute
+import ErdosGraph3.InducedBallBranch
+import ErdosGraph3.InducedBallExpand
+import ErdosGraph3.InducedBallSupport
+import ErdosGraph3.InducedBallSeparate
+import ErdosGraph3.InducedBallOmit
+import ErdosGraph3.InducedBallExtend
+import ErdosGraph3.InducedBallStart
+import ErdosGraph3.InducedBallAdjust
+import ErdosGraph3.InducedBallOrders
+import ErdosGraph3.InducedBallPeel
+import ErdosGraph3.InducedBallBounds
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For Erdős 614, graphs of minimum degree three contain induced
+subgraphs of minimum degree two at every order from an explicit
+O(log² n) threshold to n. Peel the complementary graph to bound
+the missing edges by the clique term plus two per extra vertex.
+Here n/k is unrestricted subject to that threshold.
 
 For Erdős 614 the sixth jump is exactly at 4k − 4. We use a
 subdivision of the Petersen graph with total length 3k and
@@ -6863,4 +6882,23 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Petersen.attainable
 #print axioms Bounds614.Petersen.savings_iff
 #print axioms Bounds614.Petersen.sixth_iff
+#print axioms Bounds614.Balls.side
+#print axioms Bounds614.Balls.support
+#print axioms Bounds614.Balls.many
+#print axioms Bounds614.Balls.pick
+#print axioms Bounds614.Balls.options
+#print axioms Bounds614.Balls.extend
+#print axioms Bounds614.Balls.start
+#print axioms Bounds614.Balls.adjust
+#print axioms Bounds614.Balls.exact_order
+#print axioms Bounds614.Balls.order_three
+#print axioms Bounds614.Balls.order_four
+#print axioms Bounds614.Balls.erdos614_subgraph
+#print axioms Bounds614.Balls.peel_two
+#print axioms Bounds614.Balls.peel_three
+#print axioms Bounds614.Balls.linear
+#print axioms Bounds614.Balls.extremal
+#print axioms Bounds614.Balls.bounds
+#print axioms Bounds614.Balls.bounds_four
+#print axioms Bounds614.Balls.erdos614_bounds
 #print axioms Bounds562.Star.Graph.Model.count
