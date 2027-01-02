@@ -964,9 +964,21 @@ import ErdosGraph3.StarPlaneLower
 import ErdosGraph3.StarPlaneUpper
 import ErdosGraph3.StarPlaneError
 import ErdosGraph3.StarPlaneLimit
+import ErdosGraph3.StarPlaneConsecutive
+import ErdosGraph3.StarPlaneShort
+import ErdosGraph3.StarPlaneBackward
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 552(i), a prime power in [√n,√n+y] gives the strict bound
+  n+√n−R(C₄,K₁,ₙ) < y √n / (√n + y).
+Consecutive prime gaps bounded by p^α transfer with this
+correction and y=n^(α/2). Separately, a prime in every large
+interval [x−x^α,x] for α<1 gives a shortfall below n^(α/2)
+with coefficient one. The prime interval results used in
+these quantitative implications are explicit hypotheses.
+The two-term limit above is unconditional.
 
 For Erdős 552(i), the ratio (R(C₄,K₁,ₙ)−n)/√n tends to 1
 over all integer n. A deterministic construction gives
@@ -5365,4 +5377,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds552.Plane.prime_error
 #print axioms Bounds552.Plane.upper_real
 #print axioms Bounds552.Plane.erdos552_asymptotic
+#print axioms Bounds552.Plane.bracket
+#print axioms Bounds552.Plane.interval
+#print axioms Bounds552.Plane.transfer
+#print axioms Bounds552.Plane.exclusion
+#print axioms Bounds552.Plane.power_transfer
+#print axioms Bounds552.Plane.backward
+#print axioms Bounds552.Plane.exponent_21_80
 #print axioms Bounds562.Star.Graph.Model.count
