@@ -1360,9 +1360,20 @@ import ErdosGraph3.InducedCyclesSeven
 import ErdosGraph3.InducedCyclesThird
 import ErdosGraph3.InducedCyclesShrink
 import ErdosGraph3.InducedCyclesBranches
+import ErdosGraph3.InducedAssemblyLabel
+import ErdosGraph3.InducedAssemblyLink
+import ErdosGraph3.InducedAssemblyCount
+import ErdosGraph3.InducedAssemblyLeaves
+import ErdosGraph3.InducedAssemblySupport
+import ErdosGraph3.InducedAssemblyBridge
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+We also have an exact least-value statement for Erdős 614
+when k ≥ 3000 and k+1 ≤ n ≤ 2k. A general construction
+attaches a clique to one exterior piece by a single bridge.
+Adding leaves extends it to any larger order.
 
 The complementary upper bound for Erdős 614, k ≥ 3000 and n ≤ 3k,
 is choose(k+1,2) + (n−(k+1)) plus 0, 1, 2 or 3. The jumps occur at
@@ -6501,4 +6512,12 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Cycles.rank_five
 #print axioms Bounds614.Cycles.rank_six
 #print axioms Bounds614.Cycles.bounds
+#print axioms Bounds614.Assembly.realize
+#print axioms Bounds614.Assembly.minimal
+#print axioms Bounds614.Assembly.edge_count
+#print axioms Bounds614.Assembly.base
+#print axioms Bounds614.Assembly.Supported.dense
+#print axioms Bounds614.Assembly.bridge
+#print axioms Bounds614.Assembly.attach
+#print axioms Bounds614.Assembly.small_exact
 #print axioms Bounds562.Star.Graph.Model.count
