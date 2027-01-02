@@ -1409,9 +1409,30 @@ import ErdosGraph3.InducedBoundaryCubic
 import ErdosGraph3.InducedBoundaryPair
 import ErdosGraph3.InducedBoundaryIntegral
 import ErdosGraph3.InducedBoundaryFormula
+import ErdosGraph3.InducedMetricBase
+import ErdosGraph3.InducedMetricRank
+import ErdosGraph3.InducedMetricPieces
+import ErdosGraph3.InducedMetricSpokes
+import ErdosGraph3.InducedMetricSplit
+import ErdosGraph3.InducedMetricSize
+import ErdosGraph3.InducedMetricShortcut
+import ErdosGraph3.InducedMetricParity
+import ErdosGraph3.InducedMetricSuppress
+import ErdosGraph3.InducedMetricTriangle
+import ErdosGraph3.InducedMetricArms
+import ErdosGraph3.InducedMetricTransform
+import ErdosGraph3.InducedMetricExclude
+import ErdosGraph3.InducedMetricCubic
+import ErdosGraph3.InducedMetricNormalize
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 614, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For the next transition we prove a reduction for weighted edge sets
+with four more edges than incident vertices. Under a strict total
+weight constraint, we reduce to a triangle-free cubic graph on eight
+vertices. This uses suppression and a triangle-to-star transformation,
+and preserves the root parity rule on the resulting cubic graph.
 
 For Erdős 614 we close the exceptional boundary 4n+8 = 13k+1.
 In a proposed counterexample all nine signature classes would be
@@ -6661,4 +6682,21 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds614.Boundary.exceptional
 #print axioms Bounds614.Boundary.through_fourth
 #print axioms Bounds614.Boundary.erdos614_range
+#print axioms Bounds614.Metric.four_sets
+#print axioms Bounds614.Metric.cover
+#print axioms Bounds614.Metric.rank_four
+#print axioms Bounds614.Metric.Lower.dense
+#print axioms Bounds614.Metric.star_split
+#print axioms Bounds614.Metric.star_dense
+#print axioms Bounds614.Metric.no_shortcut
+#print axioms Bounds614.Metric.conserved
+#print axioms Bounds614.Metric.shortcut_lower
+#print axioms Bounds614.Metric.suppress
+#print axioms Bounds614.Metric.tri_dense
+#print axioms Bounds614.Metric.arm_pair
+#print axioms Bounds614.Metric.replace_lower
+#print axioms Bounds614.Metric.no_triangle
+#print axioms Bounds614.Metric.cubic
+#print axioms Bounds614.Metric.normalize
+#print axioms Bounds614.Metric.parity_even
 #print axioms Bounds562.Star.Graph.Model.count
