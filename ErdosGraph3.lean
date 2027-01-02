@@ -1148,9 +1148,31 @@ import ErdosGraph3.SplitCubicJensen
 import ErdosGraph3.SplitCubicOrtho
 import ErdosGraph3.SplitCubicBessel
 import ErdosGraph3.SplitCubicCoefficients
+import ErdosGraph3.SplitCubicWalsh
+import ErdosGraph3.SplitCubicChoices
+import ErdosGraph3.SplitCubicSubset
+import ErdosGraph3.SplitCubicExternal
+import ErdosGraph3.SplitCubicSaving
+import ErdosGraph3.SplitCubicIntegrated
+import ErdosGraph3.SplitCubicMarked
+import ErdosGraph3.SplitCubicPermute
+import ErdosGraph3.SplitCubicIdentical
+import ErdosGraph3.SplitCubicBinomial
+import ErdosGraph3.SplitCubicIndices
+import ErdosGraph3.SplitCubicProfile
+import ErdosGraph3.SplitCubicTwoValue
+import ErdosGraph3.SplitCubicTwoMoment
+import ErdosGraph3.SplitCubicThreeValue
+import ErdosGraph3.SplitCubicThreeMoment
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, two- and three-factor signed star moments now
+obtain the full binomial gain from switched cubic trace bounds.
+The common and private copies use distinct addresses. Permutation
+invariance and the moment expansions are derived on the product
+spaces, without assuming invariance of the coefficients.
 
 For 564 and 562, the cubic trace inequalities of Section 2.2
 are proved for finite real matrices, including singular rectangular
@@ -5884,4 +5906,13 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Cubic.coefficients
 #print axioms Bounds562.Cubic.repeated
 #print axioms Bounds562.Cubic.signed
+#print axioms Bounds562.Cubic.orthogonal
+#print axioms Bounds562.Cubic.identify
+#print axioms Bounds562.Cubic.common_gram
+#print axioms Bounds562.Cubic.integrated
+#print axioms Bounds562.Cubic.three_iid
+#print axioms Bounds562.Cubic.two_iid
+#print axioms Bounds562.Cubic.expansion
+#print axioms Bounds562.Cubic.two_moment
+#print axioms Bounds562.Cubic.three_moment
 #print axioms Bounds562.Star.Graph.Model.count
