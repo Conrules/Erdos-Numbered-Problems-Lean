@@ -1118,9 +1118,27 @@ import ErdosGraph3.SplitDeleteLeaves
 import ErdosGraph3.SplitDeleteArms
 import ErdosGraph3.SplitDeleteResponse
 import ErdosGraph3.SplitDeleteMarked
+import ErdosGraph3.SplitModelLaw
+import ErdosGraph3.SplitModelProduct
+import ErdosGraph3.SplitModelArms
+import ErdosGraph3.SplitModelTests
+import ErdosGraph3.SplitModelInduced
+import ErdosGraph3.SplitModelIncident
+import ErdosGraph3.SplitModelSubset
+import ErdosGraph3.SplitModelUniform
+import ErdosGraph3.SplitModelSlots
+import ErdosGraph3.SplitModelSuite
+import ErdosGraph3.SplitModelRestrict
+import ErdosGraph3.SplitModelFlags
+import ErdosGraph3.SplitModelFrame
 
 /-!
 Partial results for Erdős problems 77, 85, 86, 87, 112, 159, 544, 545, 552, 555, 558, 560, 562, 563, 564, 567, 568, 572, 576, 600, 609, 627, 667, 714, 766, 810, 811, 812, 902, 934, 1011, 1013, 1029, 1030, 1104, 1157, 1158, 1159 and 1178.
+
+For 564 and 562, one local product model on two leaf lists suffices
+for the whole family of insertion tests with outside positions.
+Sublists inherit both error budgets. The existence of the local
+models with the specified one-leaf bounds is still a hypothesis.
 
 For 564 and 562, upper deletion now handles products with arbitrary
 retained triples and their host pairs. Under one-sided local tests it
@@ -5829,4 +5847,11 @@ It obtains coefficients 0.77045 from n = 100000, 0.77155 from 400000,
 #print axioms Bounds562.Star.Delete.Triples.upper
 #print axioms Bounds562.Star.Delete.Triples.leaves
 #print axioms Bounds562.Star.Delete.Triples.marked
+#print axioms Bounds562.Star.Model.lists_upper
+#print axioms Bounds562.Star.Model.marked_upper
+#print axioms Bounds562.Star.Model.sub_mask
+#print axioms Bounds562.Star.Model.sub_test
+#print axioms Bounds562.Star.Model.Slots.suite
+#print axioms Bounds562.Star.Model.flags
+#print axioms Bounds562.Star.Model.insert_from_local
 #print axioms Bounds562.Star.Graph.Model.count
